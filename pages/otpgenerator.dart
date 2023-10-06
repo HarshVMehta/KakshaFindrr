@@ -1,12 +1,9 @@
-import 'dart:async';
-
 import 'package:classfindr/pages/usernamet.dart';
 import 'package:classfindr/utils/routes.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:classfindr/pages/numericpad.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 
 class Home1 extends StatefulWidget {
@@ -16,32 +13,7 @@ class Home1 extends StatefulWidget {
   State<Home1> createState() => _Home1State();
 }
 
-
 class _Home1State extends State<Home1> {
-  int _countdown = 0;
-  bool _showCountdown = false;
-  late Timer _timer;
-
-  void startCountdown() {
-    setState(() {
-      _showCountdown = true;
-    });
-
-    _countdown = 3;
-
-    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
-      setState(() {
-        if (_countdown > 1) {
-          _countdown--;
-        } else {
-          timer.cancel();
-          _showCountdown = false;
-          _signInWithMobileNumber();
-        }
-      });
-    });
-  }
-
   TextEditingController _codecontroller = new TextEditingController();
   String phoneNumber = "", data = "";
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -109,13 +81,6 @@ class _Home1State extends State<Home1> {
           },
           timeout: Duration(seconds: 45));
     } catch (e) {}
-  }
-
-  @override
-  void dispose() {
-    // Dispose the timer when the widget is disposed to prevent memory leaks
-    _timer.cancel();
-    super.dispose();
   }
 
   @override
@@ -213,42 +178,34 @@ class _Home1State extends State<Home1> {
                       ),
                     ),
                     Expanded(
-                      child: _showCountdown
-                          ? Text(
-                        '$_countdown',
-                        style: TextStyle(fontSize: 48),
-                      ):
-                      ElevatedButton(
-                        onPressed: () {
-                          if (!_showCountdown) {
-                            startCountdown();
-                            data = phoneNumber;
-                            phoneNumber = "";
-                            setState(() {});
-                          }
+                      child: GestureDetector(
+                        onTap: () {
+                          data = phoneNumber;
+                          phoneNumber = "";
+
+                          setState(() {});
+
+                          _signInWithMobileNumber();
                         },
-                        style: ElevatedButton.styleFrom(
-                        minimumSize: Size(130, 50),
-                        backgroundColor: Color(0xFFF1E6FF),
-                        shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0),
-                        ),
-                        ),
-                        child: _showCountdown
-                        ? Text(
-                        '$_countdown',
-                        style: TextStyle(fontSize: 48),
-                        ):
-                         Text(
-                        'Continue',
-                        style: GoogleFonts.baskervville(
-                        color: Colors.black,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        ),
-                        ),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Color(0xFFF1E6FF),
+                            borderRadius: BorderRadius.all(
+                              Radius.circular(15),
+                            ),
+                          ),
+                          child: Center(
+                            child: Text(
+                              "Continue",
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
+                    ),
                   ],
                 ),
               ),
