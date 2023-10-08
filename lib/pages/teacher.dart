@@ -204,51 +204,6 @@ class _TeacherPageState extends State<TeacherPage> {
       }
     }
   }
-/*
-
-  Future<void> pickDocument() async {
-    FilePickerResult? result = await FilePicker.platform.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: ['pdf', 'doc', 'docx', 'txt'], // Specify allowed document extensions
-    );
-
-    if (result != null) {
-      PlatformFile file = result.files.first;
-      // Handle the selected file here, for example, you can save it or process it.
-      print('Selected file: ${file.name}');
-    } else {
-      // User canceled the file picker
-      print('User canceled');
-    }
-  }
-
-  Future<void> uploadDocument(String url, PlatformFile file) async {
-    try {
-      var request = http.MultipartRequest('POST', Uri.parse(url))
-        ..files.add(
-          http.MultipartFile(
-            'document',
-            file.readStream!,
-            file.size,
-            filename: file.name,
-          ),
-        );
-
-      var response = await request.send();
-
-      if (response.statusCode == 200) {
-        // Document uploaded successfully, you can now handle the server response.
-        print('Document uploaded successfully');
-      } else {
-        // Handle the error
-        print('Failed to upload document');
-      }
-    } catch (e) {
-      // Handle any exceptions
-      print('Error: $e');
-    }
-  }
-*/
 
   @override
   Widget build(BuildContext context) {
@@ -1461,14 +1416,12 @@ class _TeacherPageState extends State<TeacherPage> {
                                 children: <Widget>[
                                   Icon(Icons.file_open_rounded), // Icon before text
                                   SizedBox(width: 4),
-                                   pickedfile != null
-                                      ? Image.file(pickedfile as File)
-                                      : Text('No image selected'),// Adjust the spacing between icon and text
+                                  // Adjust the spacing between icon and text
                                   TextButton(
                                     onPressed: () {
                                       pickFile();
                                     },
-                                    child: Text('Pick file',style: GoogleFonts.baskervville(fontWeight: FontWeight.w900,
+                                    child: Text('Upload your class light bill',style: GoogleFonts.baskervville(fontWeight: FontWeight.w900,
                                       fontSize: fontSize,
                                       color: Color(0xFF6F35A5))
                                     )
@@ -1483,12 +1436,31 @@ class _TeacherPageState extends State<TeacherPage> {
                             Align(
                               alignment: Alignment.center,
                               child: ElevatedButton(
-                                onPressed: () {
-                                  if (_formKey.currentState!.validate()) {
-                                      Navigator.pushNamed(
-                                          context, MyRoutes.otpgeneratorRoute2);
-                                  }
-                                },
+                              onPressed: () {
+                              if (_formKey.currentState!.validate()) {
+                              if (pickedfile != null) {
+                              Navigator.pushNamed(context, MyRoutes.otpgeneratorRoute2);
+                              } else {
+                              showDialog(
+                              context: context,
+                              builder: (context) {
+                              return AlertDialog(
+                              title: Text('Light Bill Missing',style: GoogleFonts.baskervville(color: Color(0xFF6F35A5),fontWeight: FontWeight.bold)),
+                              content: Text('Please upload a light bill of your class address before proceeding.',style: GoogleFonts.baskervville(color: Color(0xFF6F35A5),fontWeight: FontWeight.bold)),
+                              actions: <Widget>[
+                              TextButton(
+                              onPressed: () {
+                              Navigator.of(context).pop();
+                              },
+                              child: Text('OK',style: GoogleFonts.baskervville(color: Color(0xFF6F35A5),fontWeight: FontWeight.bold),),
+                              ),
+                              ],
+                              );
+                              },
+                              );
+                              }
+                              }
+                              },
                                 style: ElevatedButton.styleFrom(
                                   minimumSize: Size(130, 50),
                                   backgroundColor: Color(0xFF6F35A5),
