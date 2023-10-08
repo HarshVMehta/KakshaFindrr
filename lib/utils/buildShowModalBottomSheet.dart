@@ -39,7 +39,9 @@ Future<dynamic> buildShowModalBottomSheet(BuildContext context) {
                   btnicon: Icons.mobile_friendly_rounded,
                   title: 'Phone No',
                   subtitle: 'Reset via Phone Verification',
-                  onTap: () {},
+                  onTap: () {
+                    Navigator.pushNamed(context, MyRoutes.noRoute);
+                  },
                 ),
               ],
             ),
