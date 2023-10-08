@@ -14,6 +14,7 @@ import 'package:classfindr/pages/username.dart';
 import 'package:classfindr/pages/usernamet.dart';
 import 'package:classfindr/pages/welcome.dart';
 import 'package:classfindr/utils/forgotpwdmail.dart';
+import 'package:classfindr/utils/forgotpwdno.dart';
 import 'package:classfindr/utils/routes.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -88,7 +89,7 @@ class MyApp extends StatelessWidget {
           MyRoutes.mailRoute : (context) => forgotmail(),
           MyRoutes.usernametRoute : (context) => usernamet(),
           MyRoutes.otpgeneratorRoute : (context) => Home1(),
-
+          MyRoutes.noRoute : (context) => forgotno(),
         },
       );
     });
