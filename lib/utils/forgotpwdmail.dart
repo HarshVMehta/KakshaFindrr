@@ -87,7 +87,7 @@ class _forgotmailState extends State<forgotmail> {
                       emailController, // Use the appropriate controller for email
                   decoration: InputDecoration(
                     hintText: "E-mail",
-                    hintStyle: TextStyle(
+                    hintStyle: GoogleFonts.baskervville(
                       color: Colors.black,
                       fontWeight: FontWeight.w400,
                     ),
