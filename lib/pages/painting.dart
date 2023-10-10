@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 enum Certificate { yes, no }
+
 enum Exam { yes, no }
 
 class Painting extends StatefulWidget {
@@ -9,28 +11,28 @@ class Painting extends StatefulWidget {
   _PaintingState createState() => _PaintingState();
 }
 
+TextEditingController paintingTypeController = TextEditingController();
+TextEditingController numberOfStudentsController = TextEditingController();
+TextEditingController classDescriptionController = TextEditingController();
+
+TextEditingController isp1Controller = TextEditingController();
+TextEditingController isp2Controller = TextEditingController();
+TextEditingController isp3Controller = TextEditingController();
+TextEditingController isp4Controller = TextEditingController();
+TextEditingController isp5Controller = TextEditingController();
+TextEditingController selectedCertificateController = TextEditingController();
+TextEditingController selectedExamController = TextEditingController();
+
+bool isp1Selected = false;
+bool isp2Selected = false;
+bool isp3Selected = false;
+bool isp4Selected = false;
+bool isp5Selected = false;
+
+Certificate? selectedCertificate = Certificate.yes;
+Exam? selectedExam = Exam.yes;
+
 class _PaintingState extends State<Painting> {
-  TextEditingController paintingTypeController = TextEditingController();
-  TextEditingController numberOfStudentsController = TextEditingController();
-  TextEditingController classDescriptionController = TextEditingController();
-
-  TextEditingController isc1Controller = TextEditingController();
-  TextEditingController isc2Controller = TextEditingController();
-  TextEditingController isc3Controller = TextEditingController();
-  TextEditingController isc4Controller = TextEditingController();
-  TextEditingController isc5Controller = TextEditingController();
-  TextEditingController selectedCertificateController = TextEditingController();
-  TextEditingController selectedExamController = TextEditingController();
-
-  bool isc1Selected = false;
-  bool isc2Selected = false;
-  bool isc3Selected = false;
-  bool isc4Selected = false;
-  bool isc5Selected = false;
-
-  Certificate? selectedCertificate = Certificate.yes;
-  Exam? selectedExam = Exam.yes;
-
   @override
   Widget build(BuildContext context) {
     double fontSize = MediaQuery.of(context).size.width * 0.04;
@@ -98,11 +100,11 @@ class _PaintingState extends State<Painting> {
               color: Color(0xFF6F35A5),
             ),
           ),
-          value: isc1Selected,
+          value: isp1Selected,
           onChanged: (newValue) {
             setState(() {
-              isc1Selected = newValue ?? false;
-              isc1Controller.text = isc1Selected.toString(); // Added line
+              isp1Selected = newValue ?? false;
+              isp1Controller.text = isp1Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -120,11 +122,11 @@ class _PaintingState extends State<Painting> {
               color: Color(0xFF6F35A5),
             ),
           ),
-          value: isc2Selected,
+          value: isp2Selected,
           onChanged: (newValue) {
             setState(() {
-              isc2Selected = newValue ?? false;
-              isc2Controller.text = isc2Selected.toString(); // Added line
+              isp2Selected = newValue ?? false;
+              isp2Controller.text = isp2Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -132,7 +134,6 @@ class _PaintingState extends State<Painting> {
           ),
           controlAffinity: ListTileControlAffinity.leading,
         ),
-
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
           title: Text(
@@ -143,11 +144,11 @@ class _PaintingState extends State<Painting> {
               color: Color(0xFF6F35A5),
             ),
           ),
-          value: isc3Selected,
+          value: isp3Selected,
           onChanged: (newValue) {
             setState(() {
-              isc3Selected = newValue ?? false;
-              isc3Controller.text = isc3Selected.toString(); // Added line
+              isp3Selected = newValue ?? false;
+              isp3Controller.text = isp3Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -155,7 +156,6 @@ class _PaintingState extends State<Painting> {
           ),
           controlAffinity: ListTileControlAffinity.leading,
         ),
-
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
           title: Text(
@@ -166,11 +166,11 @@ class _PaintingState extends State<Painting> {
               color: Color(0xFF6F35A5),
             ),
           ),
-          value: isc4Selected,
+          value: isp4Selected,
           onChanged: (newValue) {
             setState(() {
-              isc4Selected = newValue ?? false;
-              isc4Controller.text = isc4Selected.toString(); // Added line
+              isp4Selected = newValue ?? false;
+              isp4Controller.text = isp4Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -188,11 +188,11 @@ class _PaintingState extends State<Painting> {
               color: Color(0xFF6F35A5),
             ),
           ),
-          value: isc5Selected,
+          value: isp5Selected,
           onChanged: (newValue) {
             setState(() {
-              isc5Selected = newValue ?? false;
-              isc5Controller.text = isc5Selected.toString(); // Added line
+              isp5Selected = newValue ?? false;
+              isp5Controller.text = isp5Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -219,7 +219,6 @@ class _PaintingState extends State<Painting> {
           ),
         ),
         new ListTile(
-          //leading: const Icon(Icons.email,color: Colors.black,size: 40),
           title: new TextFormField(
             controller: numberOfStudentsController, // Added line
             validator: (value) {
@@ -254,7 +253,6 @@ class _PaintingState extends State<Painting> {
           ),
         ),
         new ListTile(
-          //leading: const Icon(Icons.email,color: Colors.black,size: 40),
           title: new TextFormField(
             controller: classDescriptionController, // Added line
             validator: (value) {
@@ -270,7 +268,6 @@ class _PaintingState extends State<Painting> {
             ),
           ),
         ),
-
         Padding(
           padding: EdgeInsets.symmetric(
             vertical: 0.5,
@@ -365,7 +362,6 @@ class _PaintingState extends State<Painting> {
             ),
           ],
         ),
-
         Row(
           children: <Widget>[
             Padding(
@@ -434,5 +430,52 @@ class _PaintingState extends State<Painting> {
         ),
       ],
     );
+  }
+}
+
+class SharedPreferencesManager {
+  static SharedPreferences? _prefs;
+
+  // Initialize SharedPreferences
+  static Future<void> init() async {
+    _prefs = await SharedPreferences.getInstance();
+  }
+
+  // Store values in SharedPreferences
+  static Future<void> saveControllerValues() async {
+    if (_prefs == null) {
+      await init();
+    }
+    _prefs!.setString('paintingType', paintingTypeController.text);
+    _prefs!.setString('numberOfStudents', numberOfStudentsController.text);
+    _prefs!.setString('classDescription', classDescriptionController.text);
+    _prefs!.setBool('isp1Selected', isp1Selected);
+    _prefs!.setBool('isp2Selected', isp2Selected);
+    _prefs!.setBool('isp3Selected', isp3Selected);
+    _prefs!.setBool('isp4Selected', isp4Selected);
+    _prefs!.setBool('isp5Selected', isp5Selected);
+    _prefs!
+        .setString('selectedCertificate', selectedCertificateController.text);
+    _prefs!.setString('selectedExam', selectedExamController.text);
+  }
+
+  // Retrieve values from SharedPreferences
+  static Future<void> loadControllerValues() async {
+    if (_prefs == null) {
+      await init();
+    }
+    paintingTypeController.text = _prefs!.getString('paintingType') ?? '';
+    numberOfStudentsController.text =
+        _prefs!.getString('numberOfStudents') ?? '';
+    classDescriptionController.text =
+        _prefs!.getString('classDescription') ?? '';
+    isp1Selected = _prefs!.getBool('isp1Selected') ?? false;
+    isp2Selected = _prefs!.getBool('isp2Selected') ?? false;
+    isp3Selected = _prefs!.getBool('isp3Selected') ?? false;
+    isp4Selected = _prefs!.getBool('isp4Selected') ?? false;
+    isp5Selected = _prefs!.getBool('isp5Selected') ?? false;
+    selectedCertificateController.text =
+        _prefs!.getString('selectedCertificate') ?? '';
+    selectedExamController.text = _prefs!.getString('selectedExam') ?? '';
   }
 }

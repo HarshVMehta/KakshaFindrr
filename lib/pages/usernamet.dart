@@ -4,6 +4,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:sizer/sizer.dart';
 import 'package:classfindr/utils/routes.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:classfindr/pages/teacher.dart';
 
 class usernamet extends StatefulWidget {
   _usernametState createState() => _usernametState();
@@ -12,9 +14,15 @@ class usernamet extends StatefulWidget {
 class _usernametState extends State<usernamet> {
   final back = "assets/login.webp";
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  TextEditingController usernameController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
+  TextEditingController tusernameController = TextEditingController();
+  TextEditingController tpasswordController = TextEditingController();
   late String username;
+
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferencesManager.loadControllerValues();
+  }
 
   bool _obscureText = false;
   void _toggle() {
@@ -22,13 +30,15 @@ class _usernametState extends State<usernamet> {
       _obscureText = !_obscureText; // Toggle the value
     });
   }
+
   void dispose() {
-    passwordController.dispose();
+    tpasswordController.dispose();
     super.dispose();
   }
-  void initState() {
+
+  void initState1() {
     super.initState();
-    passwordController = TextEditingController();
+    tpasswordController = TextEditingController();
   }
 
   getUsername(Username) {
@@ -38,7 +48,7 @@ class _usernametState extends State<usernamet> {
   bool isUsernameAlreadyTaken = false;
 
   createUsername() async {
-    final username = usernameController.text;
+    final username = tusernameController.text;
     final usernameExists = await isUsernameTaken(username);
 
     setState(() {
@@ -47,15 +57,63 @@ class _usernametState extends State<usernamet> {
 
     if (!usernameExists) {
       // Username is unique, create it in Firestore
-      DocumentReference documentReference = FirebaseFirestore.instance
-          .collection("StudentUsername")
-          .doc(username);
+      DocumentReference documentReference =
+          FirebaseFirestore.instance.collection("teachers_data").doc(username);
 
-      Map<String, dynamic> students = {
-        "StudentUsername": username,
+      Map<String, dynamic> teachers = {
+        "TeacherUsername": username,
+        "selectedclass":
+            selectedclass, // Replace with the actual value for selectedclass
+
+        "tpassword": tpasswordController.text,
+        "tname": tnameController
+            .text, // Replace with the actual value from tnameController
+        "tlname": tlnameController
+            .text, // Replace with the actual value from tlnameController
+        "tphone": tphoneController
+            .text, // Replace with the actual value from tphoneController
+        "tselectedGender":
+            tselectedGender, // Replace with the actual value for selectedGender
+        "tselectedDate":
+            tselectedDate, // Replace with the actual value for selectedDate
+        "thomeAddress": thomeAddressController
+            .text, // Replace with the actual value from homeAddressController
+        "tclassAddress": tclassAddressController
+            .text, // Replace with the actual value from classAddressController
+        "tcity": tcityController
+            .text, // Replace with the actual value from cityController
+        "tpincode": tpincodeController
+            .text, // Replace with the actual value from pincodeController
+        // Continue adding values for other fields in the same way
+
+        "tcity1": tcity1Controller
+            .text, // Replace with the actual value from city1Controller
+        "tpincode1": tpincode1Controller
+            .text, // Replace with the actual value from pincode1Controller
+        "tclass2Address": tclass2AddressController
+            .text, // Replace with the actual value from class2AddressController
+        "tcity2": tcity2Controller
+            .text, // Replace with the actual value from city2Controller
+        "tpincode2": tpincode2Controller
+            .text, // Replace with the actual value from pincode2Controller
+        "morningStart": morningStartController
+            .text, // Replace with the actual value from morningStartController
+        "morningEnd": morningEndController
+            .text, // Replace with the actual value from morningEndController
+        "afternoonStart": afternoonStartController
+            .text, // Replace with the actual value from afternoonStartController
+        "afternoonEnd": afternoonEndController
+            .text, // Replace with the actual value from afternoonEndController
+        "eveningStart": eveningStartController
+            .text, // Replace with the actual value from eveningStartController
+        "eveningEnd": eveningEndController
+            .text, // Replace with the actual value from eveningEndController
+        "nightStart": nightStartController
+            .text, // Replace with the actual value from nightStartController
+        "nightEnd": nightEndController.text,
       };
 
-      await documentReference.set(students);
+      await documentReference.set(teachers);
       print("$username created");
 
       Navigator.pushNamed(context, MyRoutes.homeRoute);
@@ -64,7 +122,7 @@ class _usernametState extends State<usernamet> {
 
   Future<bool> isUsernameTaken(String username) async {
     final snapshot = await FirebaseFirestore.instance
-        .collection("StudentUsername")
+        .collection("teacher_data")
         .doc(username)
         .get();
 
@@ -74,13 +132,9 @@ class _usernametState extends State<usernamet> {
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
-      double fontSize = MediaQuery
-          .of(context)
-          .size
-          .width * 0.05;
+      double fontSize = MediaQuery.of(context).size.width * 0.05;
 
       return Scaffold(
-
         body: Container(
           color: Colors.white,
           child: SingleChildScrollView(
@@ -113,7 +167,7 @@ class _usernametState extends State<usernamet> {
                         color: Color(0xFF6F35A5), size: 40),
                     title: Container(
                       child: TextFormField(
-                        controller: usernameController,
+                        controller: tusernameController,
                         keyboardType: TextInputType.text,
                         decoration: InputDecoration(
                           labelText: "Username",
@@ -136,8 +190,7 @@ class _usernametState extends State<usernamet> {
                               borderSide: BorderSide(
                                 width: 1,
                                 color: Color(0xFF6910a8),
-                              )
-                          ),
+                              )),
                           prefixText: 'T-',
                           errorText: isUsernameAlreadyTaken
                               ? 'This username is already taken.'
@@ -161,44 +214,46 @@ class _usernametState extends State<usernamet> {
                           color: Color(0xFF6F35A5), size: 40),
                       title: Container(
                           child: TextFormField(
-                            controller: passwordController,
-                            obscureText: _obscureText,
-                            textInputAction: TextInputAction.done,
-                            decoration: InputDecoration(
-                              labelText: "Password",
-                              suffixIcon: IconButton(
-                                icon: Icon(
-                                  _obscureText ? Icons.visibility_off : Icons.visibility,
-                                ),
-                                onPressed: _toggle,
-                              ),
-                              labelStyle:GoogleFonts.baskervville(color: Colors.black,fontWeight: FontWeight.bold,fontSize: fontSize),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(40),
-                                borderSide: BorderSide(
-                                  width: 1,
-                                  color: Color(0xFF6910a8),
-                                ),
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(40),
-                                  borderSide: BorderSide(
-                                    width: 1,
-                                    color: Color(0xFF6910a8),
-                                  )
-                              ),
+                        controller: tpasswordController,
+                        obscureText: _obscureText,
+                        textInputAction: TextInputAction.done,
+                        decoration: InputDecoration(
+                          labelText: "Password",
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscureText
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
                             ),
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Please enter a password';
-                              } else if (!isPasswordValid(value)) {
-                                return 'Password must be at least 8 characters long \n and contain at least one letter and one number';
-                              }
-                              return null; // Return null if the input is valid
-                            },
-                          )
-                      )
-                  ),
+                            onPressed: _toggle,
+                          ),
+                          labelStyle: GoogleFonts.baskervville(
+                              color: Colors.black,
+                              fontWeight: FontWeight.bold,
+                              fontSize: fontSize),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(40),
+                            borderSide: BorderSide(
+                              width: 1,
+                              color: Color(0xFF6910a8),
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(40),
+                              borderSide: BorderSide(
+                                width: 1,
+                                color: Color(0xFF6910a8),
+                              )),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter a password';
+                          } else if (!isPasswordValid(value)) {
+                            return 'Password must be at least 8 characters long \n and contain at least one letter and one number';
+                          }
+                          return null; // Return null if the input is valid
+                        },
+                      ))),
                   Align(
                     alignment: Alignment.bottomRight,
                     child: ElevatedButton(
@@ -241,4 +296,51 @@ bool isPasswordValid(String password) {
 
   // Use the RegExp's 'hasMatch' method to check if the password is valid
   return passwordRegex.hasMatch(password);
+}
+
+class SharedPreferencesManager {
+  static SharedPreferences? _prefs;
+
+  // Initialize shared preferences
+  static Future<void> init() async {
+    _prefs = await SharedPreferences.getInstance();
+  }
+
+  static Future<void> loadControllerValues() async {
+    if (_prefs == null) {
+      await init();
+    }
+    selectedclass = _prefs!.getString('selectedclass') ?? "None";
+    tnameController.text = _prefs!.getString('tname') ?? "";
+    tlnameController.text = _prefs!.getString('tlname') ?? "";
+    tphoneController.text = _prefs!.getString('tphone') ?? "";
+
+    int genderIndex = _prefs!.getInt('tselectedGender') ?? 0;
+    tselectedGender = Gender.values[genderIndex];
+
+    String? selectedDateString = _prefs!.getString('tselectedDate');
+    tselectedDate = selectedDateString != null
+        ? DateTime.tryParse(selectedDateString)
+        : null;
+
+    tnumberOfBranches = _prefs!.getInt('tnumberOfBranches') ?? 0;
+    thomeAddressController.text = _prefs!.getString('thomeAddress') ?? "";
+    tclassAddressController.text = _prefs!.getString('tclassAddress') ?? "";
+    tcityController.text = _prefs!.getString('tcity') ?? "";
+    tpincodeController.text = _prefs!.getString('tpincode') ?? "";
+    tcity1Controller.text = _prefs!.getString('tcity1') ?? "";
+    tpincode1Controller.text = _prefs!.getString('tpincode1') ?? "";
+    tclass2AddressController.text = _prefs!.getString('tclass2Address') ?? "";
+    tcity2Controller.text = _prefs!.getString('tcity2') ?? "";
+    tpincode2Controller.text = _prefs!.getString('tpincode2') ?? "";
+
+    morningStartController.text = _prefs!.getString('morningStart') ?? "";
+    morningEndController.text = _prefs!.getString('morningEnd') ?? "";
+    afternoonStartController.text = _prefs!.getString('afternoonStart') ?? "";
+    afternoonEndController.text = _prefs!.getString('afternoonEnd') ?? "";
+    eveningStartController.text = _prefs!.getString('eveningStart') ?? "";
+    eveningEndController.text = _prefs!.getString('eveningEnd') ?? "";
+    nightStartController.text = _prefs!.getString('nightStart') ?? "";
+    nightEndController.text = _prefs!.getString('nightEnd') ?? "";
+  }
 }

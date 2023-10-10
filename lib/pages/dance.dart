@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 enum Certificate { yes, no }
+
 enum Exam { yes, no }
 
 class Dance extends StatefulWidget {
@@ -9,28 +11,28 @@ class Dance extends StatefulWidget {
   _DanceState createState() => _DanceState();
 }
 
+TextEditingController danceTypeController = TextEditingController();
+TextEditingController numberOfStudentsController = TextEditingController();
+TextEditingController classDescriptionController = TextEditingController();
+
+TextEditingController isd1Controller = TextEditingController();
+TextEditingController isd2Controller = TextEditingController();
+TextEditingController isd3Controller = TextEditingController();
+TextEditingController isd4Controller = TextEditingController();
+TextEditingController isd5Controller = TextEditingController();
+TextEditingController selectedCertificateController = TextEditingController();
+TextEditingController selectedExamController = TextEditingController();
+
+bool isd1Selected = false;
+bool isd2Selected = false;
+bool isd3Selected = false;
+bool isd4Selected = false;
+bool isd5Selected = false;
+
+Certificate? selectedCertificate = Certificate.yes;
+Exam? selectedExam = Exam.yes;
+
 class _DanceState extends State<Dance> {
-  TextEditingController danceTypeController = TextEditingController();
-  TextEditingController numberOfStudentsController = TextEditingController();
-  TextEditingController classDescriptionController = TextEditingController();
-
-  TextEditingController isc1Controller = TextEditingController();
-  TextEditingController isc2Controller = TextEditingController();
-  TextEditingController isc3Controller = TextEditingController();
-  TextEditingController isc4Controller = TextEditingController();
-  TextEditingController isc5Controller = TextEditingController();
-  TextEditingController selectedCertificateController = TextEditingController();
-  TextEditingController selectedExamController = TextEditingController();
-
-  bool isc1Selected = false;
-  bool isc2Selected = false;
-  bool isc3Selected = false;
-  bool isc4Selected = false;
-  bool isc5Selected = false;
-
-  Certificate? selectedCertificate = Certificate.yes;
-  Exam? selectedExam = Exam.yes;
-
   @override
   Widget build(BuildContext context) {
     double fontSize = MediaQuery.of(context).size.width * 0.04;
@@ -98,11 +100,11 @@ class _DanceState extends State<Dance> {
               color: Color(0xFF6F35A5),
             ),
           ),
-          value: isc1Selected,
+          value: isd1Selected,
           onChanged: (newValue) {
             setState(() {
-              isc1Selected = newValue ?? false;
-              isc1Controller.text = isc1Selected.toString(); // Added line
+              isd1Selected = newValue ?? false;
+              isd1Controller.text = isd1Selected.toString(); // Updated line
             });
           },
           visualDensity: VisualDensity(
@@ -120,11 +122,11 @@ class _DanceState extends State<Dance> {
               color: Color(0xFF6F35A5),
             ),
           ),
-          value: isc2Selected,
+          value: isd2Selected,
           onChanged: (newValue) {
             setState(() {
-              isc2Selected = newValue ?? false;
-              isc2Controller.text = isc2Selected.toString(); // Added line
+              isd2Selected = newValue ?? false;
+              isd2Controller.text = isd2Selected.toString(); // Updated line
             });
           },
           visualDensity: VisualDensity(
@@ -132,7 +134,6 @@ class _DanceState extends State<Dance> {
           ),
           controlAffinity: ListTileControlAffinity.leading,
         ),
-
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
           title: Text(
@@ -143,11 +144,11 @@ class _DanceState extends State<Dance> {
               color: Color(0xFF6F35A5),
             ),
           ),
-          value: isc3Selected,
+          value: isd3Selected,
           onChanged: (newValue) {
             setState(() {
-              isc3Selected = newValue ?? false;
-              isc3Controller.text = isc3Selected.toString(); // Added line
+              isd3Selected = newValue ?? false;
+              isd3Controller.text = isd3Selected.toString(); // Updated line
             });
           },
           visualDensity: VisualDensity(
@@ -155,7 +156,6 @@ class _DanceState extends State<Dance> {
           ),
           controlAffinity: ListTileControlAffinity.leading,
         ),
-
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
           title: Text(
@@ -166,11 +166,11 @@ class _DanceState extends State<Dance> {
               color: Color(0xFF6F35A5),
             ),
           ),
-          value: isc4Selected,
+          value: isd4Selected,
           onChanged: (newValue) {
             setState(() {
-              isc4Selected = newValue ?? false;
-              isc4Controller.text = isc4Selected.toString(); // Added line
+              isd4Selected = newValue ?? false;
+              isd4Controller.text = isd4Selected.toString(); // Updated line
             });
           },
           visualDensity: VisualDensity(
@@ -188,11 +188,11 @@ class _DanceState extends State<Dance> {
               color: Color(0xFF6F35A5),
             ),
           ),
-          value: isc5Selected,
+          value: isd5Selected,
           onChanged: (newValue) {
             setState(() {
-              isc5Selected = newValue ?? false;
-              isc5Controller.text = isc5Selected.toString(); // Added line
+              isd5Selected = newValue ?? false;
+              isd5Controller.text = isd5Selected.toString(); // Updated line
             });
           },
           visualDensity: VisualDensity(
@@ -219,9 +219,8 @@ class _DanceState extends State<Dance> {
           ),
         ),
         new ListTile(
-          //leading: const Icon(Icons.email,color: Colors.black,size: 40),
           title: new TextFormField(
-            controller: numberOfStudentsController, // Added line
+            controller: numberOfStudentsController,
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -254,9 +253,8 @@ class _DanceState extends State<Dance> {
           ),
         ),
         new ListTile(
-          //leading: const Icon(Icons.email,color: Colors.black,size: 40),
           title: new TextFormField(
-            controller: classDescriptionController, // Added line
+            controller: classDescriptionController,
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -270,27 +268,24 @@ class _DanceState extends State<Dance> {
             ),
           ),
         ),
-
         Padding(
           padding: EdgeInsets.symmetric(
             vertical: 0.5,
             horizontal: 0.0,
           ),
         ),
-        Row(
-            children: <Widget>[
-              Text(
-                ' Certificate Provided By You :',
-                style: GoogleFonts.baskervville(
-                  textStyle: TextStyle(
-                    fontSize: fontSize,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF6F35A5),
-                  ),
-                ),
+        Row(children: <Widget>[
+          Text(
+            ' Certificate Provided By You :',
+            style: GoogleFonts.baskervville(
+              textStyle: TextStyle(
+                fontSize: fontSize,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF6F35A5),
               ),
-            ]
-        ),
+            ),
+          ),
+        ]),
         Row(
           children: <Widget>[
             Padding(
@@ -307,7 +302,7 @@ class _DanceState extends State<Dance> {
                 setState(() {
                   selectedCertificate = value;
                   selectedCertificateController.text =
-                      selectedCertificate.toString(); // Added line
+                      selectedCertificate.toString();
                 });
               },
             ),
@@ -333,7 +328,7 @@ class _DanceState extends State<Dance> {
                 setState(() {
                   selectedCertificate = value;
                   selectedCertificateController.text =
-                      selectedCertificate.toString(); // Added line
+                      selectedCertificate.toString();
                 });
               },
             ),
@@ -353,19 +348,16 @@ class _DanceState extends State<Dance> {
             horizontal: 0.0,
           ),
         ),
-        Row(
-            children: <Widget>[
-              Text(
-                ' Do you prepare students for exams :',
-                style: GoogleFonts.baskervville(
-                  fontSize: fontSize,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF6F35A5),
-                ),
-              ),
-            ]
-        ),
-
+        Row(children: <Widget>[
+          Text(
+            ' Do you prepare students for exams :',
+            style: GoogleFonts.baskervville(
+              fontSize: fontSize,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF6F35A5),
+            ),
+          ),
+        ]),
         Row(
           children: <Widget>[
             Padding(
@@ -381,8 +373,7 @@ class _DanceState extends State<Dance> {
               onChanged: (Exam? value) {
                 setState(() {
                   selectedExam = value;
-                  selectedExamController.text =
-                      selectedExam.toString(); // Added line
+                  selectedExamController.text = selectedExam.toString();
                 });
               },
             ),
@@ -409,8 +400,7 @@ class _DanceState extends State<Dance> {
               onChanged: (Exam? value) {
                 setState(() {
                   selectedExam = value;
-                  selectedExamController.text =
-                      selectedExam.toString(); // Added line
+                  selectedExamController.text = selectedExam.toString();
                 });
               },
             ),
@@ -429,10 +419,61 @@ class _DanceState extends State<Dance> {
         Padding(
           padding: EdgeInsets.symmetric(
             vertical: 0.5,
-            horizontal: 10.0,
+            horizontal: 0.0,
           ),
         ),
       ],
+    );
+  }
+}
+
+class SharedPreferencesManager {
+  static SharedPreferences? _prefs;
+
+  // Initialize SharedPreferences
+  static Future<void> init() async {
+    _prefs = await SharedPreferences.getInstance();
+  }
+
+  // Store values in SharedPreferences
+  static Future<void> saveControllerValues() async {
+    if (_prefs == null) {
+      await init();
+    }
+
+    _prefs?.setString('danceType', danceTypeController.text);
+    _prefs?.setBool('isd1Selected', isd1Selected);
+    _prefs?.setBool('isd2Selected', isd2Selected);
+    _prefs?.setBool('isd3Selected', isd3Selected);
+    _prefs?.setBool('isd4Selected', isd4Selected);
+    _prefs?.setBool('isd5Selected', isd5Selected);
+    _prefs?.setString('numberOfStudents', numberOfStudentsController.text);
+    _prefs?.setString('classDescription', classDescriptionController.text);
+    _prefs?.setString('selectedCertificate', selectedCertificate.toString());
+    _prefs?.setString('selectedExam', selectedExam.toString());
+  }
+
+  static Future<void> loadControllerValues() async {
+    if (_prefs == null) {
+      await init();
+    }
+    danceTypeController.text = _prefs?.getString('danceType') ?? '';
+    isd1Selected = _prefs?.getBool('isd1Selected') ?? false;
+    isd2Selected = _prefs?.getBool('isd2Selected') ?? false;
+    isd3Selected = _prefs?.getBool('isd3Selected') ?? false;
+    isd4Selected = _prefs?.getBool('isd4Selected') ?? false;
+    isd5Selected = _prefs?.getBool('isd5Selected') ?? false;
+    numberOfStudentsController.text =
+        _prefs?.getString('numberOfStudents') ?? '';
+    classDescriptionController.text =
+        _prefs?.getString('classDescription') ?? '';
+    selectedCertificate = Certificate.values.firstWhere(
+      (value) => value.toString() == _prefs?.getString('selectedCertificate'),
+      orElse: () => Certificate.yes,
+    );
+    selectedExam = Exam.values.firstWhere(
+      (value) => value.toString() == _prefs?.getString('selectedExam'),
+      orElse: () => Exam.yes,
     );
   }
 }

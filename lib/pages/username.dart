@@ -4,6 +4,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:sizer/sizer.dart';
 import 'package:classfindr/utils/routes.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
 import 'package:classfindr/pages/student.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -53,12 +55,20 @@ class _UsernamePageState extends State<UsernamePage> {
     });
     if (_formKey.currentState!.validate()) {
       if (!usernameExists) {
+        UserCredential userCredential =
+            await FirebaseAuth.instance.createUserWithEmailAndPassword(
+          email: emailController.text,
+          password: passwordController.text,
+        );
+
         DocumentReference documentReference = FirebaseFirestore.instance
-            .collection("StudentUsername")
+            .collection("students_data")
             .doc(username);
         Map<String, dynamic> students = {
           "StudentUsername": username,
+          "password": passwordController.text,
           "phone": phoneController.text,
+          "email": emailController.text,
           "name": nameController.text,
           "lname": lnameController.text,
           "selectedGender": selectedGender.toString(),
@@ -77,7 +87,7 @@ class _UsernamePageState extends State<UsernamePage> {
 
   Future<bool> isUsernameTaken(String username) async {
     final snapshot = await FirebaseFirestore.instance
-        .collection("StudentUsername")
+        .collection("students_data")
         .doc(username)
         .get();
 
@@ -175,45 +185,45 @@ class _UsernamePageState extends State<UsernamePage> {
                           color: Color(0xFF6F35A5), size: 40),
                       title: Container(
                           child: TextFormField(
-                            controller: passwordController,
-                            obscureText: _obscureText,
-                            textInputAction: TextInputAction.done,
-                            decoration: InputDecoration(
-                              labelText: "Password",
-                              labelStyle: GoogleFonts.baskervville(
-                                  color: Color(0xFF6F35A5),
-                                  fontWeight: FontWeight.bold),
-                              suffixIcon: IconButton(
-                                icon: Icon(
-                                  _obscureText
-                                      ? Icons.visibility_off
-                                      : Icons.visibility,
-                                ),
-                                onPressed: _toggle,
-                              ),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(40),
-                                borderSide: BorderSide(
-                                  width: 1,
-                                  color: Color(0xFF6910a8),
-                                ),
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(40),
-                                  borderSide: BorderSide(
-                                    width: 1,
-                                    color: Color(0xFF6910a8),
-                                  )),
+                        controller: passwordController,
+                        obscureText: _obscureText,
+                        textInputAction: TextInputAction.done,
+                        decoration: InputDecoration(
+                          labelText: "Password",
+                          labelStyle: GoogleFonts.baskervville(
+                              color: Color(0xFF6F35A5),
+                              fontWeight: FontWeight.bold),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscureText
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
                             ),
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Please enter a password';
-                              } /*else if (!isPasswordValid(value)) {
+                            onPressed: _toggle,
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(40),
+                            borderSide: BorderSide(
+                              width: 1,
+                              color: Color(0xFF6910a8),
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(40),
+                              borderSide: BorderSide(
+                                width: 1,
+                                color: Color(0xFF6910a8),
+                              )),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter a password';
+                          } /*else if (!isPasswordValid(value)) {
                                 return 'Password must be at least 8 characters long \n and contain at least one letter and one number';
                               }*/
-                              return null; // Return null if the input is valid
-                            },
-                          ))),
+                          return null; // Return null if the input is valid
+                        },
+                      ))),
                   Align(
                     alignment: Alignment.bottomRight,
                     child: ElevatedButton(

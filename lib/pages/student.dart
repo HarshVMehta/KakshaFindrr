@@ -67,11 +67,11 @@ class _StudentPageState extends State<StudentPage> {
   Future<void> _checkEmailUniqueness(BuildContext context) async {
     // Create a reference to your Firestore collection
     CollectionReference students =
-    FirebaseFirestore.instance.collection('students');
+        FirebaseFirestore.instance.collection('students_data');
 
     // Check if the email already exists in Firestore
     QuerySnapshot emailCheck =
-    await students.where('email', isEqualTo: emailController.text).get();
+        await students.where('email', isEqualTo: emailController.text).get();
 
     if (emailCheck.docs.isNotEmpty) {
       // Email already exists, set the error message
@@ -79,6 +79,7 @@ class _StudentPageState extends State<StudentPage> {
         emailError = 'Email already exists. Please use a different email.';
       });
     } else {
+      SharedPreferencesManager.saveControllerValues();
       // await students.add({
       //   'first_name': nameController.text,
       //   'last_name': lnameController.text,
@@ -98,17 +99,13 @@ class _StudentPageState extends State<StudentPage> {
 
   void _navigateToNextScreen() {
     // Navigate to the next screen or perform other actions
-    Navigator.pushNamed(context, MyRoutes.otpgeneratorRoute);
+    Navigator.pushReplacementNamed(context, MyRoutes.otpgeneratorRoute);
   }
-
 
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
-      double fontSize = MediaQuery
-          .of(context)
-          .size
-          .width * 0.04;
+      double fontSize = MediaQuery.of(context).size.width * 0.04;
       return Scaffold(
         appBar: AppBar(
           backgroundColor: Color(0xFF7b2cbf),
@@ -338,7 +335,7 @@ class _StudentPageState extends State<StudentPage> {
                         keyboardType: TextInputType
                             .emailAddress, // Set the keyboard type to email address
                         controller:
-                        emailController, // Use the appropriate controller for email
+                            emailController, // Use the appropriate controller for email
                         decoration: InputDecoration(
                           hintText: "E-mail",
                           hintStyle: GoogleFonts.baskervville(
@@ -403,18 +400,16 @@ class _StudentPageState extends State<StudentPage> {
                       children: [
                         CSCPicker(
                           dropdownDecoration: BoxDecoration(
-                              borderRadius:
-                              BorderRadius.all(Radius.circular(10)),
+                            borderRadius: BorderRadius.all(Radius.circular(10)),
+                            color: Color(0xFFF1E6FF),
+                            border: Border.all(
                               color: Color(0xFFF1E6FF),
-                              border: Border.all(
-                                  color: Color(0xFFF1E6FF), width: 1,
-                              ),
+                              width: 1,
+                            ),
                           ),
-
                           onCountryChanged: (value) {
                             setState(() {
-                              selectedCountry =
-                                  value;
+                              selectedCountry = value;
                               // Update the selected country
                             });
                           },
@@ -432,12 +427,13 @@ class _StudentPageState extends State<StudentPage> {
                           defaultCountry: CscCountry.India,
                           showStates: true,
                           showCities: true,
-                          selectedItemStyle: GoogleFonts.baskervville(fontSize: fontSize ),
+                          selectedItemStyle:
+                              GoogleFonts.baskervville(fontSize: fontSize),
                         ),
                         if (cscPickerError != null)
                           Text(
                             cscPickerError!,
-                            style :GoogleFonts.baskervville(color: Colors.red),
+                            style: GoogleFonts.baskervville(color: Colors.red),
                           ),
                       ],
                     ),
@@ -503,29 +499,32 @@ class _StudentPageState extends State<StudentPage> {
                           }
                           // Create a reference to your Firestore collection
                           CollectionReference students =
-                          FirebaseFirestore.instance.collection('students');
+                              FirebaseFirestore.instance.collection('students');
                           await _checkEmailUniqueness(context);
                         }
                       },
                       style: ElevatedButton.styleFrom(
-                          minimumSize: Size(130,50),
-                          backgroundColor: Color(0xFF6F35A5),
+                        minimumSize: Size(130, 50),
+                        backgroundColor: Color(0xFF6F35A5),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10.0),),),
-                      child: Text('Next',
+                          borderRadius: BorderRadius.circular(10.0),
+                        ),
+                      ),
+                      child: Text(
+                        'Next',
                         style: GoogleFonts.baskervville(
                             textStyle: TextStyle(
                                 color: Colors.white,
                                 fontSize: fontSize,
-                                fontWeight: FontWeight.bold)
-                        ),
+                                fontWeight: FontWeight.bold)),
                       ),
                     ),
                   ),
-                  Padding(padding: EdgeInsets.symmetric(
-                    vertical: 0.5.h,
-                    horizontal: 0.h,
-                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      vertical: 0.5.h,
+                      horizontal: 0.h,
+                    ),
                   ),
                 ],
               ),
@@ -553,6 +552,7 @@ class SharedPreferencesManager {
 
     // Save controller values
     _prefs!.setString('name', nameController.text);
+
     _prefs!.setString('lname', lnameController.text);
     _prefs!.setString('phone', phoneController.text);
     _prefs!.setString('email', emailController.text);
@@ -581,4 +581,3 @@ class SharedPreferencesManager {
     enteredPincode = _prefs!.getString('enteredPincode');
   }
 }
-

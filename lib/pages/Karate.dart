@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 enum Certificate { yes, no }
+
 enum Exam { yes, no }
 
 class Karate extends StatefulWidget {
@@ -9,28 +11,28 @@ class Karate extends StatefulWidget {
   _KarateState createState() => _KarateState();
 }
 
+TextEditingController karateTypeController = TextEditingController();
+TextEditingController numberOfStudentsController = TextEditingController();
+TextEditingController classDescriptionController = TextEditingController();
+
+TextEditingController isk1Controller = TextEditingController();
+TextEditingController isk2Controller = TextEditingController();
+TextEditingController isk3Controller = TextEditingController();
+TextEditingController isk4Controller = TextEditingController();
+TextEditingController isk5Controller = TextEditingController();
+TextEditingController selectedCertificateController = TextEditingController();
+TextEditingController selectedExamController = TextEditingController();
+
+bool isk1Selected = false;
+bool isk2Selected = false;
+bool isk3Selected = false;
+bool isk4Selected = false;
+bool isk5Selected = false;
+
+Certificate? selectedCertificate = Certificate.yes;
+Exam? selectedExam = Exam.yes;
+
 class _KarateState extends State<Karate> {
-  TextEditingController karateTypeController = TextEditingController();
-  TextEditingController numberOfStudentsController = TextEditingController();
-  TextEditingController classDescriptionController = TextEditingController();
-
-  TextEditingController isc1Controller = TextEditingController();
-  TextEditingController isc2Controller = TextEditingController();
-  TextEditingController isc3Controller = TextEditingController();
-  TextEditingController isc4Controller = TextEditingController();
-  TextEditingController isc5Controller = TextEditingController();
-  TextEditingController selectedCertificateController = TextEditingController();
-  TextEditingController selectedExamController = TextEditingController();
-
-  bool isc1Selected = false;
-  bool isc2Selected = false;
-  bool isc3Selected = false;
-  bool isc4Selected = false;
-  bool isc5Selected = false;
-
-  Certificate? selectedCertificate = Certificate.yes;
-  Exam? selectedExam = Exam.yes;
-
   @override
   Widget build(BuildContext context) {
     double fontSize = MediaQuery.of(context).size.width * 0.04;
@@ -98,11 +100,11 @@ class _KarateState extends State<Karate> {
               color: Color(0xFF6F35A5),
             ),
           ),
-          value: isc1Selected,
+          value: isk1Selected,
           onChanged: (newValue) {
             setState(() {
-              isc1Selected = newValue ?? false;
-              isc1Controller.text = isc1Selected.toString(); // Added line
+              isk1Selected = newValue ?? false;
+              isk1Controller.text = isk1Selected.toString(); // Updated line
             });
           },
           visualDensity: VisualDensity(
@@ -120,11 +122,11 @@ class _KarateState extends State<Karate> {
               color: Color(0xFF6F35A5),
             ),
           ),
-          value: isc2Selected,
+          value: isk2Selected,
           onChanged: (newValue) {
             setState(() {
-              isc2Selected = newValue ?? false;
-              isc2Controller.text = isc2Selected.toString(); // Added line
+              isk2Selected = newValue ?? false;
+              isk2Controller.text = isk2Selected.toString(); // Updated line
             });
           },
           visualDensity: VisualDensity(
@@ -132,7 +134,6 @@ class _KarateState extends State<Karate> {
           ),
           controlAffinity: ListTileControlAffinity.leading,
         ),
-
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
           title: Text(
@@ -143,11 +144,11 @@ class _KarateState extends State<Karate> {
               color: Color(0xFF6F35A5),
             ),
           ),
-          value: isc3Selected,
+          value: isk3Selected,
           onChanged: (newValue) {
             setState(() {
-              isc3Selected = newValue ?? false;
-              isc3Controller.text = isc3Selected.toString(); // Added line
+              isk3Selected = newValue ?? false;
+              isk3Controller.text = isk3Selected.toString(); // Updated line
             });
           },
           visualDensity: VisualDensity(
@@ -155,7 +156,6 @@ class _KarateState extends State<Karate> {
           ),
           controlAffinity: ListTileControlAffinity.leading,
         ),
-
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
           title: Text(
@@ -166,11 +166,11 @@ class _KarateState extends State<Karate> {
               color: Color(0xFF6F35A5),
             ),
           ),
-          value: isc4Selected,
+          value: isk4Selected,
           onChanged: (newValue) {
             setState(() {
-              isc4Selected = newValue ?? false;
-              isc4Controller.text = isc4Selected.toString(); // Added line
+              isk4Selected = newValue ?? false;
+              isk4Controller.text = isk4Selected.toString(); // Updated line
             });
           },
           visualDensity: VisualDensity(
@@ -188,11 +188,11 @@ class _KarateState extends State<Karate> {
               color: Color(0xFF6F35A5),
             ),
           ),
-          value: isc5Selected,
+          value: isk5Selected,
           onChanged: (newValue) {
             setState(() {
-              isc5Selected = newValue ?? false;
-              isc5Controller.text = isc5Selected.toString(); // Added line
+              isk5Selected = newValue ?? false;
+              isk5Controller.text = isk5Selected.toString(); // Updated line
             });
           },
           visualDensity: VisualDensity(
@@ -220,7 +220,7 @@ class _KarateState extends State<Karate> {
         ),
         new ListTile(
           title: new TextFormField(
-            controller: numberOfStudentsController, // Added line
+            controller: numberOfStudentsController,
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -254,7 +254,7 @@ class _KarateState extends State<Karate> {
         ),
         new ListTile(
           title: new TextFormField(
-            controller: classDescriptionController, // Added line
+            controller: classDescriptionController,
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -304,7 +304,7 @@ class _KarateState extends State<Karate> {
                 setState(() {
                   selectedCertificate = value;
                   selectedCertificateController.text =
-                      selectedCertificate.toString(); // Added line
+                      selectedCertificate.toString();
                 });
               },
             ),
@@ -330,7 +330,7 @@ class _KarateState extends State<Karate> {
                 setState(() {
                   selectedCertificate = value;
                   selectedCertificateController.text =
-                      selectedCertificate.toString(); // Added line
+                      selectedCertificate.toString();
                 });
               },
             ),
@@ -377,8 +377,7 @@ class _KarateState extends State<Karate> {
               onChanged: (Exam? value) {
                 setState(() {
                   selectedExam = value;
-                  selectedExamController.text =
-                      selectedExam.toString(); // Added line
+                  selectedExamController.text = selectedExam.toString();
                 });
               },
             ),
@@ -405,8 +404,7 @@ class _KarateState extends State<Karate> {
               onChanged: (Exam? value) {
                 setState(() {
                   selectedExam = value;
-                  selectedExamController.text =
-                      selectedExam.toString(); // Added line
+                  selectedExamController.text = selectedExam.toString();
                 });
               },
             ),
@@ -429,6 +427,56 @@ class _KarateState extends State<Karate> {
           ),
         ),
       ],
+    );
+  }
+}
+
+class SharedPreferencesManager {
+  static SharedPreferences? _prefs;
+
+  // Initialize SharedPreferences
+  static Future<void> init() async {
+    _prefs = await SharedPreferences.getInstance();
+  }
+
+  // Store values in SharedPreferences
+  static Future<void> saveControllerValues() async {
+    if (_prefs == null) {
+      await init();
+    }
+    _prefs!.setString('karateType', karateTypeController.text);
+    _prefs!.setBool('isk1Selected', isk1Selected);
+    _prefs!.setBool('isk2Selected', isk2Selected);
+    _prefs!.setBool('isk3Selected', isk3Selected);
+    _prefs!.setBool('isk4Selected', isk4Selected);
+    _prefs!.setBool('isk5Selected', isk5Selected);
+    _prefs!.setString('numberOfStudents', numberOfStudentsController.text);
+    _prefs!.setString('classDescription', classDescriptionController.text);
+    _prefs!.setString('selectedCertificate', selectedCertificate.toString());
+    _prefs!.setString('selectedExam', selectedExam.toString());
+  }
+
+  static Future<void> loadControllerValues() async {
+    if (_prefs == null) {
+      await init();
+    }
+    karateTypeController.text = _prefs!.getString('karateType') ?? '';
+    isk1Selected = _prefs!.getBool('isk1Selected') ?? false;
+    isk2Selected = _prefs!.getBool('isk2Selected') ?? false;
+    isk3Selected = _prefs!.getBool('isk3Selected') ?? false;
+    isk4Selected = _prefs!.getBool('isk4Selected') ?? false;
+    isk5Selected = _prefs!.getBool('isk5Selected') ?? false;
+    numberOfStudentsController.text =
+        _prefs!.getString('numberOfStudents') ?? '';
+    classDescriptionController.text =
+        _prefs!.getString('classDescription') ?? '';
+    selectedCertificate = Certificate.values.firstWhere(
+      (value) => value.toString() == _prefs!.getString('selectedCertificate'),
+      orElse: () => Certificate.yes,
+    );
+    selectedExam = Exam.values.firstWhere(
+      (value) => value.toString() == _prefs!.getString('selectedExam'),
+      orElse: () => Exam.yes,
     );
   }
 }
