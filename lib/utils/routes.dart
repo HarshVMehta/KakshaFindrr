@@ -15,5 +15,5 @@ class MyRoutes {
   static String mailRoute = "/mail";
   static String usernametRoute = "/usernamet";
   static String noRoute = "/number";
-
+  static String profileRoute = "/profile";
 }
