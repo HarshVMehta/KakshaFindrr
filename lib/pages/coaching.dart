@@ -3,8 +3,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../utils/routes.dart';
-
 class CoachingForm extends StatefulWidget {
   @override
   _CoachingFormState createState() => _CoachingFormState();
@@ -42,7 +40,7 @@ bool isc8Selected = false;
 Certificate? selectedCertificate = Certificate.yes;
 Batch? selectedBatch = Batch.yes;
 
-String selectedAverage = "Below 60%";
+String selectedAverage = "Below 60% ";
 
 enum Certificate { yes, no }
 
@@ -591,16 +589,17 @@ class _CoachingFormState extends State<CoachingForm> {
             ),
           ),
           DropdownButton<String>(
-            value: selectedAverageResultController.text,
+            value: selectedAverage,
             onChanged: (newValue) {
               setState(() {
-                selectedAverageResultController.text = newValue!;
+                selectedAverage= newValue!;
+                selectedAverageResultController.text= newValue;
               });
             },
             items: <String>[
-              'Below 60%',
-              'Between 60%-80%',
-              'Above 80%',
+              'Below 60% ',
+              'Between 60%-80% ',
+              'Above 80% ',
             ].map<DropdownMenuItem<String>>((String value) {
               return DropdownMenuItem<String>(
                 value: value,
@@ -678,11 +677,11 @@ class SharedPreferencesManager {
     studentsPerBatchController.text =
         _prefs?.getString('studentsPerBatch') ?? '';
     selectedCertificate = Certificate.values.firstWhere(
-      (value) => value.toString() == _prefs?.getString('selectedCertificate'),
+          (value) => value.toString() == _prefs?.getString('selectedCertificate'),
       orElse: () => Certificate.yes,
     );
     selectedBatch = Batch.values.firstWhere(
-      (value) => value.toString() == _prefs?.getString('selectedBatch'),
+          (value) => value.toString() == _prefs?.getString('selectedBatch'),
       orElse: () => Batch.yes,
     );
     selectedAverageResultController.text =
