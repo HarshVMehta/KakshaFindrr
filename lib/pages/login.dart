@@ -48,7 +48,7 @@ class _LoginPageState extends State<LoginPage> {
       print('Fetched email: $email');
       if (email != null) {
         UserCredential userCredential =
-            await FirebaseAuth.instance.signInWithEmailAndPassword(
+        await FirebaseAuth.instance.signInWithEmailAndPassword(
           email: email,
           password: signInPassword,
         );
@@ -76,7 +76,7 @@ class _LoginPageState extends State<LoginPage> {
   Future<String?> fetchUserEmailByUsername(String username) async {
     try {
       CollectionReference usersCollection =
-          FirebaseFirestore.instance.collection('students_data');
+      FirebaseFirestore.instance.collection('students_data');
 
       QuerySnapshot querySnapshot = await usersCollection
           .where('StudentUsername', isEqualTo: username)
@@ -159,6 +159,11 @@ class _LoginPageState extends State<LoginPage> {
                               width: 1,
                               color: Color(0xFF6910a8),
                             ))),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter a username';
+                          }
+                        }
                   ),
                 ),
                 Padding(
@@ -191,23 +196,25 @@ class _LoginPageState extends State<LoginPage> {
                         Icons.lock, // Choose the icon you want
                         color: Color(0xFF6910a8),
                       ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(40),
-                        borderSide: BorderSide(
-                          width: 1,
-                          color: Color(0xFF6910a8),
-                        ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
+                        enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(40),
                           borderSide: BorderSide(
                             width: 1,
                             color: Color(0xFF6910a8),
-                          )),
+                          ),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(40),
+                            borderSide: BorderSide(
+                              width: 1,
+                              color: Color(0xFF6910a8),
+                            ))
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return 'Please enter a password';
+                      }else if (!isPasswordValid(value)) {
+                        return 'Password must be at least 8 characters long \n and contain at least one letter and one number';
                       }
                       return null; // Return null if the input is valid
                     },
@@ -225,7 +232,6 @@ class _LoginPageState extends State<LoginPage> {
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
                         _signIn();
-
                         //Navigator.pushNamed(context, MyRoutes.homeRoute);
                       }
                     },
@@ -257,9 +263,9 @@ class _LoginPageState extends State<LoginPage> {
                       onPressed: () {
                         buildShowModalBottomSheet(context);
                       },
-                      child: Text(
-                        "Forget Password",
+                      child: Text("Forget Password?",
                         style: GoogleFonts.baskervville(
+                            decoration: TextDecoration.underline,
                             color: Colors.black,
                             fontWeight: FontWeight.w600,
                             fontSize: fontSize),
@@ -268,11 +274,15 @@ class _LoginPageState extends State<LoginPage> {
                   ],
                 ),
                 AlreadyHaveAnAccountCheck(
-                  press: () {
+                  press: ()
+                  {
                     showModalBottomSheet(
                       context: context,
                       builder: (BuildContext context) {
-                        return RegisterPage(); // Your RegisterPage widget
+                        return Container(
+                          height: 400, // Adjust the height as needed
+                          child:RegisterPage(),
+                        );// Your RegisterPage widget
                       },
                     );
                   },
@@ -286,11 +296,11 @@ class _LoginPageState extends State<LoginPage> {
   }
 }
 
-// bool isPasswordValid(String password) {
-//   // Define a regular expression pattern for password validation
-//   // Password must contain at least one letter, one number, and be at least 8 characters long.
-//   final RegExp passwordRegex = RegExp(r'^(?=.*[A-Za-z])(?=.*\d).{8,}$');
+bool isPasswordValid(String password) {
+  // Define a regular expression pattern for password validation
+  // Password must contain at least one letter, one number, and be at least 8 characters long.
+  final RegExp passwordRegex = RegExp(r'^(?=.*[A-Za-z])(?=.*\d).{8,}$');
 
-//   // Use the RegExp's 'hasMatch' method to check if the password is valid
-//   return passwordRegex.hasMatch(password);
-// }
+  // Use the RegExp's 'hasMatch' method to check if the password is valid
+  return passwordRegex.hasMatch(password);
+}
