@@ -1,16 +1,21 @@
+import 'package:classfindr/pages/login.dart';
 import 'package:classfindr/utils/routes.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sizer/sizer.dart';
 
 class forgotmail extends StatefulWidget {
   @override
   _forgotmailState createState() => _forgotmailState();
+  
 }
 
 class _forgotmailState extends State<forgotmail> {
   final back = "assets/forgotpwd.png";
+  final auth = FirebaseAuth.instance;
   final _formKey = GlobalKey<FormState>();
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
@@ -81,10 +86,8 @@ class _forgotmailState extends State<forgotmail> {
                   const Icon(Icons.email, color: Color(0xFF6F35A5), size: 40),
               title: Container(
                 child: TextFormField(
-                  keyboardType: TextInputType
-                      .emailAddress, // Set the keyboard type to email address
-                  controller:
-                      emailController, // Use the appropriate controller for email
+                  keyboardType: TextInputType.emailAddress, // Set the keyboard type to email address
+                  controller: emailController, // Use the appropriate controller for email
                   decoration: InputDecoration(
                     hintText: "E-mail",
                     hintStyle: GoogleFonts.baskervville(
@@ -116,7 +119,42 @@ class _forgotmailState extends State<forgotmail> {
                 ),
               ),
             ),
-            ListTile(
+            ElevatedButton(
+                onPressed: () async {
+                  var forgotemail = emailController.text.trim();
+                  try {
+                    await FirebaseAuth.instance.sendPasswordResetEmail(email: forgotemail);
+                    print("Password reset email sent to $forgotemail");
+                    Navigator.pushReplacementNamed(context, MyRoutes.loginRoute);
+                    // Get.off(()=> MyRoutes.loginRoute);
+                  } catch (e) {
+                    print("Error: ${e.toString()}");
+                  }
+                  // auth.sendPasswordResetEmail(email: emailController.text.toString()).then((value){
+                  //       // return SnackBar(content: Text('Email Sent'),);
+                  // }).onError((error, stackTrace){
+                  //   print("$error");
+                  // });
+                },
+                child: Text('Forgot Password')
+            )
+
+            /*ElevatedButton(onPressed:() async {
+              var forgotemail = emailController.text.trim();
+              try {
+                  await FirebaseAuth.instance.sendPasswordResetEmail(email: forgotemail).
+                  then((value) => {
+                    print("Email sent!"),
+                    Navigator.pushReplacementNamed(context, MyRoutes.loginRoute)
+                    *//*Get.off(()=> LoginPage())*//*
+                  });
+              }on FirebaseAuthException catch(e)
+              {
+                print("Error $e");
+              }
+            },
+                child: Text('Forgot Password'))*/
+            /*ListTile(
                 leading:
                     const Icon(Icons.lock, color: Color(0xFF6F35A5), size: 40),
                 title: Container(
@@ -179,7 +217,7 @@ class _forgotmailState extends State<forgotmail> {
                           fontWeight: FontWeight.bold)),
                 ),
               ),
-            ),
+            ),*/
           ],
         ),
       )));
