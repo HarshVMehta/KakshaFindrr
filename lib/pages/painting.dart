@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:sizer/sizer.dart';
-
-import '../utils/routes.dart'; // Import the 'sizer' package if you're using it.
 
 enum Certificate { yes, no }
 enum Exam { yes, no }
@@ -10,99 +7,102 @@ enum Exam { yes, no }
 class Painting extends StatefulWidget {
   @override
   _PaintingState createState() => _PaintingState();
-
 }
 
 class _PaintingState extends State<Painting> {
+  TextEditingController paintingTypeController = TextEditingController();
+  TextEditingController numberOfStudentsController = TextEditingController();
+  TextEditingController classDescriptionController = TextEditingController();
 
-  void onTapIcon() {
+  TextEditingController isc1Controller = TextEditingController();
+  TextEditingController isc2Controller = TextEditingController();
+  TextEditingController isc3Controller = TextEditingController();
+  TextEditingController isc4Controller = TextEditingController();
+  TextEditingController isc5Controller = TextEditingController();
+  TextEditingController selectedCertificateController = TextEditingController();
+  TextEditingController selectedExamController = TextEditingController();
 
-  }
-
-  double fontSize = 16.0; // Set your desired font size here.
-  Exam? exam = Exam.yes;
   bool isc1Selected = false;
   bool isc2Selected = false;
   bool isc3Selected = false;
   bool isc4Selected = false;
   bool isc5Selected = false;
-  Certificate? selectedCertificate=Certificate.yes;
-  final TextEditingController _textController = TextEditingController();
+
+  Certificate? selectedCertificate = Certificate.yes;
+  Exam? selectedExam = Exam.yes;
+
   @override
   Widget build(BuildContext context) {
-    double fontSize = MediaQuery
-        .of(context)
-        .size
-        .width * 0.04;
+    double fontSize = MediaQuery.of(context).size.width * 0.04;
+
     return Column(
-      children: <Widget>[
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Type of Painting',
+          textAlign: TextAlign.left,
+          style: GoogleFonts.baskervville(
+            fontWeight: FontWeight.bold,
+            fontSize: fontSize,
+            color: Color(0xFF6F35A5),
+          ),
+        ),
+        Container(
+          child: ListTile(
+            title: TextFormField(
+              controller: paintingTypeController,
+              validator: (value) {
+                if (value!.isEmpty) {
+                  return 'Required';
+                }
+                return null; // Return null for valid input
+              },
+              decoration: InputDecoration(
+                hintText: "Canvas, Glass painting, ...",
+                hintStyle: GoogleFonts.baskervville(color: Colors.grey),
+              ),
+            ),
+          ),
+        ),
         Padding(
           padding: EdgeInsets.symmetric(
-            vertical: 0.5.h,
-            horizontal: 0.h,
+            vertical: 2.0,
+            horizontal: 0.0,
           ),
         ),
         Align(
           alignment: Alignment.centerLeft,
-          child: Text('  Types of paintings: ',
+          child: Text(
+            'Select age of students you teach',
             textAlign: TextAlign.left,
             style: GoogleFonts.baskervville(
-              color : Color(0xFF6F35A5),
-              fontSize: fontSize,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-        new ListTile(
-          //leading: const Icon(Icons.email,color: Colors.black,size: 40),
-          title: new TextFormField(
-            decoration: new InputDecoration(
-              hintText: " Canvas,Glass painting.......",
-              hintStyle: GoogleFonts.baskervville(color: Colors.grey,
-              fontSize: fontSize,),
-            ),
-            validator: (value) {
-              if (value!.isEmpty) {
-                return 'Required';
-              }
-            },
-          ),
-        ),Padding(
-          padding: EdgeInsets.symmetric(
-            vertical: 0.5.h,
-            horizontal: 0.h,
-          ),
-        ),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Text('   Select age of students you teach',
-            textAlign: TextAlign.left,
-            style: GoogleFonts.baskervville(
-              color : Color(0xFF6F35A5),
-              fontSize: fontSize,
               fontWeight: FontWeight.bold,
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
             ),
           ),
         ),
         Padding(
           padding: EdgeInsets.symmetric(
-            vertical: 0.5.h,
-            horizontal: 0.h,
+            vertical: 0.5,
+            horizontal: 0.0,
           ),
         ),
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
-          title: Text('Below 5 years',
+          title: Text(
+            'Below 5 Years',
             style: GoogleFonts.baskervville(
-              fontSize: fontSize,
-              color : Color(0xFF6F35A5),
               fontWeight: FontWeight.bold,
-            ),),
-
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
+            ),
+          ),
           value: isc1Selected,
           onChanged: (newValue) {
             setState(() {
               isc1Selected = newValue ?? false;
+              isc1Controller.text = isc1Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -112,17 +112,19 @@ class _PaintingState extends State<Painting> {
         ),
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
-          title: Text('5-18 Years',
+          title: Text(
+            '5-18 Years',
             style: GoogleFonts.baskervville(
-              fontSize: fontSize,
-              color : Color(0xFF6F35A5),
               fontWeight: FontWeight.bold,
-            ),),
-
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
+            ),
+          ),
           value: isc2Selected,
           onChanged: (newValue) {
             setState(() {
               isc2Selected = newValue ?? false;
+              isc2Controller.text = isc2Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -133,16 +135,19 @@ class _PaintingState extends State<Painting> {
 
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
-          title: Text('19-30 Years',
+          title: Text(
+            '19-30 Years',
             style: GoogleFonts.baskervville(
-              fontSize: fontSize,
-              color : Color(0xFF6F35A5),
               fontWeight: FontWeight.bold,
-            ),),
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
+            ),
+          ),
           value: isc3Selected,
           onChanged: (newValue) {
             setState(() {
               isc3Selected = newValue ?? false;
+              isc3Controller.text = isc3Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -153,16 +158,19 @@ class _PaintingState extends State<Painting> {
 
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
-          title: Text('Above 30 Year',
+          title: Text(
+            'Above 30 Year',
             style: GoogleFonts.baskervville(
-              fontSize: fontSize,
-              color : Color(0xFF6F35A5),
               fontWeight: FontWeight.bold,
-            ),),
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
+            ),
+          ),
           value: isc4Selected,
           onChanged: (newValue) {
             setState(() {
               isc4Selected = newValue ?? false;
+              isc4Controller.text = isc4Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -172,15 +180,19 @@ class _PaintingState extends State<Painting> {
         ),
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
-          title: Text('No Age Bar', style: GoogleFonts.baskervville(
-            fontSize: fontSize,
-            color : Color(0xFF6F35A5),
-            fontWeight: FontWeight.bold,
-          ),),
+          title: Text(
+            'No Age Bar',
+            style: GoogleFonts.baskervville(
+              fontWeight: FontWeight.bold,
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
+            ),
+          ),
           value: isc5Selected,
           onChanged: (newValue) {
             setState(() {
               isc5Selected = newValue ?? false;
+              isc5Controller.text = isc5Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -190,96 +202,101 @@ class _PaintingState extends State<Painting> {
         ),
         Padding(
           padding: EdgeInsets.symmetric(
-            vertical: 0.5.h,
-            horizontal: 0.h,
+            vertical: 2.0,
+            horizontal: 0.0,
           ),
         ),
         Align(
           alignment: Alignment.centerLeft,
-          child: Text('   No. of students/batch',
+          child: Text(
+            'No. of students/batch',
             textAlign: TextAlign.left,
             style: GoogleFonts.baskervville(
-              fontSize: fontSize,
-              color : Color(0xFF6F35A5),
               fontWeight: FontWeight.bold,
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
             ),
           ),
         ),
         new ListTile(
           //leading: const Icon(Icons.email,color: Colors.black,size: 40),
           title: new TextFormField(
+            controller: numberOfStudentsController, // Added line
+            validator: (value) {
+              if (value!.isEmpty) {
+                return 'Required';
+              }
+              return null;
+            },
             keyboardType: TextInputType.number,
             decoration: new InputDecoration(
-              hintText: " 10,20.......",
-              hintStyle: GoogleFonts.baskervville(color: Colors.grey,fontSize: fontSize),
+              hintText: "10,20.......",
+              hintStyle: GoogleFonts.baskervville(color: Colors.grey),
             ),
-            validator: (value) {
-              if (value!.isEmpty) {
-                return 'Required';
-              }
-            },
           ),
         ),
         Padding(
           padding: EdgeInsets.symmetric(
-            vertical: 0.5.h,
-            horizontal: 0.h,
+            vertical: 2.0,
+            horizontal: 0.0,
           ),
         ),
         Align(
           alignment: Alignment.centerLeft,
-          child: Text('   Description of your class',
+          child: Text(
+            'Description of your class',
             textAlign: TextAlign.left,
             style: GoogleFonts.baskervville(
-              fontSize: fontSize,
-              color : Color(0xFF6F35A5),
               fontWeight: FontWeight.bold,
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
             ),
           ),
         ),
         new ListTile(
           //leading: const Icon(Icons.email,color: Colors.black,size: 40),
           title: new TextFormField(
-            controller: _textController,
-            maxLines: 3, // Set the number of lines you want for your text area
-            decoration: new InputDecoration(
-              hintText: " A/c class......",
-              hintStyle: GoogleFonts.baskervville(color: Colors.grey,
-              fontSize: fontSize
-              ),
-            ),
-
+            controller: classDescriptionController, // Added line
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
               }
+              return null;
             },
+            maxLines: 3,
+            decoration: new InputDecoration(
+              hintText: "A/c class......",
+              hintStyle: GoogleFonts.baskervville(color: Colors.grey),
+            ),
           ),
         ),
+
         Padding(
           padding: EdgeInsets.symmetric(
-            vertical: 0.5.h,
-            horizontal: 0.h,
+            vertical: 0.5,
+            horizontal: 0.0,
           ),
         ),
         Row(
-            children: <Widget>[
-              Text('    Certificate Provided By You :',
-                style: GoogleFonts.baskervville(
+          children: <Widget>[
+            Text(
+              'Certificate Provided By You :',
+              style: GoogleFonts.baskervville(
+                textStyle: TextStyle(
                   fontSize: fontSize,
-                  color : Color(0xFF6F35A5),
                   fontWeight: FontWeight.bold,
+                  color: Color(0xFF6F35A5),
                 ),
               ),
-            ]
+            ),
+          ],
         ),
-
         Row(
           children: <Widget>[
             Padding(
               padding: EdgeInsets.symmetric(
-                vertical: 0.h,
-                horizontal: 4.h,
+                vertical: 0.0,
+                horizontal: 4.0,
               ),
             ),
             Radio<Certificate>(
@@ -289,6 +306,8 @@ class _PaintingState extends State<Painting> {
               onChanged: (Certificate? value) {
                 setState(() {
                   selectedCertificate = value;
+                  selectedCertificateController.text =
+                      selectedCertificate.toString(); // Added line
                 });
               },
             ),
@@ -296,14 +315,14 @@ class _PaintingState extends State<Painting> {
               'YES',
               style: GoogleFonts.baskervville(
                 fontSize: fontSize,
-                color : Color(0xFF6F35A5),
                 fontWeight: FontWeight.bold,
+                color: Color(0xFF6F35A5),
               ),
             ),
             Padding(
               padding: EdgeInsets.symmetric(
-                vertical: 0.h,
-                horizontal: 5.h,
+                vertical: 0.0,
+                horizontal: 5.0,
               ),
             ),
             Radio<Certificate>(
@@ -313,89 +332,105 @@ class _PaintingState extends State<Painting> {
               onChanged: (Certificate? value) {
                 setState(() {
                   selectedCertificate = value;
+                  selectedCertificateController.text =
+                      selectedCertificate.toString(); // Added line
                 });
               },
             ),
             Text(
               'NO',
-              style: GoogleFonts.baskervville(
+              style: GoogleFonts.notoSerif(
                 fontSize: fontSize,
-                color : Color(0xFF6F35A5),
                 fontWeight: FontWeight.bold,
+                color: Color(0xFF6F35A5),
               ),
             ),
           ],
         ),
         Padding(
           padding: EdgeInsets.symmetric(
-            vertical: 0.5.h,
-            horizontal: 0.h,
+            vertical: 0.5,
+            horizontal: 0.0,
           ),
         ),
         Row(
-            children: <Widget>[
-              Text('    Do you prepare students for the exam :',
-                style: GoogleFonts.baskervville(
-                  fontSize: fontSize,
-                  color : Color(0xFF6F35A5),
-                  fontWeight: FontWeight.bold,
-                ),
+          children: <Widget>[
+            Text(
+              'Do you prepare students for exams :',
+              style: GoogleFonts.baskervville(
+                fontSize: fontSize,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF6F35A5),
               ),
-            ]
+            ),
+          ],
         ),
 
         Row(
           children: <Widget>[
             Padding(
               padding: EdgeInsets.symmetric(
-                vertical: 0.h,
-                horizontal: 4.h,
+                vertical: 0.0,
+                horizontal: 4.0,
               ),
             ),
             Radio<Exam>(
               activeColor: Color(0xFF6F35A5),
               value: Exam.yes,
-              groupValue: exam,
+              groupValue: selectedExam,
               onChanged: (Exam? value) {
                 setState(() {
-                  exam = value;
+                  selectedExam = value;
+                  selectedExamController.text =
+                      selectedExam.toString(); // Added line
                 });
               },
             ),
             Text(
               'YES',
               style: GoogleFonts.baskervville(
-                fontSize: fontSize,
-                color : Color(0xFF6F35A5),
-                fontWeight: FontWeight.bold,
+                textStyle: TextStyle(
+                  fontSize: fontSize,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF6F35A5),
+                ),
               ),
             ),
             Padding(
               padding: EdgeInsets.symmetric(
-                vertical: 0.h,
-                horizontal: 5.h,
+                vertical: 0.0,
+                horizontal: 5.0,
               ),
             ),
             Radio<Exam>(
               activeColor: Color(0xFF6F35A5),
               value: Exam.no,
-              groupValue: exam,
+              groupValue: selectedExam,
               onChanged: (Exam? value) {
                 setState(() {
-                  exam = value;
+                  selectedExam = value;
+                  selectedExamController.text =
+                      selectedExam.toString(); // Added line
                 });
               },
             ),
             Text(
               'NO',
               style: GoogleFonts.baskervville(
-                fontSize: fontSize,
-                color : Color(0xFF6F35A5),
-                fontWeight: FontWeight.bold,
+                textStyle: TextStyle(
+                  fontSize: fontSize,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF6F35A5),
+                ),
               ),
             ),
-
           ],
+        ),
+        Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: 0.5,
+            horizontal: 10.0,
+          ),
         ),
       ],
     );

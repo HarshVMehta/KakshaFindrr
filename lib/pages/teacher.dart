@@ -1367,7 +1367,7 @@ class _TeacherPageState extends State<TeacherPage> {
                             ),
                             Visibility(
                               visible: selectedclass == 'Dance ',
-                              child: DanceWidget(),
+                              child: Dance(),
                             ),
                             Visibility(
                               visible: selectedclass == 'Coaching ',
@@ -1375,7 +1375,7 @@ class _TeacherPageState extends State<TeacherPage> {
                             ),
                             Visibility(
                               visible: selectedclass == 'Karate ',
-                              child: karate(), // Display the fields when 'Coaching' is selected
+                              child: Karate(), // Display the fields when 'Coaching' is selected
                             ),
                             Visibility(
                               visible: selectedclass == 'Painting ',

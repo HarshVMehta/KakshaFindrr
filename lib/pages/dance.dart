@@ -4,27 +4,37 @@ import 'package:google_fonts/google_fonts.dart';
 enum Certificate { yes, no }
 enum Exam { yes, no }
 
-class DanceWidget extends StatefulWidget {
+class Dance extends StatefulWidget {
   @override
-  _DanceWidgetState createState() => _DanceWidgetState();
+  _DanceState createState() => _DanceState();
 }
 
-class _DanceWidgetState extends State<DanceWidget> {
-  TextEditingController _textController = TextEditingController();
+class _DanceState extends State<Dance> {
+  TextEditingController danceTypeController = TextEditingController();
+  TextEditingController numberOfStudentsController = TextEditingController();
+  TextEditingController classDescriptionController = TextEditingController();
+
+  TextEditingController isc1Controller = TextEditingController();
+  TextEditingController isc2Controller = TextEditingController();
+  TextEditingController isc3Controller = TextEditingController();
+  TextEditingController isc4Controller = TextEditingController();
+  TextEditingController isc5Controller = TextEditingController();
+  TextEditingController selectedCertificateController = TextEditingController();
+  TextEditingController selectedExamController = TextEditingController();
+
   bool isc1Selected = false;
   bool isc2Selected = false;
   bool isc3Selected = false;
   bool isc4Selected = false;
   bool isc5Selected = false;
+
   Certificate? selectedCertificate = Certificate.yes;
   Exam? selectedExam = Exam.yes;
 
   @override
   Widget build(BuildContext context) {
-    double fontSize = MediaQuery
-        .of(context)
-        .size
-        .width * 0.04;
+    double fontSize = MediaQuery.of(context).size.width * 0.04;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -39,8 +49,8 @@ class _DanceWidgetState extends State<DanceWidget> {
         ),
         Container(
           child: ListTile(
-            //leading: const Icon(Icons.email,color: Colors.black,size: 40),
             title: TextFormField(
+              controller: danceTypeController,
               validator: (value) {
                 if (value!.isEmpty) {
                   return 'Required';
@@ -92,6 +102,7 @@ class _DanceWidgetState extends State<DanceWidget> {
           onChanged: (newValue) {
             setState(() {
               isc1Selected = newValue ?? false;
+              isc1Controller.text = isc1Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -113,6 +124,7 @@ class _DanceWidgetState extends State<DanceWidget> {
           onChanged: (newValue) {
             setState(() {
               isc2Selected = newValue ?? false;
+              isc2Controller.text = isc2Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -135,6 +147,7 @@ class _DanceWidgetState extends State<DanceWidget> {
           onChanged: (newValue) {
             setState(() {
               isc3Selected = newValue ?? false;
+              isc3Controller.text = isc3Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -157,6 +170,7 @@ class _DanceWidgetState extends State<DanceWidget> {
           onChanged: (newValue) {
             setState(() {
               isc4Selected = newValue ?? false;
+              isc4Controller.text = isc4Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -178,6 +192,7 @@ class _DanceWidgetState extends State<DanceWidget> {
           onChanged: (newValue) {
             setState(() {
               isc5Selected = newValue ?? false;
+              isc5Controller.text = isc5Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -206,6 +221,7 @@ class _DanceWidgetState extends State<DanceWidget> {
         new ListTile(
           //leading: const Icon(Icons.email,color: Colors.black,size: 40),
           title: new TextFormField(
+            controller: numberOfStudentsController, // Added line
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -240,13 +256,13 @@ class _DanceWidgetState extends State<DanceWidget> {
         new ListTile(
           //leading: const Icon(Icons.email,color: Colors.black,size: 40),
           title: new TextFormField(
+            controller: classDescriptionController, // Added line
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
               }
               return null;
             },
-            controller: _textController,
             maxLines: 3,
             decoration: new InputDecoration(
               hintText: " A/c class......",
@@ -290,6 +306,8 @@ class _DanceWidgetState extends State<DanceWidget> {
               onChanged: (Certificate? value) {
                 setState(() {
                   selectedCertificate = value;
+                  selectedCertificateController.text =
+                      selectedCertificate.toString(); // Added line
                 });
               },
             ),
@@ -314,6 +332,8 @@ class _DanceWidgetState extends State<DanceWidget> {
               onChanged: (Certificate? value) {
                 setState(() {
                   selectedCertificate = value;
+                  selectedCertificateController.text =
+                      selectedCertificate.toString(); // Added line
                 });
               },
             ),
@@ -361,6 +381,8 @@ class _DanceWidgetState extends State<DanceWidget> {
               onChanged: (Exam? value) {
                 setState(() {
                   selectedExam = value;
+                  selectedExamController.text =
+                      selectedExam.toString(); // Added line
                 });
               },
             ),
@@ -387,6 +409,8 @@ class _DanceWidgetState extends State<DanceWidget> {
               onChanged: (Exam? value) {
                 setState(() {
                   selectedExam = value;
+                  selectedExamController.text =
+                      selectedExam.toString(); // Added line
                 });
               },
             ),

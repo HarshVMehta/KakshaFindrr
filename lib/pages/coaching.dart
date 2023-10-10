@@ -12,7 +12,27 @@ enum Certificate { yes,no }
 enum Batch { yes,no }
 
 class _CoachingFormState extends State<CoachingForm> {
-  TextEditingController _textController = TextEditingController();
+  TextEditingController mediumController = TextEditingController();
+  TextEditingController boardController = TextEditingController();
+  TextEditingController standardController = TextEditingController();
+  TextEditingController subjectsController = TextEditingController();
+  TextEditingController descriptionController = TextEditingController();
+  TextEditingController studentsPerBatchController = TextEditingController();
+
+  TextEditingController isc1Controller = TextEditingController();
+  TextEditingController isc2Controller = TextEditingController();
+  TextEditingController isc3Controller = TextEditingController();
+  TextEditingController isc4Controller = TextEditingController();
+  TextEditingController isc5Controller = TextEditingController();
+  TextEditingController isc6Controller = TextEditingController();
+  TextEditingController isc7Controller = TextEditingController();
+  TextEditingController isc8Controller = TextEditingController();
+  TextEditingController selectedCertificateController = TextEditingController();
+  TextEditingController selectedBatchController = TextEditingController();
+  TextEditingController selectedAverageResultController = TextEditingController();
+  TextEditingController selectedExamController = TextEditingController();
+
+
   bool isc1Selected = false;
   bool isc2Selected = false;
   bool isc3Selected = false;
@@ -22,20 +42,21 @@ class _CoachingFormState extends State<CoachingForm> {
   bool isc7Selected = false;
   bool isc8Selected = false;
 
-  bool isAtLeastOneCheckboxSelected() {
-    return isc1Selected ||
-        isc2Selected ||
-        isc3Selected ||
-        isc4Selected ||
-        isc5Selected ||
-        isc6Selected ||
-        isc7Selected ||
-        isc8Selected;
-  }
   Certificate? selectedCertificate = Certificate.yes;
   Batch? selectedBatch = Batch.yes;
 
-  String selectedAverageResult = "Below 60%";
+  String selectedAverage = "Below 60%";
+  // bool isAtLeastOneCheckboxSelected() {
+  //   return isc1Selected ||
+  //       isc2Selected ||
+  //       isc3Selected ||
+  //       isc4Selected ||
+  //       isc5Selected ||
+  //       isc6Selected ||
+  //       isc7Selected ||
+  //       isc8Selected;
+  // }
+
   @override
   Widget build(BuildContext context) {
     double fontSize = MediaQuery
@@ -62,10 +83,12 @@ class _CoachingFormState extends State<CoachingForm> {
       new ListTile(
         //leading: const Icon(Icons.email,color: Colors.black,size: 40),
         title: new TextFormField(
+    controller: mediumController,
           validator: (value) {
             if (value!.isEmpty) {
               return 'Required';
             }
+
           },
           decoration: new InputDecoration(
             hintText: " English,Gujarati.......",
@@ -94,6 +117,7 @@ class _CoachingFormState extends State<CoachingForm> {
       new ListTile(
         //leading: const Icon(Icons.email,color: Colors.black,size: 40),
         title: new TextFormField(
+          controller: boardController,
           validator: (value) {
             if (value!.isEmpty) {
               return 'Required';
@@ -139,6 +163,7 @@ class _CoachingFormState extends State<CoachingForm> {
         onChanged: (newValue) {
           setState(() {
             isc1Selected = newValue ?? false;
+            isc1Controller.text = isc1Selected.toString();
           });
         },
         visualDensity: VisualDensity(
@@ -157,6 +182,7 @@ class _CoachingFormState extends State<CoachingForm> {
         onChanged: (newValue) {
           setState(() {
             isc2Selected = newValue ?? false;
+            isc2Controller.text = isc2Selected.toString();
           });
         },
         visualDensity: VisualDensity(
@@ -176,6 +202,7 @@ class _CoachingFormState extends State<CoachingForm> {
         onChanged: (newValue) {
           setState(() {
             isc3Selected = newValue ?? false;
+            isc3Controller.text = isc3Selected.toString();
           });
         },
         visualDensity: VisualDensity(
@@ -194,6 +221,7 @@ class _CoachingFormState extends State<CoachingForm> {
         onChanged: (newValue) {
           setState(() {
             isc4Selected = newValue ?? false;
+            isc4Controller.text = isc4Selected.toString();
           });
         },
         visualDensity: VisualDensity(
@@ -211,6 +239,7 @@ class _CoachingFormState extends State<CoachingForm> {
         onChanged: (newValue) {
           setState(() {
             isc5Selected = newValue ?? false;
+            isc5Controller.text = isc5Selected.toString();
           });
         },
         visualDensity: VisualDensity(
@@ -228,6 +257,7 @@ class _CoachingFormState extends State<CoachingForm> {
         onChanged: (newValue) {
           setState(() {
             isc6Selected = newValue ?? false;
+            isc6Controller.text = isc6Selected.toString();
           });
         },
         visualDensity: VisualDensity(
@@ -245,6 +275,7 @@ class _CoachingFormState extends State<CoachingForm> {
         onChanged: (newValue) {
           setState(() {
             isc7Selected = newValue ?? false;
+            isc7Controller.text = isc7Selected.toString();
           });
         },
         visualDensity: VisualDensity(
@@ -262,6 +293,7 @@ class _CoachingFormState extends State<CoachingForm> {
         onChanged: (newValue) {
           setState(() {
             isc8Selected = newValue ?? false;
+            isc8Controller.text = isc8Selected.toString();
           });
         },
         visualDensity: VisualDensity(
@@ -287,6 +319,7 @@ class _CoachingFormState extends State<CoachingForm> {
       new ListTile(
         //leading: const Icon(Icons.email,color: Colors.black,size: 40),
         title: new TextFormField(
+          controller: subjectsController,
           validator: (value) {
             if (value!.isEmpty) {
               return 'Required';
@@ -319,12 +352,13 @@ class _CoachingFormState extends State<CoachingForm> {
       new ListTile(
         //leading: const Icon(Icons.email,color: Colors.black,size: 40),
         title: new TextFormField(
+          controller: descriptionController,
           validator: (value) {
             if (value!.isEmpty) {
               return 'Required';
             }
           },
-          controller: _textController,
+
           maxLines: 3, // Set the number of lines you want for your text area
           decoration: new InputDecoration(
             hintText: " A/c class......",
@@ -367,6 +401,8 @@ class _CoachingFormState extends State<CoachingForm> {
             onChanged: (Certificate? value) {
               setState(() {
                 selectedCertificate = value;
+                selectedCertificateController.text =
+                    selectedCertificate.toString(); // Added line
               });
             },
           ),
@@ -391,6 +427,8 @@ class _CoachingFormState extends State<CoachingForm> {
             onChanged: (Certificate? value) {
               setState(() {
                 selectedCertificate = value;
+                selectedCertificateController.text =
+                    selectedCertificate.toString(); // Added line
               });
             },
           ),
@@ -437,6 +475,8 @@ class _CoachingFormState extends State<CoachingForm> {
             onChanged: (Batch? value) {
               setState(() {
                 selectedBatch = value;
+                selectedBatchController.text =
+                    selectedBatch.toString(); // Added line
               });
             },
           ),
@@ -463,6 +503,8 @@ class _CoachingFormState extends State<CoachingForm> {
             onChanged: (Batch? value) {
               setState(() {
                 selectedBatch = value;
+                selectedBatchController.text =
+                    selectedBatch.toString(); // Added line
               });
             },
           ),
@@ -496,7 +538,9 @@ class _CoachingFormState extends State<CoachingForm> {
       new ListTile(
         //leading: const Icon(Icons.email,color: Colors.black,size: 40),
         title: new TextFormField(
+          controller: studentsPerBatchController,
           validator: (value) {
+
             if (value!.isEmpty) {
               return 'Required';
             }
@@ -530,10 +574,10 @@ class _CoachingFormState extends State<CoachingForm> {
             ),
 
             DropdownButton<String>(
-              value: selectedAverageResult,
+              value: selectedAverageResultController.text,
               onChanged: (newValue) {
                 setState(() {
-                  selectedAverageResult = newValue!;
+                  selectedAverageResultController.text = newValue!;
                 }
                 );
               },
@@ -544,7 +588,8 @@ class _CoachingFormState extends State<CoachingForm> {
               ].map<DropdownMenuItem<String>>((String value) {
                 return DropdownMenuItem<String>(
                   value: value,
-                  child: Text(value,style:GoogleFonts.baskervville(fontWeight: FontWeight.bold,color: Color(0xFF6F35A5),fontSize: fontSize)),
+                  child: Text(value,style:GoogleFonts.baskervville(
+                      fontWeight: FontWeight.bold,color: Color(0xFF6F35A5),fontSize: fontSize)),
                 );
               }).toList(),
             ),

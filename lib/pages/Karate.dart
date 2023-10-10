@@ -1,79 +1,84 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../utils/routes.dart';
+enum Certificate { yes, no }
+enum Exam { yes, no }
 
-class karate extends StatefulWidget{
+class Karate extends StatefulWidget {
   @override
-  _karateState createState() => _karateState();
-
+  _KarateState createState() => _KarateState();
 }
 
-enum Certificate { yes,no }
-enum Exam { yes,no }
+class _KarateState extends State<Karate> {
+  TextEditingController karateTypeController = TextEditingController();
+  TextEditingController numberOfStudentsController = TextEditingController();
+  TextEditingController classDescriptionController = TextEditingController();
 
-class _karateState extends State<karate> {
-  TextEditingController _textController = TextEditingController();
+  TextEditingController isc1Controller = TextEditingController();
+  TextEditingController isc2Controller = TextEditingController();
+  TextEditingController isc3Controller = TextEditingController();
+  TextEditingController isc4Controller = TextEditingController();
+  TextEditingController isc5Controller = TextEditingController();
+  TextEditingController selectedCertificateController = TextEditingController();
+  TextEditingController selectedExamController = TextEditingController();
+
   bool isc1Selected = false;
   bool isc2Selected = false;
   bool isc3Selected = false;
   bool isc4Selected = false;
   bool isc5Selected = false;
+
   Certificate? selectedCertificate = Certificate.yes;
   Exam? selectedExam = Exam.yes;
 
   @override
   Widget build(BuildContext context) {
-    double fontSize = MediaQuery
-        .of(context)
-        .size
-        .width * 0.04;
+    double fontSize = MediaQuery.of(context).size.width * 0.04;
+
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Text('   Type of Karate',
-            textAlign: TextAlign.left,
-            style: GoogleFonts.baskervville(
-                fontSize: fontSize,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF6F35A5)
-            ),
+        Text(
+          ' Type of Karate',
+          textAlign: TextAlign.left,
+          style: GoogleFonts.baskervville(
+            fontWeight: FontWeight.bold,
+            fontSize: fontSize,
+            color: Color(0xFF6F35A5),
           ),
         ),
-        new ListTile(
-          title: new TextFormField(
-            decoration: new InputDecoration(
-              hintText: " Shotokon,Ashihara.......",
-              hintStyle: GoogleFonts.baskervville(color: Colors.grey),
+        Container(
+          child: ListTile(
+            title: TextFormField(
+              controller: karateTypeController,
+              validator: (value) {
+                if (value!.isEmpty) {
+                  return 'Required';
+                }
+                return null; // Return null for valid input
+              },
+              decoration: InputDecoration(
+                hintText: "Shotokon, Ashihara.......",
+                hintStyle: GoogleFonts.baskervville(color: Colors.grey),
+              ),
             ),
-            keyboardType: TextInputType.name,
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(
-                  RegExp(r'[a-zA-Z]')),
-            ],
-            validator: (value) {
-              if (value!.isEmpty) {
-                return 'Required';
-              }
-            },
           ),
         ),
         Padding(
           padding: EdgeInsets.symmetric(
-            vertical: 0.5,
+            vertical: 2.0,
             horizontal: 0.0,
           ),
         ),
         Align(
           alignment: Alignment.centerLeft,
-          child: Text('   Select age of students you teach',
+          child: Text(
+            ' Select age of students you teach',
             textAlign: TextAlign.left,
             style: GoogleFonts.baskervville(
-                fontSize: fontSize,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF6F35A5)
+              fontWeight: FontWeight.bold,
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
             ),
           ),
         ),
@@ -85,15 +90,19 @@ class _karateState extends State<karate> {
         ),
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
-          title: Text('Below 5 Years', style: GoogleFonts.baskervville(
-              fontSize: fontSize,
+          title: Text(
+            'Below 5 Years',
+            style: GoogleFonts.baskervville(
               fontWeight: FontWeight.bold,
-              color: Color(0xFF6F35A5)
-          ),),
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
+            ),
+          ),
           value: isc1Selected,
           onChanged: (newValue) {
             setState(() {
-              isc2Selected = newValue ?? false;
+              isc1Selected = newValue ?? false;
+              isc1Controller.text = isc1Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -103,16 +112,19 @@ class _karateState extends State<karate> {
         ),
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
-          title: Text('5-18 Years', style: GoogleFonts.baskervville(
-              fontSize: fontSize,
+          title: Text(
+            '5-18 Years',
+            style: GoogleFonts.baskervville(
               fontWeight: FontWeight.bold,
-              color: Color(0xFF6F35A5)
-          ),),
-
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
+            ),
+          ),
           value: isc2Selected,
           onChanged: (newValue) {
             setState(() {
               isc2Selected = newValue ?? false;
+              isc2Controller.text = isc2Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -123,15 +135,19 @@ class _karateState extends State<karate> {
 
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
-          title: Text('19-30 Years', style: GoogleFonts.baskervville(
-              fontSize: fontSize,
+          title: Text(
+            '19-30 Years',
+            style: GoogleFonts.baskervville(
               fontWeight: FontWeight.bold,
-              color: Color(0xFF6F35A5)
-          ),),
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
+            ),
+          ),
           value: isc3Selected,
           onChanged: (newValue) {
             setState(() {
               isc3Selected = newValue ?? false;
+              isc3Controller.text = isc3Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -142,15 +158,19 @@ class _karateState extends State<karate> {
 
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
-          title: Text('Above 30 Year', style: GoogleFonts.baskervville(
-              fontSize: fontSize,
+          title: Text(
+            'Above 30 Year',
+            style: GoogleFonts.baskervville(
               fontWeight: FontWeight.bold,
-              color: Color(0xFF6F35A5)
-          ),),
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
+            ),
+          ),
           value: isc4Selected,
           onChanged: (newValue) {
             setState(() {
               isc4Selected = newValue ?? false;
+              isc4Controller.text = isc4Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -160,15 +180,19 @@ class _karateState extends State<karate> {
         ),
         CheckboxListTile(
           activeColor: Color(0xFF6F35A5),
-          title: Text('No Age Bar', style: GoogleFonts.baskervville(
-              fontSize: fontSize,
+          title: Text(
+            'No Age Bar',
+            style: GoogleFonts.baskervville(
               fontWeight: FontWeight.bold,
-              color: Color(0xFF6F35A5)
-          ),),
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
+            ),
+          ),
           value: isc5Selected,
           onChanged: (newValue) {
             setState(() {
               isc5Selected = newValue ?? false;
+              isc5Controller.text = isc5Selected.toString(); // Added line
             });
           },
           visualDensity: VisualDensity(
@@ -178,30 +202,32 @@ class _karateState extends State<karate> {
         ),
         Padding(
           padding: EdgeInsets.symmetric(
-            vertical: 0.5,
+            vertical: 2.0,
             horizontal: 0.0,
           ),
         ),
         Align(
           alignment: Alignment.centerLeft,
-          child: Text('   No. of students/batch',
+          child: Text(
+            ' No. of students/batch',
             textAlign: TextAlign.left,
             style: GoogleFonts.baskervville(
-                fontSize: fontSize,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF6F35A5)
+              fontWeight: FontWeight.bold,
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
             ),
           ),
         ),
         new ListTile(
-          //leading: const Icon(Icons.email,color: Colors.black,size: 40),
           title: new TextFormField(
-            keyboardType: TextInputType.number,
+            controller: numberOfStudentsController, // Added line
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
               }
+              return null;
             },
+            keyboardType: TextInputType.number,
             decoration: new InputDecoration(
               hintText: " 10,20.......",
               hintStyle: GoogleFonts.baskervville(color: Colors.grey),
@@ -210,58 +236,58 @@ class _karateState extends State<karate> {
         ),
         Padding(
           padding: EdgeInsets.symmetric(
-            vertical: 0.5,
+            vertical: 2.0,
             horizontal: 0.0,
           ),
         ),
         Align(
           alignment: Alignment.centerLeft,
-          child: Text('   Description of your class',
+          child: Text(
+            ' Description of your class',
             textAlign: TextAlign.left,
             style: GoogleFonts.baskervville(
-                fontSize: fontSize,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF6F35A5)
+              fontWeight: FontWeight.bold,
+              fontSize: fontSize,
+              color: Color(0xFF6F35A5),
             ),
           ),
         ),
         new ListTile(
-          //leading: const Icon(Icons.email,color: Colors.black,size: 40),
           title: new TextFormField(
-            controller: _textController,
-
+            controller: classDescriptionController, // Added line
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
               }
+              return null;
             },
-            maxLines: 3, // Set the number of lines you want for your text area
+            maxLines: 3,
             decoration: new InputDecoration(
               hintText: " A/c class......",
               hintStyle: GoogleFonts.baskervville(color: Colors.grey),
             ),
           ),
         ),
-
         Padding(
           padding: EdgeInsets.symmetric(
             vertical: 0.5,
-            horizontal: 0.0,
+            horizontal: 10.0,
           ),
         ),
-
         Row(
-            children: <Widget>[
-              Text('    Certificate Provided By You :',
-                style: GoogleFonts.baskervville(
-                    fontSize: fontSize,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF6F35A5)
+          children: <Widget>[
+            Text(
+              ' Certificate Provided By You :',
+              style: GoogleFonts.baskervville(
+                textStyle: TextStyle(
+                  fontSize: fontSize,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF6F35A5),
                 ),
               ),
-            ]
+            ),
+          ],
         ),
-
         Row(
           children: <Widget>[
             Padding(
@@ -277,15 +303,17 @@ class _karateState extends State<karate> {
               onChanged: (Certificate? value) {
                 setState(() {
                   selectedCertificate = value;
+                  selectedCertificateController.text =
+                      selectedCertificate.toString(); // Added line
                 });
               },
             ),
             Text(
               'YES',
               style: GoogleFonts.baskervville(
-                  fontSize: fontSize,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF6F35A5)
+                fontSize: fontSize,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF6F35A5),
               ),
             ),
             Padding(
@@ -301,15 +329,17 @@ class _karateState extends State<karate> {
               onChanged: (Certificate? value) {
                 setState(() {
                   selectedCertificate = value;
+                  selectedCertificateController.text =
+                      selectedCertificate.toString(); // Added line
                 });
               },
             ),
             Text(
               'NO',
-              style: GoogleFonts.baskervville(
-                  fontSize: fontSize,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF6F35A5)
+              style: GoogleFonts.notoSerif(
+                fontSize: fontSize,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF6F35A5),
               ),
             ),
           ],
@@ -317,19 +347,20 @@ class _karateState extends State<karate> {
         Padding(
           padding: EdgeInsets.symmetric(
             vertical: 0.5,
-            horizontal: 0.0,
+            horizontal: 10.0,
           ),
         ),
         Row(
-            children: <Widget>[
-              Text('    Do you prepare students for the exam :',
-                style: GoogleFonts.baskervville(
-                    fontSize: fontSize,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF6F35A5)
-                ),
+          children: <Widget>[
+            Text(
+              ' Do you prepare students for exams :',
+              style: GoogleFonts.baskervville(
+                fontSize: fontSize,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF6F35A5),
               ),
-            ]
+            ),
+          ],
         ),
         Row(
           children: <Widget>[
@@ -346,15 +377,19 @@ class _karateState extends State<karate> {
               onChanged: (Exam? value) {
                 setState(() {
                   selectedExam = value;
+                  selectedExamController.text =
+                      selectedExam.toString(); // Added line
                 });
               },
             ),
             Text(
               'YES',
               style: GoogleFonts.baskervville(
+                textStyle: TextStyle(
                   fontSize: fontSize,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF6F35A5)
+                  color: Color(0xFF6F35A5),
+                ),
               ),
             ),
             Padding(
@@ -370,18 +405,28 @@ class _karateState extends State<karate> {
               onChanged: (Exam? value) {
                 setState(() {
                   selectedExam = value;
+                  selectedExamController.text =
+                      selectedExam.toString(); // Added line
                 });
               },
             ),
             Text(
               'NO',
               style: GoogleFonts.baskervville(
+                textStyle: TextStyle(
                   fontSize: fontSize,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF6F35A5)
+                  color: Color(0xFF6F35A5),
+                ),
               ),
             ),
           ],
+        ),
+        Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: 0.5,
+            horizontal: 10.0,
+          ),
         ),
       ],
     );
