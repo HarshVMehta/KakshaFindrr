@@ -6,6 +6,10 @@ import 'package:classfindr/utils/routes.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:classfindr/pages/teacher.dart';
+import 'package:classfindr/pages/Karate.dart';
+import 'package:classfindr/pages/dance.dart';
+import 'package:classfindr/pages/coaching.dart';
+import 'package:classfindr/pages/painting.dart';
 
 class usernamet extends StatefulWidget {
   _usernametState createState() => _usernametState();
@@ -58,12 +62,12 @@ class _usernametState extends State<usernamet> {
     if (!usernameExists) {
       // Username is unique, create it in Firestore
       DocumentReference documentReference =
-          FirebaseFirestore.instance.collection("teachers_data").doc(username);
+      FirebaseFirestore.instance.collection("teachers_data").doc(username);
 
       Map<String, dynamic> teachers = {
         "TeacherUsername": username,
         "selectedclass":
-            selectedclass, // Replace with the actual value for selectedclass
+        selectedclass, // Replace with the actual value for selectedclass
 
         "tpassword": tpasswordController.text,
         "tname": tnameController
@@ -72,10 +76,10 @@ class _usernametState extends State<usernamet> {
             .text, // Replace with the actual value from tlnameController
         "tphone": tphoneController
             .text, // Replace with the actual value from tphoneController
-        "tselectedGender":
-            tselectedGender, // Replace with the actual value for selectedGender
+        /*"tselectedGender":
+        tselectedGender,*/ // Replace with the actual value for selectedGender
         "tselectedDate":
-            tselectedDate, // Replace with the actual value for selectedDate
+        tselectedDate, // Replace with the actual value for selectedDate
         "thomeAddress": thomeAddressController
             .text, // Replace with the actual value from homeAddressController
         "tclassAddress": tclassAddressController
@@ -111,6 +115,48 @@ class _usernametState extends State<usernamet> {
         "nightStart": nightStartController
             .text, // Replace with the actual value from nightStartController
         "nightEnd": nightEndController.text,
+
+        'danceType': danceTypeController.text,
+        'isd1Selected': isd1Selected,
+        'isd2Selected': isd2Selected,
+        'isd3Selected': isd3Selected,
+        'isd4Selected': isd4Selected,
+        'isd5Selected': isd5Selected,
+        'numberOfStudents': dnumberOfStudentsController.text,
+        'dclassDescription': dclassDescriptionController.text,
+        'dselectedCertificate': dselectedCertificate.toString(),
+        'dselectedExam': dselectedExam.toString(),
+
+        'karateType': karateTypeController.text,
+        'isk1Selected': isk1Selected,
+        'isk2Selected': isk2Selected,
+        'isk3Selected': isk3Selected,
+        'isk4Selected': isk4Selected,
+        'isk5Selected': isk5Selected,
+        'dnumberOfStudents': knumberOfStudentsController.text,
+        'kclassDescription': kclassDescriptionController.text,
+        'kselectedCertificate': kselectedCertificate.toString(),
+        'kselectedExam': kselectedExam.toString(),
+
+        'medium': mediumController.text,
+        'board': boardController.text,
+        'standard': standardController.text,
+        'isc1Selected': isc1Selected,
+        'isc2Selected': isc2Selected,
+        'isc3Selected': isc3Selected,
+        'isc4Selected': isc4Selected,
+        'isc5Selected': isc5Selected,
+        'isc6Selected': isc6Selected,
+        'isc7Selected': isc7Selected,
+        'isc8Selected': isc8Selected,
+        'subjects': subjectsController.text,
+        'cdescription': descriptionController.text,
+        'cstudentsPerBatch': studentsPerBatchController.text,
+        'cselectedCertificate': cselectedCertificate.toString(),
+        'cselectedBatch': cselectedBatch.toString(),
+        'cselectedAverageResult': selectedAverageResultController.text,
+
+
       };
 
       await documentReference.set(teachers);
@@ -214,46 +260,46 @@ class _usernametState extends State<usernamet> {
                           color: Color(0xFF6F35A5), size: 40),
                       title: Container(
                           child: TextFormField(
-                        controller: tpasswordController,
-                        obscureText: _obscureText,
-                        textInputAction: TextInputAction.done,
-                        decoration: InputDecoration(
-                          labelText: "Password",
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              _obscureText
-                                  ? Icons.visibility_off
-                                  : Icons.visibility,
+                            controller: tpasswordController,
+                            obscureText: _obscureText,
+                            textInputAction: TextInputAction.done,
+                            decoration: InputDecoration(
+                              labelText: "Password",
+                              suffixIcon: IconButton(
+                                icon: Icon(
+                                  _obscureText
+                                      ? Icons.visibility_off
+                                      : Icons.visibility,
+                                ),
+                                onPressed: _toggle,
+                              ),
+                              labelStyle: GoogleFonts.baskervville(
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: fontSize),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(40),
+                                borderSide: BorderSide(
+                                  width: 1,
+                                  color: Color(0xFF6910a8),
+                                ),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(40),
+                                  borderSide: BorderSide(
+                                    width: 1,
+                                    color: Color(0xFF6910a8),
+                                  )),
                             ),
-                            onPressed: _toggle,
-                          ),
-                          labelStyle: GoogleFonts.baskervville(
-                              color: Colors.black,
-                              fontWeight: FontWeight.bold,
-                              fontSize: fontSize),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(40),
-                            borderSide: BorderSide(
-                              width: 1,
-                              color: Color(0xFF6910a8),
-                            ),
-                          ),
-                          focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(40),
-                              borderSide: BorderSide(
-                                width: 1,
-                                color: Color(0xFF6910a8),
-                              )),
-                        ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter a password';
-                          } else if (!isPasswordValid(value)) {
-                            return 'Password must be at least 8 characters long \n and contain at least one letter and one number';
-                          }
-                          return null; // Return null if the input is valid
-                        },
-                      ))),
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return 'Please enter a password';
+                              } else if (!isPasswordValid(value)) {
+                                return 'Password must be at least 8 characters long \n and contain at least one letter and one number';
+                              }
+                              return null; // Return null if the input is valid
+                            },
+                          ))),
                   Align(
                     alignment: Alignment.bottomRight,
                     child: ElevatedButton(
@@ -292,7 +338,7 @@ class _usernametState extends State<usernamet> {
 bool isPasswordValid(String password) {
   // Define a regular expression pattern for password validation
   // Password must contain at least one letter, one number, and be at least 8 characters long.
-  final RegExp passwordRegex = RegExp(r'^(?=.*[A-Za-z])(?=.*\d).{8,}$');
+  final RegExp passwordRegex = RegExp(r'^(?=.[A-Za-z])(?=.\d).{8,}$');
 
   // Use the RegExp's 'hasMatch' method to check if the password is valid
   return passwordRegex.hasMatch(password);
@@ -310,13 +356,16 @@ class SharedPreferencesManager {
     if (_prefs == null) {
       await init();
     }
-    selectedclass = _prefs!.getString('selectedclass') ?? "None";
-    tnameController.text = _prefs!.getString('tname') ?? "";
-    tlnameController.text = _prefs!.getString('tlname') ?? "";
-    tphoneController.text = _prefs!.getString('tphone') ?? "";
+    selectedclass = _prefs!.getString('selectedclass') ?? " ";
+    tnameController.text = _prefs!.getString('tname') ?? '';
+    tlnameController.text = _prefs!.getString('tlname') ?? '';
+    tphoneController.text = _prefs!.getString('tphone') ?? '';
 
-    int genderIndex = _prefs!.getInt('tselectedGender') ?? 0;
-    tselectedGender = Gender.values[genderIndex];
+    /*String? genderValue = _prefs!.getString('tselectedGender');
+    if (genderValue != null) {
+      tselectedGender =
+      genderValue == 'Gender.male' ? Gender.male : Gender.female;
+    }*/
 
     String? selectedDateString = _prefs!.getString('tselectedDate');
     tselectedDate = selectedDateString != null
@@ -342,5 +391,69 @@ class SharedPreferencesManager {
     eveningEndController.text = _prefs!.getString('eveningEnd') ?? "";
     nightStartController.text = _prefs!.getString('nightStart') ?? "";
     nightEndController.text = _prefs!.getString('nightEnd') ?? "";
-  }
+
+    danceTypeController.text = _prefs?.getString('danceType') ?? '';
+    isd1Selected = _prefs?.getBool('isd1Selected') ?? false;
+    isd2Selected = _prefs?.getBool('isd2Selected') ?? false;
+    isd3Selected = _prefs?.getBool('isd3Selected') ?? false;
+    isd4Selected = _prefs?.getBool('isd4Selected') ?? false;
+    isd5Selected = _prefs?.getBool('isd5Selected') ?? false;
+    dnumberOfStudentsController.text =
+        _prefs?.getString('dnumberOfStudents') ?? '';
+    dclassDescriptionController.text =
+        _prefs?.getString('dclassDescription') ?? '';
+    dselectedCertificate = dCertificate.values.firstWhere(
+          (value) => value.toString() == _prefs?.getString('dselectedCertificate'),
+      orElse: () => dCertificate.yes,
+    );
+    dselectedExam = dExam.values.firstWhere(
+          (value) => value.toString() == _prefs?.getString('dselectedExam'),
+      orElse: () => dExam.yes,
+    );
+
+  //   karateTypeController.text = _prefs!.getString('karateType') ?? '';
+  //   isk1Selected = _prefs!.getBool('isk1Selected') ?? false;
+  //   isk2Selected = _prefs!.getBool('isk2Selected') ?? false;
+  //   isk3Selected = _prefs!.getBool('isk3Selected') ?? false;
+  //   isk4Selected = _prefs!.getBool('isk4Selected') ?? false;
+  //   isk5Selected = _prefs!.getBool('isk5Selected') ?? false;
+  //   knumberOfStudentsController.text =
+  //       _prefs!.getString('knumberOfStudents') ?? '';
+  //   kclassDescriptionController.text =
+  //       _prefs!.getString('kclassDescription') ?? '';
+  //   kselectedCertificate = kCertificate.values.firstWhere(
+  //         (value) => value.toString() == _prefs!.getString('kselectedCertificate'),
+  //     orElse: () => kCertificate.yes,
+  //   );
+  //   kselectedExam = kExam.values.firstWhere(
+  //         (value) => value.toString() == _prefs!.getString('kselectedExam'),
+  //     orElse: () => kExam.yes,
+  //   );
+  //
+  //   mediumController.text = _prefs?.getString('medium') ?? '';
+  //   boardController.text = _prefs?.getString('board') ?? '';
+  //   standardController.text = _prefs?.getString('standard') ?? '';
+  //   isc1Selected = _prefs?.getBool('isc1Selected') ?? false;
+  //   isc2Selected = _prefs?.getBool('isc2Selected') ?? false;
+  //   isc3Selected = _prefs?.getBool('isc3Selected') ?? false;
+  //   isc4Selected = _prefs?.getBool('isc4Selected') ?? false;
+  //   isc5Selected = _prefs?.getBool('isc5Selected') ?? false;
+  //   isc6Selected = _prefs?.getBool('isc6Selected') ?? false;
+  //   isc7Selected = _prefs?.getBool('isc7Selected') ?? false;
+  //   isc8Selected = _prefs?.getBool('isc8Selected') ?? false;
+  //   subjectsController.text = _prefs?.getString('subjects') ?? '';
+  //   descriptionController.text = _prefs?.getString('cdescription') ?? '';
+  //   studentsPerBatchController.text =
+  //       _prefs?.getString('cstudentsPerBatch') ?? '';
+  //   cselectedCertificate = cCertificate.values.firstWhere(
+  //         (value) => value.toString() == _prefs?.getString('cselectedCertificate'),
+  //     orElse: () => cCertificate.yes,
+  //   );
+  //   cselectedBatch = cBatch.values.firstWhere(
+  //         (value) => value.toString() == _prefs?.getString('cselectedBatch'),
+  //     orElse: () => cBatch.yes,
+  //   );
+  //   selectedAverageResultController.text =
+  //       _prefs?.getString('cselectedAverageResult') ?? '';
+   }
 }
