@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-enum Certificate { yes, no }
+enum kCertificate { yes, no }
 
-enum Exam { yes, no }
+enum kExam { yes, no }
 
 class Karate extends StatefulWidget {
   @override
@@ -12,16 +12,16 @@ class Karate extends StatefulWidget {
 }
 
 TextEditingController karateTypeController = TextEditingController();
-TextEditingController numberOfStudentsController = TextEditingController();
-TextEditingController classDescriptionController = TextEditingController();
+TextEditingController knumberOfStudentsController = TextEditingController();
+TextEditingController kclassDescriptionController = TextEditingController();
 
 TextEditingController isk1Controller = TextEditingController();
 TextEditingController isk2Controller = TextEditingController();
 TextEditingController isk3Controller = TextEditingController();
 TextEditingController isk4Controller = TextEditingController();
 TextEditingController isk5Controller = TextEditingController();
-TextEditingController selectedCertificateController = TextEditingController();
-TextEditingController selectedExamController = TextEditingController();
+TextEditingController kselectedCertificateController = TextEditingController();
+TextEditingController kselectedExamController = TextEditingController();
 
 bool isk1Selected = false;
 bool isk2Selected = false;
@@ -29,8 +29,8 @@ bool isk3Selected = false;
 bool isk4Selected = false;
 bool isk5Selected = false;
 
-Certificate? selectedCertificate = Certificate.yes;
-Exam? selectedExam = Exam.yes;
+kCertificate? kselectedCertificate = kCertificate.yes;
+kExam? kselectedExam = kExam.yes;
 
 class _KarateState extends State<Karate> {
   @override
@@ -220,7 +220,7 @@ class _KarateState extends State<Karate> {
         ),
         new ListTile(
           title: new TextFormField(
-            controller: numberOfStudentsController,
+            controller: knumberOfStudentsController,
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -254,7 +254,7 @@ class _KarateState extends State<Karate> {
         ),
         new ListTile(
           title: new TextFormField(
-            controller: classDescriptionController,
+            controller: kclassDescriptionController,
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -296,15 +296,15 @@ class _KarateState extends State<Karate> {
                 horizontal: 4.0,
               ),
             ),
-            Radio<Certificate>(
+            Radio<kCertificate>(
               activeColor: Color(0xFF6F35A5),
-              value: Certificate.yes,
-              groupValue: selectedCertificate,
-              onChanged: (Certificate? value) {
+              value: kCertificate.yes,
+              groupValue: kselectedCertificate,
+              onChanged: (kCertificate? value) {
                 setState(() {
-                  selectedCertificate = value;
-                  selectedCertificateController.text =
-                      selectedCertificate.toString();
+                  kselectedCertificate = value;
+                  kselectedCertificateController.text =
+                      kselectedCertificate.toString();
                 });
               },
             ),
@@ -322,15 +322,15 @@ class _KarateState extends State<Karate> {
                 horizontal: 5.0,
               ),
             ),
-            Radio<Certificate>(
+            Radio<kCertificate>(
               activeColor: Color(0xFF6F35A5),
-              value: Certificate.no,
-              groupValue: selectedCertificate,
-              onChanged: (Certificate? value) {
+              value: kCertificate.no,
+              groupValue: kselectedCertificate,
+              onChanged: (kCertificate? value) {
                 setState(() {
-                  selectedCertificate = value;
-                  selectedCertificateController.text =
-                      selectedCertificate.toString();
+                  kselectedCertificate = value;
+                  kselectedCertificateController.text =
+                      kselectedCertificate.toString();
                 });
               },
             ),
@@ -370,14 +370,14 @@ class _KarateState extends State<Karate> {
                 horizontal: 4.0,
               ),
             ),
-            Radio<Exam>(
+            Radio<kExam>(
               activeColor: Color(0xFF6F35A5),
-              value: Exam.yes,
-              groupValue: selectedExam,
-              onChanged: (Exam? value) {
+              value: kExam.yes,
+              groupValue: kselectedExam,
+              onChanged: (kExam? value) {
                 setState(() {
-                  selectedExam = value;
-                  selectedExamController.text = selectedExam.toString();
+                  kselectedExam = value;
+                  kselectedExamController.text = kselectedExam.toString();
                 });
               },
             ),
@@ -397,14 +397,14 @@ class _KarateState extends State<Karate> {
                 horizontal: 5.0,
               ),
             ),
-            Radio<Exam>(
+            Radio<kExam>(
               activeColor: Color(0xFF6F35A5),
-              value: Exam.no,
-              groupValue: selectedExam,
-              onChanged: (Exam? value) {
+              value: kExam.no,
+              groupValue: kselectedExam,
+              onChanged: (kExam? value) {
                 setState(() {
-                  selectedExam = value;
-                  selectedExamController.text = selectedExam.toString();
+                  kselectedExam = value;
+                  kselectedExamController.text = kselectedExam.toString();
                 });
               },
             ),
@@ -450,10 +450,10 @@ class SharedPreferencesManager {
     _prefs!.setBool('isk3Selected', isk3Selected);
     _prefs!.setBool('isk4Selected', isk4Selected);
     _prefs!.setBool('isk5Selected', isk5Selected);
-    _prefs!.setString('numberOfStudents', numberOfStudentsController.text);
-    _prefs!.setString('classDescription', classDescriptionController.text);
-    _prefs!.setString('selectedCertificate', selectedCertificate.toString());
-    _prefs!.setString('selectedExam', selectedExam.toString());
+    _prefs!.setString('numberOfStudents', knumberOfStudentsController.text);
+    _prefs!.setString('classDescription', kclassDescriptionController.text);
+    _prefs!.setString('selectedCertificate', kselectedCertificate.toString());
+    _prefs!.setString('selectedExam', kselectedExam.toString());
   }
 
   static Future<void> loadControllerValues() async {
@@ -466,17 +466,17 @@ class SharedPreferencesManager {
     isk3Selected = _prefs!.getBool('isk3Selected') ?? false;
     isk4Selected = _prefs!.getBool('isk4Selected') ?? false;
     isk5Selected = _prefs!.getBool('isk5Selected') ?? false;
-    numberOfStudentsController.text =
+    knumberOfStudentsController.text =
         _prefs!.getString('numberOfStudents') ?? '';
-    classDescriptionController.text =
+    kclassDescriptionController.text =
         _prefs!.getString('classDescription') ?? '';
-    selectedCertificate = Certificate.values.firstWhere(
+    kselectedCertificate = kCertificate.values.firstWhere(
       (value) => value.toString() == _prefs!.getString('selectedCertificate'),
-      orElse: () => Certificate.yes,
+      orElse: () => kCertificate.yes,
     );
-    selectedExam = Exam.values.firstWhere(
+    kselectedExam = kExam.values.firstWhere(
       (value) => value.toString() == _prefs!.getString('selectedExam'),
-      orElse: () => Exam.yes,
+      orElse: () => kExam.yes,
     );
   }
 }

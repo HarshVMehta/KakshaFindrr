@@ -12,16 +12,16 @@ class Painting extends StatefulWidget {
 }
 
 TextEditingController paintingTypeController = TextEditingController();
-TextEditingController numberOfStudentsController = TextEditingController();
-TextEditingController classDescriptionController = TextEditingController();
+TextEditingController pnumberOfStudentsController = TextEditingController();
+TextEditingController pclassDescriptionController = TextEditingController();
 
 TextEditingController isp1Controller = TextEditingController();
 TextEditingController isp2Controller = TextEditingController();
 TextEditingController isp3Controller = TextEditingController();
 TextEditingController isp4Controller = TextEditingController();
 TextEditingController isp5Controller = TextEditingController();
-TextEditingController selectedCertificateController = TextEditingController();
-TextEditingController selectedExamController = TextEditingController();
+TextEditingController pselectedCertificateController = TextEditingController();
+TextEditingController pselectedExamController = TextEditingController();
 
 bool isp1Selected = false;
 bool isp2Selected = false;
@@ -29,8 +29,8 @@ bool isp3Selected = false;
 bool isp4Selected = false;
 bool isp5Selected = false;
 
-Certificate? selectedCertificate = Certificate.yes;
-Exam? selectedExam = Exam.yes;
+Certificate? pselectedCertificate = Certificate.yes;
+Exam? pselectedExam = Exam.yes;
 
 class _PaintingState extends State<Painting> {
   @override
@@ -220,7 +220,7 @@ class _PaintingState extends State<Painting> {
         ),
         new ListTile(
           title: new TextFormField(
-            controller: numberOfStudentsController, // Added line
+            controller: pnumberOfStudentsController, // Added line
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -254,7 +254,7 @@ class _PaintingState extends State<Painting> {
         ),
         new ListTile(
           title: new TextFormField(
-            controller: classDescriptionController, // Added line
+            controller: pclassDescriptionController, // Added line
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -299,12 +299,12 @@ class _PaintingState extends State<Painting> {
             Radio<Certificate>(
               activeColor: Color(0xFF6F35A5),
               value: Certificate.yes,
-              groupValue: selectedCertificate,
+              groupValue: pselectedCertificate,
               onChanged: (Certificate? value) {
                 setState(() {
-                  selectedCertificate = value;
-                  selectedCertificateController.text =
-                      selectedCertificate.toString(); // Added line
+                  pselectedCertificate = value;
+                  pselectedCertificateController.text =
+                      pselectedCertificate.toString(); // Added line
                 });
               },
             ),
@@ -325,12 +325,12 @@ class _PaintingState extends State<Painting> {
             Radio<Certificate>(
               activeColor: Color(0xFF6F35A5),
               value: Certificate.no,
-              groupValue: selectedCertificate,
+              groupValue: pselectedCertificate,
               onChanged: (Certificate? value) {
                 setState(() {
-                  selectedCertificate = value;
-                  selectedCertificateController.text =
-                      selectedCertificate.toString(); // Added line
+                  pselectedCertificate = value;
+                  pselectedCertificateController.text =
+                      pselectedCertificate.toString(); // Added line
                 });
               },
             ),
@@ -373,12 +373,12 @@ class _PaintingState extends State<Painting> {
             Radio<Exam>(
               activeColor: Color(0xFF6F35A5),
               value: Exam.yes,
-              groupValue: selectedExam,
+              groupValue: pselectedExam,
               onChanged: (Exam? value) {
                 setState(() {
-                  selectedExam = value;
-                  selectedExamController.text =
-                      selectedExam.toString(); // Added line
+                  pselectedExam = value;
+                  pselectedExamController.text =
+                      pselectedExam.toString(); // Added line
                 });
               },
             ),
@@ -401,12 +401,12 @@ class _PaintingState extends State<Painting> {
             Radio<Exam>(
               activeColor: Color(0xFF6F35A5),
               value: Exam.no,
-              groupValue: selectedExam,
+              groupValue: pselectedExam,
               onChanged: (Exam? value) {
                 setState(() {
-                  selectedExam = value;
-                  selectedExamController.text =
-                      selectedExam.toString(); // Added line
+                  pselectedExam = value;
+                  pselectedExamController.text =
+                      pselectedExam.toString(); // Added line
                 });
               },
             ),
@@ -447,16 +447,16 @@ class SharedPreferencesManager {
       await init();
     }
     _prefs!.setString('paintingType', paintingTypeController.text);
-    _prefs!.setString('numberOfStudents', numberOfStudentsController.text);
-    _prefs!.setString('classDescription', classDescriptionController.text);
+    _prefs!.setString('numberOfStudents', pnumberOfStudentsController.text);
+    _prefs!.setString('classDescription', pclassDescriptionController.text);
     _prefs!.setBool('isp1Selected', isp1Selected);
     _prefs!.setBool('isp2Selected', isp2Selected);
     _prefs!.setBool('isp3Selected', isp3Selected);
     _prefs!.setBool('isp4Selected', isp4Selected);
     _prefs!.setBool('isp5Selected', isp5Selected);
     _prefs!
-        .setString('selectedCertificate', selectedCertificateController.text);
-    _prefs!.setString('selectedExam', selectedExamController.text);
+        .setString('selectedCertificate', pselectedCertificateController.text);
+    _prefs!.setString('selectedExam', pselectedExamController.text);
   }
 
   // Retrieve values from SharedPreferences
@@ -465,17 +465,17 @@ class SharedPreferencesManager {
       await init();
     }
     paintingTypeController.text = _prefs!.getString('paintingType') ?? '';
-    numberOfStudentsController.text =
+    pnumberOfStudentsController.text =
         _prefs!.getString('numberOfStudents') ?? '';
-    classDescriptionController.text =
+    pclassDescriptionController.text =
         _prefs!.getString('classDescription') ?? '';
     isp1Selected = _prefs!.getBool('isp1Selected') ?? false;
     isp2Selected = _prefs!.getBool('isp2Selected') ?? false;
     isp3Selected = _prefs!.getBool('isp3Selected') ?? false;
     isp4Selected = _prefs!.getBool('isp4Selected') ?? false;
     isp5Selected = _prefs!.getBool('isp5Selected') ?? false;
-    selectedCertificateController.text =
+    pselectedCertificateController.text =
         _prefs!.getString('selectedCertificate') ?? '';
-    selectedExamController.text = _prefs!.getString('selectedExam') ?? '';
+    pselectedExamController.text = _prefs!.getString('selectedExam') ?? '';
   }
 }

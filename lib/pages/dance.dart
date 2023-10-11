@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-enum Certificate { yes, no }
+enum dCertificate { yes, no }
 
-enum Exam { yes, no }
+enum dExam { yes, no }
 
 class Dance extends StatefulWidget {
   @override
@@ -12,16 +12,16 @@ class Dance extends StatefulWidget {
 }
 
 TextEditingController danceTypeController = TextEditingController();
-TextEditingController numberOfStudentsController = TextEditingController();
-TextEditingController classDescriptionController = TextEditingController();
+TextEditingController dnumberOfStudentsController = TextEditingController();
+TextEditingController dclassDescriptionController = TextEditingController();
 
 TextEditingController isd1Controller = TextEditingController();
 TextEditingController isd2Controller = TextEditingController();
 TextEditingController isd3Controller = TextEditingController();
 TextEditingController isd4Controller = TextEditingController();
 TextEditingController isd5Controller = TextEditingController();
-TextEditingController selectedCertificateController = TextEditingController();
-TextEditingController selectedExamController = TextEditingController();
+TextEditingController dselectedCertificateController = TextEditingController();
+TextEditingController dselectedExamController = TextEditingController();
 
 bool isd1Selected = false;
 bool isd2Selected = false;
@@ -29,8 +29,8 @@ bool isd3Selected = false;
 bool isd4Selected = false;
 bool isd5Selected = false;
 
-Certificate? selectedCertificate = Certificate.yes;
-Exam? selectedExam = Exam.yes;
+dCertificate? dselectedCertificate = dCertificate.yes;
+dExam? dselectedExam = dExam.yes;
 
 class _DanceState extends State<Dance> {
   @override
@@ -220,7 +220,7 @@ class _DanceState extends State<Dance> {
         ),
         new ListTile(
           title: new TextFormField(
-            controller: numberOfStudentsController,
+            controller: dnumberOfStudentsController,
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -254,7 +254,7 @@ class _DanceState extends State<Dance> {
         ),
         new ListTile(
           title: new TextFormField(
-            controller: classDescriptionController,
+            controller: dclassDescriptionController,
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -294,15 +294,15 @@ class _DanceState extends State<Dance> {
                 horizontal: 4.0,
               ),
             ),
-            Radio<Certificate>(
+            Radio<dCertificate>(
               activeColor: Color(0xFF6F35A5),
-              value: Certificate.yes,
-              groupValue: selectedCertificate,
-              onChanged: (Certificate? value) {
+              value: dCertificate.yes,
+              groupValue: dselectedCertificate,
+              onChanged: (dCertificate? value) {
                 setState(() {
-                  selectedCertificate = value;
-                  selectedCertificateController.text =
-                      selectedCertificate.toString();
+                  dselectedCertificate = value;
+                  dselectedCertificateController.text =
+                      dselectedCertificate.toString();
                 });
               },
             ),
@@ -320,15 +320,15 @@ class _DanceState extends State<Dance> {
                 horizontal: 5.0,
               ),
             ),
-            Radio<Certificate>(
+            Radio<dCertificate>(
               activeColor: Color(0xFF6F35A5),
-              value: Certificate.no,
-              groupValue: selectedCertificate,
-              onChanged: (Certificate? value) {
+              value: dCertificate.no,
+              groupValue: dselectedCertificate,
+              onChanged: (dCertificate? value) {
                 setState(() {
-                  selectedCertificate = value;
-                  selectedCertificateController.text =
-                      selectedCertificate.toString();
+                  dselectedCertificate = value;
+                  dselectedCertificateController.text =
+                      dselectedCertificate.toString();
                 });
               },
             ),
@@ -366,14 +366,14 @@ class _DanceState extends State<Dance> {
                 horizontal: 4.0,
               ),
             ),
-            Radio<Exam>(
+            Radio<dExam>(
               activeColor: Color(0xFF6F35A5),
-              value: Exam.yes,
-              groupValue: selectedExam,
-              onChanged: (Exam? value) {
+              value: dExam.yes,
+              groupValue: dselectedExam,
+              onChanged: (dExam? value) {
                 setState(() {
-                  selectedExam = value;
-                  selectedExamController.text = selectedExam.toString();
+                  dselectedExam = value;
+                  dselectedExamController.text = dselectedExam.toString();
                 });
               },
             ),
@@ -393,14 +393,14 @@ class _DanceState extends State<Dance> {
                 horizontal: 5.0,
               ),
             ),
-            Radio<Exam>(
+            Radio<dExam>(
               activeColor: Color(0xFF6F35A5),
-              value: Exam.no,
-              groupValue: selectedExam,
-              onChanged: (Exam? value) {
+              value: dExam.no,
+              groupValue: dselectedExam,
+              onChanged: (dExam? value) {
                 setState(() {
-                  selectedExam = value;
-                  selectedExamController.text = selectedExam.toString();
+                  dselectedExam = value;
+                  dselectedExamController.text = dselectedExam.toString();
                 });
               },
             ),
@@ -447,10 +447,10 @@ class SharedPreferencesManager {
     _prefs?.setBool('isd3Selected', isd3Selected);
     _prefs?.setBool('isd4Selected', isd4Selected);
     _prefs?.setBool('isd5Selected', isd5Selected);
-    _prefs?.setString('numberOfStudents', numberOfStudentsController.text);
-    _prefs?.setString('classDescription', classDescriptionController.text);
-    _prefs?.setString('selectedCertificate', selectedCertificate.toString());
-    _prefs?.setString('selectedExam', selectedExam.toString());
+    _prefs?.setString('numberOfStudents', dnumberOfStudentsController.text);
+    _prefs?.setString('classDescription', dclassDescriptionController.text);
+    _prefs?.setString('selectedCertificate', dselectedCertificate.toString());
+    _prefs?.setString('selectedExam', dselectedExam.toString());
   }
 
   static Future<void> loadControllerValues() async {
@@ -463,17 +463,17 @@ class SharedPreferencesManager {
     isd3Selected = _prefs?.getBool('isd3Selected') ?? false;
     isd4Selected = _prefs?.getBool('isd4Selected') ?? false;
     isd5Selected = _prefs?.getBool('isd5Selected') ?? false;
-    numberOfStudentsController.text =
+    dnumberOfStudentsController.text =
         _prefs?.getString('numberOfStudents') ?? '';
-    classDescriptionController.text =
+    dclassDescriptionController.text =
         _prefs?.getString('classDescription') ?? '';
-    selectedCertificate = Certificate.values.firstWhere(
+    dselectedCertificate = dCertificate.values.firstWhere(
       (value) => value.toString() == _prefs?.getString('selectedCertificate'),
-      orElse: () => Certificate.yes,
+      orElse: () => dCertificate.yes,
     );
-    selectedExam = Exam.values.firstWhere(
+    dselectedExam = dExam.values.firstWhere(
       (value) => value.toString() == _prefs?.getString('selectedExam'),
-      orElse: () => Exam.yes,
+      orElse: () => dExam.yes,
     );
   }
 }
