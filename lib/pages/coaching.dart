@@ -3,6 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../utils/routes.dart';
+
 class CoachingForm extends StatefulWidget {
   @override
   _CoachingFormState createState() => _CoachingFormState();
@@ -37,14 +39,14 @@ bool isc6Selected = false;
 bool isc7Selected = false;
 bool isc8Selected = false;
 
-Certificate? selectedCertificate = Certificate.yes;
-Batch? selectedBatch = Batch.yes;
+cCertificate? cselectedCertificate = cCertificate.yes;
+cBatch? cselectedBatch = cBatch.yes;
 
-String selectedAverage = "Below 60% ";
+String selectedAverage = "Below 60%";
 
-enum Certificate { yes, no }
+enum cCertificate { yes, no }
 
-enum Batch { yes, no }
+enum cBatch { yes, no }
 
 class _CoachingFormState extends State<CoachingForm> {
   // bool isAtLeastOneCheckboxSelected() {
@@ -413,15 +415,15 @@ class _CoachingFormState extends State<CoachingForm> {
                 horizontal: 4.0,
               ),
             ),
-            Radio<Certificate>(
+            Radio<cCertificate>(
               activeColor: Color(0xFF6F35A5),
-              value: Certificate.yes,
-              groupValue: selectedCertificate,
-              onChanged: (Certificate? value) {
+              value: cCertificate.yes,
+              groupValue: cselectedCertificate,
+              onChanged: (cCertificate? value) {
                 setState(() {
-                  selectedCertificate = value;
+                  cselectedCertificate = value;
                   selectedCertificateController.text =
-                      selectedCertificate.toString(); // Added line
+                      cselectedCertificate.toString(); // Added line
                 });
               },
             ),
@@ -439,15 +441,15 @@ class _CoachingFormState extends State<CoachingForm> {
                 horizontal: 5.0,
               ),
             ),
-            Radio<Certificate>(
+            Radio<cCertificate>(
               activeColor: Color(0xFF6F35A5),
-              value: Certificate.no,
-              groupValue: selectedCertificate,
-              onChanged: (Certificate? value) {
+              value: cCertificate.no,
+              groupValue: cselectedCertificate,
+              onChanged: (cCertificate? value) {
                 setState(() {
-                  selectedCertificate = value;
+                  cselectedCertificate = value;
                   selectedCertificateController.text =
-                      selectedCertificate.toString(); // Added line
+                      cselectedCertificate.toString(); // Added line
                 });
               },
             ),
@@ -485,15 +487,15 @@ class _CoachingFormState extends State<CoachingForm> {
                 horizontal: 4.0,
               ),
             ),
-            Radio<Batch>(
+            Radio<cBatch>(
               activeColor: Color(0xFF6F35A5),
-              value: Batch.yes,
-              groupValue: selectedBatch,
-              onChanged: (Batch? value) {
+              value: cBatch.yes,
+              groupValue: cselectedBatch,
+              onChanged: (cBatch? value) {
                 setState(() {
-                  selectedBatch = value;
+                  cselectedBatch = value;
                   selectedBatchController.text =
-                      selectedBatch.toString(); // Added line
+                      cselectedBatch.toString(); // Added line
                 });
               },
             ),
@@ -513,15 +515,15 @@ class _CoachingFormState extends State<CoachingForm> {
                 horizontal: 5.0,
               ),
             ),
-            Radio<Batch>(
+            Radio<cBatch>(
               activeColor: Color(0xFF6F35A5),
-              value: Batch.no,
-              groupValue: selectedBatch,
-              onChanged: (Batch? value) {
+              value: cBatch.no,
+              groupValue: cselectedBatch,
+              onChanged: (cBatch? value) {
                 setState(() {
-                  selectedBatch = value;
+                  cselectedBatch = value;
                   selectedBatchController.text =
-                      selectedBatch.toString(); // Added line
+                      cselectedBatch.toString(); // Added line
                 });
               },
             ),
@@ -597,9 +599,9 @@ class _CoachingFormState extends State<CoachingForm> {
               });
             },
             items: <String>[
-              'Below 60% ',
-              'Between 60%-80% ',
-              'Above 80% ',
+              'Below 60%',
+              'Between 60%-80%',
+              'Above 80%',
             ].map<DropdownMenuItem<String>>((String value) {
               return DropdownMenuItem<String>(
                 value: value,
@@ -649,12 +651,12 @@ class SharedPreferencesManager {
     _prefs?.setBool('isc7Selected', isc7Selected);
     _prefs?.setBool('isc8Selected', isc8Selected);
     _prefs?.setString('subjects', subjectsController.text);
-    _prefs?.setString('description', descriptionController.text);
-    _prefs?.setString('studentsPerBatch', studentsPerBatchController.text);
-    _prefs?.setString('selectedCertificate', selectedCertificate.toString());
-    _prefs?.setString('selectedBatch', selectedBatch.toString());
+    _prefs?.setString('cdescription', descriptionController.text);
+    _prefs?.setString('cstudentsPerBatch', studentsPerBatchController.text);
+    _prefs?.setString('cselectedCertificate', cselectedCertificate.toString());
+    _prefs?.setString('cselectedBatch', cselectedBatch.toString());
     _prefs?.setString(
-        'selectedAverageResult', selectedAverageResultController.text);
+        'cselectedAverageResult', selectedAverageResultController.text);
   }
 
   static Future<void> loadControllerValues() async {
@@ -673,18 +675,18 @@ class SharedPreferencesManager {
     isc7Selected = _prefs?.getBool('isc7Selected') ?? false;
     isc8Selected = _prefs?.getBool('isc8Selected') ?? false;
     subjectsController.text = _prefs?.getString('subjects') ?? '';
-    descriptionController.text = _prefs?.getString('description') ?? '';
+    descriptionController.text = _prefs?.getString('cdescription') ?? '';
     studentsPerBatchController.text =
-        _prefs?.getString('studentsPerBatch') ?? '';
-    selectedCertificate = Certificate.values.firstWhere(
-          (value) => value.toString() == _prefs?.getString('selectedCertificate'),
-      orElse: () => Certificate.yes,
+        _prefs?.getString('cstudentsPerBatch') ?? '';
+    cselectedCertificate = cCertificate.values.firstWhere(
+          (value) => value.toString() == _prefs?.getString('cselectedCertificate'),
+      orElse: () => cCertificate.no,
     );
-    selectedBatch = Batch.values.firstWhere(
-          (value) => value.toString() == _prefs?.getString('selectedBatch'),
-      orElse: () => Batch.yes,
+    cselectedBatch = cBatch.values.firstWhere(
+          (value) => value.toString() == _prefs?.getString('cselectedBatch'),
+      orElse: () => cBatch.no,
     );
     selectedAverageResultController.text =
-        _prefs?.getString('selectedAverageResult') ?? '';
+        _prefs?.getString('cselectedAverageResult') ?? '';
   }
 }
