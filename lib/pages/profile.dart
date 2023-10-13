@@ -10,19 +10,9 @@ import 'package:sizer/sizer.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../utils/routes.dart';
 import 'package:classfindr/pages/username.dart';
+import 'package:classfindr/pages/logins.dart';
 import 'package:classfindr/pages/student.dart';
 
-// enum Gender { male, female }
-//
-// TextEditingController nameController = TextEditingController();
-// TextEditingController lnameController = TextEditingController();
-// TextEditingController phoneController = TextEditingController();
-// TextEditingController emailController = TextEditingController();
-// TextEditingController AddressController = TextEditingController();
-// Gender selectedGender = Gender.male;
-// DateTime? selectedDate;
-// String? selectedCity;
-// String? enteredPincode;
 FilePickerResult? result;
 String? filename;
 PlatformFile? pickedfile;
@@ -36,6 +26,13 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferencesManager.loadControllerValues();
+    fetchUserProfileData();
+  }
+
   late User _user;
 
   Future<void> fetchUserProfileData() async {
@@ -44,8 +41,8 @@ class _ProfilePageState extends State<ProfilePage> {
       QuerySnapshot querySnapshot = await FirebaseFirestore.instance
           .collection('students_data')
           .where('StudentUsername',
-              isEqualTo: 'S-' +
-                  usernameController
+              isEqualTo: 'S' +
+                  lusernameController
                       .text) // Replace 'username' with the actual field name in Firestore
           .limit(1)
           .get();
@@ -68,17 +65,9 @@ class _ProfilePageState extends State<ProfilePage> {
           _user = currentUser;
         });
       } else {
-        // Handle the case where the username was not found
-        // You can show an error message or take appropriate action
+        print(lusernameController.text);
       }
     }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    SharedPreferencesManager.loadControllerValues();
-    fetchUserProfileData();
   }
 
   void pickFile() async {
@@ -311,19 +300,31 @@ class _ProfilePageState extends State<ProfilePage> {
 }
 
 class SharedPreferencesManager {
+  static SharedPreferences? _prefs;
+
+  // Initialize shared preferences
+  static Future<void> init() async {
+    _prefs = await SharedPreferences.getInstance();
+  }
+
   static Future<void> loadControllerValues() async {
-    SharedPreferences _prefs = await SharedPreferences.getInstance();
-    usernameController.text = _prefs!.getString('username') ?? '';
-    nameController.text = _prefs.getString('name') ?? '';
-    lnameController.text = _prefs.getString('lname') ?? '';
-    phoneController.text = _prefs.getString('phone') ?? '';
-    emailController.text = _prefs.getString('email') ?? '';
-    addressController.text = _prefs.getString('address') ?? '';
-    selectedGender = _prefs.getString('selectedGender') == 'Gender.male'
+    if (_prefs == null) {
+      await init();
+    }
+
+    // Load controller values
+    // Define and initialize the following variables as needed:
+    nameController.text = _prefs!.getString('name') ?? '';
+    lusernameController.text = _prefs!.getString('lusername') ?? '';
+    addressController.text = _prefs!.getString('address') ?? '';
+    lnameController.text = _prefs!.getString('lname') ?? '';
+    phoneController.text = _prefs!.getString('phone') ?? '';
+    emailController.text = _prefs!.getString('email') ?? '';
+    selectedGender = _prefs!.getString('selectedGender') == 'Gender.male'
         ? Gender.male
         : Gender.female;
-    selectedDate = DateTime.tryParse(_prefs.getString('selectedDate') ?? '');
-    selectedCity = _prefs.getString('selectedCity');
-    enteredPincode = _prefs.getString('enteredPincode');
+    selectedDate = DateTime.tryParse(_prefs!.getString('selectedDate') ?? '');
+    selectedCity = _prefs!.getString('selectedCity');
+    enteredPincode = _prefs!.getString('enteredPincode');
   }
 }

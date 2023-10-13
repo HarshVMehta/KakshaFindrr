@@ -1,5 +1,6 @@
 import 'package:classfindr/pages/register.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sizer/sizer.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../already_have_an_account_acheck.dart';
@@ -14,8 +15,9 @@ class LoginPage1 extends StatefulWidget {
   _LoginPage1State createState() => _LoginPage1State();
 }
 
+TextEditingController lusernameController = TextEditingController();
+
 class _LoginPage1State extends State<LoginPage1> {
-  TextEditingController usernameController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
   bool _obscureText = false;
@@ -40,7 +42,7 @@ class _LoginPage1State extends State<LoginPage1> {
 
   Future<void> _signIn() async {
     try {
-      String signInUsername = "S" + usernameController.text;
+      String signInUsername = "S" + lusernameController.text;
       String signInPassword = passwordController.text;
 
       String? email = await fetchUserEmailByUsername(signInUsername);
@@ -134,7 +136,7 @@ class _LoginPage1State extends State<LoginPage1> {
                 Container(
                   width: 330,
                   child: TextFormField(
-                      controller: usernameController,
+                      controller: lusernameController,
                       decoration: InputDecoration(
                           labelText: "Username",
                           labelStyle: GoogleFonts.baskervville(
@@ -231,6 +233,7 @@ class _LoginPage1State extends State<LoginPage1> {
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
                         _signIn();
+                        SharedPreferencesManager.saveControllerValues();
                         //Navigator.pushNamed(context, MyRoutes.homeRoute);
                       }
                     },
@@ -302,4 +305,27 @@ bool isPasswordValid(String password) {
 
   // Use the RegExp's 'hasMatch' method to check if the password is valid
   return passwordRegex.hasMatch(password);
+}
+
+class SharedPreferencesManager {
+  static SharedPreferences? _prefs;
+
+  // Initialize shared preferences
+  static Future<void> init() async {
+    _prefs = await SharedPreferences.getInstance();
+  }
+
+  static Future<void> saveControllerValues() async {
+    if (_prefs == null) {
+      await init();
+    }
+    _prefs!.setString('lusername', lusernameController.text);
+  }
+
+  static Future<void> loadControllerValues() async {
+    if (_prefs == null) {
+      await init();
+    }
+    lusernameController.text = _prefs!.getString('lusername') ?? '';
+  }
 }
