@@ -52,7 +52,7 @@ class _usernametState extends State<usernamet> {
   bool isUsernameAlreadyTaken = false;
 
   createUsername() async {
-    final username = tusernameController.text;
+    final username = "T" + tusernameController.text;
     final usernameExists = await isUsernameTaken(username);
 
     setState(() {
@@ -73,122 +73,68 @@ class _usernametState extends State<usernamet> {
         "Home-city": tcityController.text,
         "Home-pincode": tpincodeController.text,
         "Class-name": tclassnameController.text,
+        "Class-type": tselectedclass.toString(),
         "Class-Address": tclassAddressController.text,
         "Class-city": tcity1Controller.text,
         "Class-pincode": tpincode1Controller.text,
         "Class2Address": tclass2AddressController.text,
         "Class2city": tcity2Controller.text,
         "Class2pincode": tpincode2Controller.text,
-        "Morning-Batch":
-            morningStartController.text + morningEndController.text,
-        "Noon-Batch":
-            afternoonStartController.text + afternoonEndController.text,
-        "Evening-Batch":
-            eveningStartController.text + eveningEndController.text,
-        "Night-Batch": nightStartController.text + nightEndController.text,
+        "Morning-Batch": morningStartController.text,
+        "Noon-Batch": afternoonStartController.text,
+        "Evening-Batch": eveningStartController.text,
+        "Night-Batch": nightStartController.text,
+        //dance
         "danceType": danceTypeController.text,
-        "Below5year": isd1Selected,
-        "5-18year": isd2Selected,
-        "19-30year": isd3Selected,
-        "Above30year": isd4Selected,
-        "NoAgeBar": isd5Selected,
-        'numberOfStudents': dnumberOfStudentsController.text,
+        "DBelow5year": isd1Selected,
+        "D5-18year": isd2Selected,
+        "D19-30year": isd3Selected,
+        "DAbove30year": isd4Selected,
+        "DNoAgeBar": isd5Selected,
+        'DnumberOfStudents': dnumberOfStudentsController.text,
         'dclassDescription': dclassDescriptionController.text,
-        'dselectedCertificate': dselectedCertificate.toString(),
-        'dselectedExam': dselectedExam.toString(),
+        'dselectedCertificate': dselectedCertificateController.toString(),
+        'dselectedExam': dselectedExamController.toString(),
+        //coaching
+        "Cmedium": cmediumController.text,
+        "Cboard": cboardController.text,
+        "CPreschool": isc1Selected,
+        "C1-4": isc2Selected,
+        "C5-8": isc3Selected,
+        "C9-10": isc4Selected,
+        "C11-12(sci)": isc5Selected,
+        "C11-12(comm)": isc6Selected,
+        "C11-12(arts)": isc7Selected,
+        "Cothers": isc8Selected,
+        "CSubject": csubjectsController.text,
+        "CDescription": cdescriptionController.text,
+        "Cselectedcertificate": cselectedCertificateController.toString(),
+        "Cselectedbatch": cselectedBatchController.toString(),
+        "Cstudentperbatch": cstudentsPerBatchController.text,
+        "Cselectedavgresult": cselectedAverageResultController.text,
+        //karate
+        "karatetype": karateTypeController.text,
+        "kbelow5year": isk1Selected,
+        "k5-18year": isk2Selected,
+        "k19-30year": isk3Selected,
+        "above30year": isk4Selected,
+        "knoagebar": isk5Selected,
+        "knumberofstudent": knumberOfStudentsController.text,
+        "kclassdescription": kclassDescriptionController.text,
+        "kselectedcertificate": kselectedCertificateController.text,
+        "kselectedExam": kselectedExamController.text,
+        //painting
+        "paintingtype": paintingTypeController.text,
+        "pnumberofstudents": pnumberOfStudentsController.text,
+        "pclassdescription": pclassDescriptionController.text,
+        "pbelow5year": isp1Selected,
+        "p5-18year": isp2Selected,
+        "p19-30year": isp3Selected,
+        "pabove30year": isp4Selected,
+        "pnoagebar": isp5Selected,
+        "pselectedcertificate": pselectedCertificateController.text,
+        "pselectedexam": pselectedExamController.text,
       };
-      print(teachers);
-      print(tlnameController.text);
-      //   "TeacherUsername": username,
-      //   "selectedclass":
-      //       selectedclass, // Replace with the actual value for selectedclass
-      //   "tpassword": tpasswordController.text,
-      //   "tname": tnameController
-      //       .text, // Replace with the actual value from tnameController
-      //   "tlname": tlnameController
-      //       .text, // Replace with the actual value from tlnameController
-      //   "tphone": tphoneController
-      //       .text, // Replace with the actual value from tphoneController
-      //   /*"tselectedGender":
-      //   tselectedGender,*/ // Replace with the actual value for selectedGender
-      //   "tselectedDate":
-      //       tselectedDate, // Replace with the actual value for selectedDate
-      //   "thomeAddress": thomeAddressController
-      //       .text, // Replace with the actual value from homeAddressController
-      //   "tclassAddress": tclassAddressController
-      //       .text, // Replace with the actual value from classAddressController
-      //   "tcity": tcityController
-      //       .text, // Replace with the actual value from cityController
-      //   "tpincode": tpincodeController
-      //       .text, // Replace with the actual value from pincodeController
-      //   // Continue adding values for other fields in the same way
-
-      //   "tcity1": tcity1Controller
-      //       .text, // Replace with the actual value from city1Controller
-      //   "tpincode1": tpincode1Controller
-      //       .text, // Replace with the actual value from pincode1Controller
-      //   "tclass2Address": tclass2AddressController
-      //       .text, // Replace with the actual value from class2AddressController
-      //   "tcity2": tcity2Controller
-      //       .text, // Replace with the actual value from city2Controller
-      //   "tpincode2": tpincode2Controller
-      //       .text, // Replace with the actual value from pincode2Controller
-      //   "morningStart": morningStartController
-      //       .text, // Replace with the actual value from morningStartController
-      //   "morningEnd": morningEndController
-      //       .text, // Replace with the actual value from morningEndController
-      //   "afternoonStart": afternoonStartController
-      //       .text, // Replace with the actual value from afternoonStartController
-      //   "afternoonEnd": afternoonEndController
-      //       .text, // Replace with the actual value from afternoonEndController
-      //   "eveningStart": eveningStartController
-      //       .text, // Replace with the actual value from eveningStartController
-      //   "eveningEnd": eveningEndController
-      //       .text, // Replace with the actual value from eveningEndController
-      //   "nightStart": nightStartController
-      //       .text, // Replace with the actual value from nightStartController
-      //   "nightEnd": nightEndController.text,
-
-      //   'danceType': danceTypeController.text,
-      //   'isd1Selected': isd1Selected,
-      //   'isd2Selected': isd2Selected,
-      //   'isd3Selected': isd3Selected,
-      //   'isd4Selected': isd4Selected,
-      //   'isd5Selected': isd5Selected,
-      //   'numberOfStudents': dnumberOfStudentsController.text,
-      //   'dclassDescription': dclassDescriptionController.text,
-      //   'dselectedCertificate': dselectedCertificate.toString(),
-      //   'dselectedExam': dselectedExam.toString(),
-
-      //   'karateType': karateTypeController.text,
-      //   'isk1Selected': isk1Selected,
-      //   'isk2Selected': isk2Selected,
-      //   'isk3Selected': isk3Selected,
-      //   'isk4Selected': isk4Selected,
-      //   'isk5Selected': isk5Selected,
-      //   'dnumberOfStudents': knumberOfStudentsController.text,
-      //   'kclassDescription': kclassDescriptionController.text,
-      //   'kselectedCertificate': kselectedCertificate.toString(),
-      //   'kselectedExam': kselectedExam.toString(),
-
-      //   // 'medium': mediumController.text,
-      //   // 'board': boardController.text,
-      //   // 'standard': standardController.text,
-      //   // 'isc1Selected': isc1Selected,
-      //   // 'isc2Selected': isc2Selected,
-      //   // 'isc3Selected': isc3Selected,
-      //   // 'isc4Selected': isc4Selected,
-      //   // 'isc5Selected': isc5Selected,
-      //   // 'isc6Selected': isc6Selected,
-      //   // 'isc7Selected': isc7Selected,
-      //   // 'isc8Selected': isc8Selected,
-      //   // 'subjects': subjectsController.text,
-      //   // 'cdescription': descriptionController.text,
-      //   // 'cstudentsPerBatch': studentsPerBatchController.text,
-      //   // 'cselectedCertificate': cselectedCertificate.toString(),
-      //   // 'cselectedBatch': cselectedBatch.toString(),
-      //   // 'cselectedAverageResult': selectedAverageResultController.text,
-      // };
 
       await documentReference.set(teachers);
       print("$username created");
@@ -393,9 +339,27 @@ class SharedPreferencesManager {
     tselectedGender = tprefs!.getString('tselectedGender') == 'Gender.male'
         ? Gender.male
         : Gender.female;
-    tselectedclass = tprefs!.getString('selectedclass') == 'Classes.Coaching'
-        ? Classes.Coaching
-        : Classes.Dance;
+    String? selectedClassString = tprefs!.getString('selectedclass');
+    if (selectedClassString != null) {
+      switch (selectedClassString) {
+        case 'Classes.Coaching':
+          tselectedclass = Classes.Coaching;
+          break;
+        case 'Classes.Karate':
+          tselectedclass = Classes.Karate;
+          break;
+        case 'Classes.Painting':
+          tselectedclass = Classes.Painting;
+          break;
+        case 'Classes.Dance':
+          tselectedclass = Classes.Dance;
+          break;
+        default:
+          // Handle the case where the stored string doesn't match any enum value.
+          break;
+      }
+    }
+
     tselectedDate = DateTime.tryParse(tprefs!.getString('tbirthdate') ?? '');
     tphoneController.text = tprefs!.getString('tphone') ?? '';
     temailController.text = tprefs!.getString('temail') ?? '';
@@ -413,17 +377,14 @@ class SharedPreferencesManager {
     tcity2Controller.text = tprefs!.getString('classcity2') ?? '';
     tpincode2Controller.text = tprefs!.getString('classpincode2') ?? '';
     morningStartController.text = tprefs!.getString('morningtime') ?? '';
-    morningEndController.text = tprefs!.getString('morningtime') ?? '';
     afternoonStartController.text = tprefs!.getString('afternoontime') ?? '';
-    afternoonEndController.text = tprefs!.getString('afternoontime') ?? '';
     eveningStartController.text = tprefs!.getString('eveningtime') ?? '';
-    eveningEndController.text = tprefs!.getString('eveningtime') ?? '';
     nightStartController.text = tprefs!.getString('nighttime') ?? '';
-    nightEndController.text = tprefs!.getString('nighttime') ?? '';
     selectedprivate = tprefs!.getString('selectedprivate') == 'private.yes'
         ? private.yes
         : private.no;
 
+//coaching
     cmediumController.text = tprefs?.getString('medium') ?? '';
     cboardController.text = tprefs?.getString('board') ?? '';
     isc1Controller.text = tprefs?.getString('preschool') ?? '';
@@ -446,25 +407,25 @@ class SharedPreferencesManager {
     cselectedAverageResultController.text =
         tprefs?.getString('coachingavgresult') ?? '';
 
+//karate
     karateTypeController.text = tprefs!.getString('karateType') ?? '';
-    isk1Controller.text = tprefs!.getString('Below5year') ?? '';
-    isk2Controller.text = tprefs!.getString('5-18year') ?? '';
-    isk3Controller.text = tprefs!.getString('19-30year') ?? '';
-    isk4Controller.text = tprefs!.getString('Above30years') ?? '';
-    isk5Controller.text = tprefs!.getString('NoAgeBar') ?? '';
+    isk1Controller.text = tprefs!.getString('kBelow5year') ?? '';
+    isk2Controller.text = tprefs!.getString('k5-18year') ?? '';
+    isk3Controller.text = tprefs!.getString('k19-30year') ?? '';
+    isk4Controller.text = tprefs!.getString('kAbove30years') ?? '';
+    isk5Controller.text = tprefs!.getString('kNoAgeBar') ?? '';
     knumberOfStudentsController.text =
         tprefs!.getString('knumberOfStudents') ?? '';
     kclassDescriptionController.text =
         tprefs!.getString('kclassDescription') ?? '';
-    // kselectedCertificateController.text =
-    //     (tprefs!.getString('kselectedCertificate') == 'kCertificate.yes'
-    //         ? kCertificate.yes
-    //         : kCertificate.no) as String;
-    // kselectedExamController.text =
-    //     (tprefs!.getString('kselectedExam') == 'kExam.yes'
-    //         ? kExam.yes
-    //         : kExam.no) as String;
+    kselectedCertificate =
+        tprefs!.getString('karatecerti') == 'kCertificate.yes'
+            ? kCertificate.yes
+            : kCertificate.no;
+    kselectedExam =
+        tprefs!.getString('kExam') == 'kExam.yes' ? kExam.yes : kExam.no;
 
+//dance
     danceTypeController.text = tprefs!.getString('dancetype') ?? '';
     isd1Controller.text = tprefs!.getString('below5year') ?? '';
     isd2Controller.text = tprefs!.getString('5-18year') ?? '';
@@ -482,23 +443,23 @@ class SharedPreferencesManager {
     dselectedExam =
         tprefs!.getString('dexam') == 'dExam.yes' ? dExam.yes : dExam.no;
 
+//painting
     paintingTypeController.text = tprefs!.getString('paintingType') ?? '';
     pnumberOfStudentsController.text =
         tprefs!.getString('pnumberOfStudents') ?? '';
     pclassDescriptionController.text =
         tprefs!.getString('pclassDescription') ?? '';
-    isp1Controller.text = tprefs!.getString('isp1Selected') ?? '';
-    isp2Controller.text = tprefs!.getString('isp2Selected') ?? '';
-    isp3Controller.text = tprefs!.getString('isp3Selected') ?? '';
-    isp4Controller.text = tprefs!.getString('isp4Selected') ?? '';
-    isp5Controller.text = tprefs!.getString('isp5Selected') ?? '';
-    // pselectedCertificateController.text =
-    //     (tprefs!.getString('pselectedCertificate') == 'pCertificate.yes'
-    //         ? pCertificate.yes
-    //         : pCertificate.no) as String;
-    // pselectedCertificateController.text =
-    //     (tprefs!.getString('pselectedExam') == 'pExam.yes'
-    //         ? pExam.yes
-    //         : pExam.no) as String;
+    isp1Controller.text = tprefs!.getString('pbelow5year') ?? '';
+    isp2Controller.text = tprefs!.getString('p5-18year') ?? '';
+    isp3Controller.text = tprefs!.getString('p19-30year') ?? '';
+    isp4Controller.text = tprefs!.getString('pabove30year') ?? '';
+    isp5Controller.text = tprefs!.getString('pnoagebar') ?? '';
+    pselectedCertificate =
+        tprefs!.getString('pselectedCertificate') == 'pCertificate.yes'
+            ? pCertificate.yes
+            : pCertificate.no;
+    pselectedExam = tprefs!.getString('pselectedExam') == 'pExam.yes'
+        ? pExam.yes
+        : pExam.no;
   }
 }

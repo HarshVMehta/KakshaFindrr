@@ -12,7 +12,6 @@ import '../utils/routes.dart';
 import 'package:classfindr/pages/username.dart';
 import 'package:classfindr/pages/student.dart';
 
-
 // enum Gender { male, female }
 //
 // TextEditingController nameController = TextEditingController();
@@ -27,16 +26,14 @@ import 'package:classfindr/pages/student.dart';
 FilePickerResult? result;
 String? filename;
 PlatformFile? pickedfile;
-bool isLoading=false;
+bool isLoading = false;
 File? filetodisplay;
 bool filePicked = false;
-
 
 class ProfilePage extends StatefulWidget {
   @override
   _ProfilePageState createState() => _ProfilePageState();
 }
-
 
 class _ProfilePageState extends State<ProfilePage> {
   late User _user;
@@ -46,7 +43,10 @@ class _ProfilePageState extends State<ProfilePage> {
     if (currentUser != null) {
       QuerySnapshot querySnapshot = await FirebaseFirestore.instance
           .collection('students_data')
-          .where('StudentUsername', isEqualTo:'S-'+usernameController.text) // Replace 'username' with the actual field name in Firestore
+          .where('StudentUsername',
+              isEqualTo: 'S-' +
+                  usernameController
+                      .text) // Replace 'username' with the actual field name in Firestore
           .limit(1)
           .get();
 
@@ -56,9 +56,12 @@ class _ProfilePageState extends State<ProfilePage> {
         nameController.text = userSnapshot['name'] ?? 'N/A';
         lnameController.text = userSnapshot['lname'] ?? 'N/A';
         // _dateOfBirth = userSnapshot['date_of_birth'] ?? 'N/A';
-        emailController.text = userSnapshot['email'] ?? 'N/A'; // Replace 'email' with the actual field name in Firestore
-        phoneController.text = userSnapshot['phone'] ?? 'N/A'; // Replace 'phone_number' with the actual field name in Firestore
-        addressController.text  = userSnapshot['address'] ?? 'N/A'; // Replace 'address' with the actual field name in Firestore
+        emailController.text = userSnapshot['email'] ??
+            'N/A'; // Replace 'email' with the actual field name in Firestore
+        phoneController.text = userSnapshot['phone'] ??
+            'N/A'; // Replace 'phone_number' with the actual field name in Firestore
+        addressController.text = userSnapshot['address'] ??
+            'N/A'; // Replace 'address' with the actual field name in Firestore
         // _profileImageUrl = userSnapshot['profileImageUrl'] ?? '';*/
 
         setState(() {
@@ -71,8 +74,6 @@ class _ProfilePageState extends State<ProfilePage> {
     }
   }
 
-
-
   @override
   void initState() {
     super.initState();
@@ -80,36 +81,33 @@ class _ProfilePageState extends State<ProfilePage> {
     fetchUserProfileData();
   }
 
-  void pickFile()async{
-
-    try{
+  void pickFile() async {
+    try {
       setState(() {
-        isLoading=true;
+        isLoading = true;
       });
 
-      result=await FilePicker.platform.pickFiles(
+      result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
-        allowedExtensions: ['png','jpg'],
+        allowedExtensions: ['png', 'jpg'],
         allowMultiple: false,
       );
 
-      if (result!=null){
-        filename=result!.files.first.name;
-        pickedfile=result!.files.first;
-        filetodisplay=File(pickedfile!.path.toString());
+      if (result != null) {
+        filename = result!.files.first.name;
+        pickedfile = result!.files.first;
+        filetodisplay = File(pickedfile!.path.toString());
 
         print('File name $filename');
       }
 
       setState(() {
-        isLoading=false;
+        isLoading = false;
       });
-
-    }catch(e){
+    } catch (e) {
       print(e);
     }
   }
-
 
   int _currentIndex = 0;
 
@@ -120,7 +118,10 @@ class _ProfilePageState extends State<ProfilePage> {
       return Scaffold(
         appBar: AppBar(
           backgroundColor: Color(0xFF7b2cbf),
-          leading: IconButton(onPressed: (){},icon: const Icon(LineAwesomeIcons.angle_left),),
+          leading: IconButton(
+            onPressed: () {},
+            icon: const Icon(LineAwesomeIcons.angle_left),
+          ),
           title: Text(
             "Profile",
             style: GoogleFonts.baskervville(
@@ -147,25 +148,28 @@ class _ProfilePageState extends State<ProfilePage> {
                     children: [
                       pickedfile != null
                           ? ClipOval(
-                        child: Image.file(
-                          filetodisplay!,
-                          width: 190.0,
-                          height: 190.0,
-                          fit: BoxFit.cover,
-                        ),
-                      )
+                              child: Image.file(
+                                filetodisplay!,
+                                width: 190.0,
+                                height: 190.0,
+                                fit: BoxFit.cover,
+                              ),
+                            )
                           : ClipOval(
-                        child: Image.network(
-                          'https://th.bing.com/th/id/OIP.d2-OhdCHE3R6ICp3ZpEbuQHaHa?pid=ImgDet&w=173&h=173&c=7&dpr=1.3',
-                          width: 190.0,
-                          height: 190.0,
-                          fit: BoxFit.cover,
-                        ),
-                      ),
+                              child: Image.network(
+                                'https://th.bing.com/th/id/OIP.d2-OhdCHE3R6ICp3ZpEbuQHaHa?pid=ImgDet&w=173&h=173&c=7&dpr=1.3',
+                                width: 190.0,
+                                height: 190.0,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
                       Positioned(
                         child: IconButton(
                           onPressed: pickFile,
-                          icon: const Icon(Icons.add_a_photo,size: 30,),
+                          icon: const Icon(
+                            Icons.add_a_photo,
+                            size: 30,
+                          ),
                         ),
                         bottom: -11,
                         left: 120,
@@ -273,7 +277,8 @@ class _ProfilePageState extends State<ProfilePage> {
                         _currentIndex = index;
                       });
                       if (index == 0) {
-                        Navigator.pushReplacementNamed(context, MyRoutes.homeRoute);
+                        Navigator.pushReplacementNamed(
+                            context, MyRoutes.homeRoute);
                       } else if (index == 1) {
                         Navigator.pushNamed(context, MyRoutes.membershipRoute);
                       } else if (index == 2) {
@@ -305,11 +310,10 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 }
 
-
 class SharedPreferencesManager {
   static Future<void> loadControllerValues() async {
     SharedPreferences _prefs = await SharedPreferences.getInstance();
-    usernameController.text=_prefs!.getString('username') ?? '';
+    usernameController.text = _prefs!.getString('username') ?? '';
     nameController.text = _prefs.getString('name') ?? '';
     lnameController.text = _prefs.getString('lname') ?? '';
     phoneController.text = _prefs.getString('phone') ?? '';
@@ -318,8 +322,7 @@ class SharedPreferencesManager {
     selectedGender = _prefs.getString('selectedGender') == 'Gender.male'
         ? Gender.male
         : Gender.female;
-    selectedDate =
-        DateTime.tryParse(_prefs.getString('selectedDate') ?? '');
+    selectedDate = DateTime.tryParse(_prefs.getString('selectedDate') ?? '');
     selectedCity = _prefs.getString('selectedCity');
     enteredPincode = _prefs.getString('enteredPincode');
   }

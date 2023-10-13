@@ -1,3 +1,4 @@
+import 'package:classfindr/pages/logina.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -14,11 +15,13 @@ class UsernamePage extends StatefulWidget {
   _UsernamePageState createState() => _UsernamePageState();
 }
 
+TextEditingController usernameController = TextEditingController();
+TextEditingController passwordController = TextEditingController();
+
 class _UsernamePageState extends State<UsernamePage> {
   final back = "assets/login.webp";
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  TextEditingController usernameController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
+
   late String username;
 
   @override
@@ -47,7 +50,7 @@ class _UsernamePageState extends State<UsernamePage> {
   bool isUsernameAlreadyTaken = false;
 
   createUsername() async {
-    final username = "S-" + usernameController.text;
+    final username = "S" + usernameController.text;
     final usernameExists = await isUsernameTaken(username);
 
     setState(() {
@@ -277,6 +280,13 @@ class SharedPreferencesManager {
     _prefs = await SharedPreferences.getInstance();
   }
 
+  static Future<void> saveControllerValues() async {
+    if (_prefs == null) {
+      await init();
+    }
+    _prefs!.setString('username', usernameController.text);
+  }
+
   static Future<void> loadControllerValues() async {
     if (_prefs == null) {
       await init();
@@ -285,6 +295,7 @@ class SharedPreferencesManager {
     // Load controller values
     // Define and initialize the following variables as needed:
     nameController.text = _prefs!.getString('name') ?? '';
+    usernameController.text = _prefs!.getString('username') ?? '';
     addressController.text = _prefs!.getString('address') ?? '';
     lnameController.text = _prefs!.getString('lname') ?? '';
     phoneController.text = _prefs!.getString('phone') ?? '';
