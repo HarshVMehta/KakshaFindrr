@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-enum Certificate { yes, no }
+enum pCertificate { yes, no }
 
-enum Exam { yes, no }
+enum pExam { yes, no }
 
 class Painting extends StatefulWidget {
   @override
@@ -29,8 +29,8 @@ bool isp3Selected = false;
 bool isp4Selected = false;
 bool isp5Selected = false;
 
-Certificate? pselectedCertificate = Certificate.yes;
-Exam? pselectedExam = Exam.yes;
+pCertificate? pselectedCertificate = pCertificate.yes;
+pExam? pselectedExam = pExam.yes;
 
 class _PaintingState extends State<Painting> {
   @override
@@ -296,11 +296,11 @@ class _PaintingState extends State<Painting> {
                 horizontal: 4.0,
               ),
             ),
-            Radio<Certificate>(
+            Radio<pCertificate>(
               activeColor: Color(0xFF6F35A5),
-              value: Certificate.yes,
+              value: pCertificate.yes,
               groupValue: pselectedCertificate,
-              onChanged: (Certificate? value) {
+              onChanged: (pCertificate? value) {
                 setState(() {
                   pselectedCertificate = value;
                   pselectedCertificateController.text =
@@ -322,11 +322,11 @@ class _PaintingState extends State<Painting> {
                 horizontal: 5.0,
               ),
             ),
-            Radio<Certificate>(
+            Radio<pCertificate>(
               activeColor: Color(0xFF6F35A5),
-              value: Certificate.no,
+              value: pCertificate.no,
               groupValue: pselectedCertificate,
-              onChanged: (Certificate? value) {
+              onChanged: (pCertificate? value) {
                 setState(() {
                   pselectedCertificate = value;
                   pselectedCertificateController.text =
@@ -370,11 +370,11 @@ class _PaintingState extends State<Painting> {
                 horizontal: 4.0,
               ),
             ),
-            Radio<Exam>(
+            Radio<pExam>(
               activeColor: Color(0xFF6F35A5),
-              value: Exam.yes,
+              value: pExam.yes,
               groupValue: pselectedExam,
-              onChanged: (Exam? value) {
+              onChanged: (pExam? value) {
                 setState(() {
                   pselectedExam = value;
                   pselectedExamController.text =
@@ -398,11 +398,11 @@ class _PaintingState extends State<Painting> {
                 horizontal: 5.0,
               ),
             ),
-            Radio<Exam>(
+            Radio<pExam>(
               activeColor: Color(0xFF6F35A5),
-              value: Exam.no,
+              value: pExam.no,
               groupValue: pselectedExam,
-              onChanged: (Exam? value) {
+              onChanged: (pExam? value) {
                 setState(() {
                   pselectedExam = value;
                   pselectedExamController.text =
@@ -434,48 +434,53 @@ class _PaintingState extends State<Painting> {
 }
 
 class SharedPreferencesManager {
-  static SharedPreferences? _prefs;
+  static SharedPreferences? tprefs;
 
   // Initialize SharedPreferences
   static Future<void> init() async {
-    _prefs = await SharedPreferences.getInstance();
+    tprefs = await SharedPreferences.getInstance();
   }
 
   // Store values in SharedPreferences
-  static Future<void> saveControllerValues() async {
-    if (_prefs == null) {
+  static Future<void> tsaveControllerValues() async {
+    if (tprefs == null) {
       await init();
     }
-    _prefs!.setString('paintingType', paintingTypeController.text);
-    _prefs!.setString('pnumberOfStudents', pnumberOfStudentsController.text);
-    _prefs!.setString('pclassDescription', pclassDescriptionController.text);
-    _prefs!.setBool('isp1Selected', isp1Selected);
-    _prefs!.setBool('isp2Selected', isp2Selected);
-    _prefs!.setBool('isp3Selected', isp3Selected);
-    _prefs!.setBool('isp4Selected', isp4Selected);
-    _prefs!.setBool('isp5Selected', isp5Selected);
-    _prefs!
+    tprefs!.setString('paintingType', paintingTypeController.text);
+    tprefs!.setString('pnumberOfStudents', pnumberOfStudentsController.text);
+    tprefs!.setString('pclassDescription', pclassDescriptionController.text);
+    tprefs!.setString('isp1Selected', isp1Controller.text);
+    tprefs!.setString('isp2Selected', isp2Controller.text);
+    tprefs!.setString('isp3Selected', isp3Controller.text);
+    tprefs!.setString('isp4Selected', isp4Controller.text);
+    tprefs!.setString('isp5Selected', isp5Controller.text);
+    tprefs!
         .setString('pselectedCertificate', pselectedCertificateController.text);
-    _prefs!.setString('pselectedExam', pselectedExamController.text);
+    tprefs!.setString('pselectedExam', pselectedExamController.text);
   }
 
   // Retrieve values from SharedPreferences
-  static Future<void> loadControllerValues() async {
-    if (_prefs == null) {
+  static Future<void> tgetControllerValues() async {
+    if (tprefs == null) {
       await init();
     }
-    paintingTypeController.text = _prefs!.getString('paintingType') ?? '';
+    paintingTypeController.text = tprefs!.getString('paintingType') ?? '';
     pnumberOfStudentsController.text =
-        _prefs!.getString('pnumberOfStudents') ?? '';
+        tprefs!.getString('pnumberOfStudents') ?? '';
     pclassDescriptionController.text =
-        _prefs!.getString('pclassDescription') ?? '';
-    isp1Selected = _prefs!.getBool('isp1Selected') ?? false;
-    isp2Selected = _prefs!.getBool('isp2Selected') ?? false;
-    isp3Selected = _prefs!.getBool('isp3Selected') ?? false;
-    isp4Selected = _prefs!.getBool('isp4Selected') ?? false;
-    isp5Selected = _prefs!.getBool('isp5Selected') ?? false;
+        tprefs!.getString('pclassDescription') ?? '';
+    isp1Controller.text = tprefs!.getString('isp1Selected') ?? '';
+    isp2Controller.text = tprefs!.getString('isp2Selected') ?? '';
+    isp3Controller.text = tprefs!.getString('isp3Selected') ?? '';
+    isp4Controller.text = tprefs!.getString('isp4Selected') ?? '';
+    isp5Controller.text = tprefs!.getString('isp5Selected') ?? '';
     pselectedCertificateController.text =
-        _prefs!.getString('pselectedCertificate') ?? '';
-    pselectedExamController.text = _prefs!.getString('pselectedExam') ?? '';
+        (tprefs!.getString('pselectedCertificate') == 'pCertificate.yes'
+            ? pCertificate.yes
+            : pCertificate.no) as String;
+    pselectedCertificateController.text =
+        (tprefs!.getString('pselectedExam') == 'pExam.yes'
+            ? pExam.yes
+            : pExam.no) as String;
   }
 }

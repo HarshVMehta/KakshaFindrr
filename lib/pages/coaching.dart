@@ -641,14 +641,14 @@ class SharedPreferencesManager {
     }
     tprefs?.setString('medium', cmediumController.text);
     tprefs?.setString('board', cboardController.text);
-    tprefs?.setBool('preschool', isc1Selected);
-    tprefs?.setBool('1-4', isc2Selected);
-    tprefs?.setBool('5-8', isc3Selected);
-    tprefs?.setBool('9-10', isc4Selected);
-    tprefs?.setBool('11-12(sci)', isc5Selected);
-    tprefs?.setBool('11-12(comm)', isc6Selected);
-    tprefs?.setBool('11-12(arts)', isc7Selected);
-    tprefs?.setBool('others', isc8Selected);
+    tprefs?.setString('preschool', isc2Controller.text);
+    tprefs?.setString('1-4', isc2Controller.text);
+    tprefs?.setString('5-8', isc3Controller.text);
+    tprefs?.setString('9-10', isc4Controller.text);
+    tprefs?.setString('11-12(sci)', isc5Controller.text);
+    tprefs?.setString('11-12(comm)', isc6Controller.text);
+    tprefs?.setString('11-12(arts)', isc7Controller.text);
+    tprefs?.setString('others', isc8Controller.text);
     tprefs?.setString('subjectstaught', csubjectsController.text);
     tprefs?.setString('coachingdescription', cdescriptionController.text);
     tprefs?.setString('coachingcerti', cselectedCertificateController.text);
@@ -666,14 +666,14 @@ class SharedPreferencesManager {
 
     cmediumController.text = tprefs?.getString('medium') ?? '';
     cboardController.text = tprefs?.getString('board') ?? '';
-    isc1Selected = tprefs?.getBool('preschool') ?? false;
-    isc2Selected = tprefs?.getBool('1-4') ?? false;
-    isc3Selected = tprefs?.getBool('5-8') ?? false;
-    isc4Selected = tprefs?.getBool('9-10') ?? false;
-    isc5Selected = tprefs?.getBool('11-12(sci)') ?? false;
-    isc6Selected = tprefs?.getBool('11-12(comm)') ?? false;
-    isc7Selected = tprefs?.getBool('11-12(arts)') ?? false;
-    isc8Selected = tprefs?.getBool('others') ?? false;
+    isc1Controller.text = tprefs?.getString('preschool') ?? '';
+    isc2Controller.text = tprefs?.getString('1-4') ?? '';
+    isc3Controller.text = tprefs?.getString('5-8') ?? '';
+    isc4Controller.text = tprefs?.getString('9-10') ?? '';
+    isc5Controller.text = tprefs?.getString('11-12(sci)') ?? '';
+    isc6Controller.text = tprefs?.getString('11-12(comm)') ?? '';
+    isc7Controller.text = tprefs?.getString('11-12(arts)') ?? '';
+    isc8Controller.text = tprefs?.getString('others') ?? '';
     csubjectsController.text = tprefs?.getString('subjectstaught') ?? '';
     cdescriptionController.text =
         tprefs?.getString('coachingdescription') ?? '';
@@ -686,6 +686,4 @@ class SharedPreferencesManager {
     cselectedAverageResultController.text =
         tprefs?.getString('coachingavgresult') ?? '';
   }
-
-
 }

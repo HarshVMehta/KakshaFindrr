@@ -47,7 +47,7 @@ class _UsernamePageState extends State<UsernamePage> {
   bool isUsernameAlreadyTaken = false;
 
   createUsername() async {
-    final username = "S-"+usernameController.text;
+    final username = "S-" + usernameController.text;
     final usernameExists = await isUsernameTaken(username);
 
     setState(() {
@@ -56,7 +56,7 @@ class _UsernamePageState extends State<UsernamePage> {
     if (_formKey.currentState!.validate()) {
       if (!usernameExists) {
         UserCredential userCredential =
-        await FirebaseAuth.instance.createUserWithEmailAndPassword(
+            await FirebaseAuth.instance.createUserWithEmailAndPassword(
           email: emailController.text,
           password: passwordController.text,
         );
@@ -69,6 +69,7 @@ class _UsernamePageState extends State<UsernamePage> {
           "password": passwordController.text,
           "phone": phoneController.text,
           "email": emailController.text,
+          "address": addressController.text,
           "name": nameController.text,
           "lname": lnameController.text,
           "selectedGender": selectedGender.toString(),
@@ -185,45 +186,45 @@ class _UsernamePageState extends State<UsernamePage> {
                           color: Color(0xFF6F35A5), size: 40),
                       title: Container(
                           child: TextFormField(
-                            controller: passwordController,
-                            obscureText: _obscureText,
-                            textInputAction: TextInputAction.done,
-                            decoration: InputDecoration(
-                              labelText: "Password",
-                              labelStyle: GoogleFonts.baskervville(
-                                  color: Color(0xFF6F35A5),
-                                  fontWeight: FontWeight.bold),
-                              suffixIcon: IconButton(
-                                icon: Icon(
-                                  _obscureText
-                                      ? Icons.visibility_off
-                                      : Icons.visibility,
-                                ),
-                                onPressed: _toggle,
-                              ),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(40),
-                                borderSide: BorderSide(
-                                  width: 1,
-                                  color: Color(0xFF6910a8),
-                                ),
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(40),
-                                  borderSide: BorderSide(
-                                    width: 1,
-                                    color: Color(0xFF6910a8),
-                                  )),
+                        controller: passwordController,
+                        obscureText: _obscureText,
+                        textInputAction: TextInputAction.done,
+                        decoration: InputDecoration(
+                          labelText: "Password",
+                          labelStyle: GoogleFonts.baskervville(
+                              color: Color(0xFF6F35A5),
+                              fontWeight: FontWeight.bold),
+                          suffixIcon: IconButton(
+                            icon: Icon(
+                              _obscureText
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
                             ),
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Please enter a password';
-                              } /*else if (!isPasswordValid(value)) {
+                            onPressed: _toggle,
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(40),
+                            borderSide: BorderSide(
+                              width: 1,
+                              color: Color(0xFF6910a8),
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(40),
+                              borderSide: BorderSide(
+                                width: 1,
+                                color: Color(0xFF6910a8),
+                              )),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter a password';
+                          } /*else if (!isPasswordValid(value)) {
                                 return 'Password must be at least 8 characters long \n and contain at least one letter and one number';
                               }*/
-                              return null; // Return null if the input is valid
-                            },
-                          ))),
+                          return null; // Return null if the input is valid
+                        },
+                      ))),
                   Align(
                     alignment: Alignment.bottomRight,
                     child: ElevatedButton(
@@ -284,6 +285,7 @@ class SharedPreferencesManager {
     // Load controller values
     // Define and initialize the following variables as needed:
     nameController.text = _prefs!.getString('name') ?? '';
+    addressController.text = _prefs!.getString('address') ?? '';
     lnameController.text = _prefs!.getString('lname') ?? '';
     phoneController.text = _prefs!.getString('phone') ?? '';
     emailController.text = _prefs!.getString('email') ?? '';

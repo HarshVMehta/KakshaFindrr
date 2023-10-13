@@ -432,51 +432,52 @@ class _KarateState extends State<Karate> {
 }
 
 class SharedPreferencesManager {
-  static SharedPreferences? _prefs;
+  static SharedPreferences? tprefs;
 
   // Initialize SharedPreferences
   static Future<void> init() async {
-    _prefs = await SharedPreferences.getInstance();
+    tprefs = await SharedPreferences.getInstance();
   }
 
   // Store values in SharedPreferences
-  static Future<void> saveControllerValues() async {
-    if (_prefs == null) {
+  static Future<void> tsaveControllerValues() async {
+    if (tprefs == null) {
       await init();
     }
-    _prefs!.setString('karateType', karateTypeController.text);
-    _prefs!.setBool('isk1Selected', isk1Selected);
-    _prefs!.setBool('isk2Selected', isk2Selected);
-    _prefs!.setBool('isk3Selected', isk3Selected);
-    _prefs!.setBool('isk4Selected', isk4Selected);
-    _prefs!.setBool('isk5Selected', isk5Selected);
-    _prefs!.setString('knumberOfStudents', knumberOfStudentsController.text);
-    _prefs!.setString('kclassDescription', kclassDescriptionController.text);
-    _prefs!.setString('kselectedCertificate', kselectedCertificate.toString());
-    _prefs!.setString('kselectedExam', kselectedExam.toString());
+    tprefs!.setString('karateType', karateTypeController.text);
+    tprefs!.setString('Below5year', isk1Controller.text);
+    tprefs!.setString('5-18year', isk2Controller.text);
+    tprefs!.setString('19-30year', isk3Controller.text);
+    tprefs!.setString('Above30years', isk4Controller.text);
+    tprefs!.setString('NoAgeBar', isk5Controller.text);
+    tprefs!.setString('knumberOfStudents', knumberOfStudentsController.text);
+    tprefs!.setString('kclassDescription', kclassDescriptionController.text);
+    tprefs!.setString(
+        'kselectedCertificate', kselectedCertificateController.toString());
+    tprefs!.setString('kselectedExam', kselectedExamController.toString());
   }
 
-  static Future<void> loadControllerValues() async {
-    if (_prefs == null) {
+  static Future<void> tgetControllerValues() async {
+    if (tprefs == null) {
       await init();
     }
-    karateTypeController.text = _prefs!.getString('karateType') ?? '';
-    isk1Selected = _prefs!.getBool('isk1Selected') ?? false;
-    isk2Selected = _prefs!.getBool('isk2Selected') ?? false;
-    isk3Selected = _prefs!.getBool('isk3Selected') ?? false;
-    isk4Selected = _prefs!.getBool('isk4Selected') ?? false;
-    isk5Selected = _prefs!.getBool('isk5Selected') ?? false;
+    karateTypeController.text = tprefs!.getString('karateType') ?? '';
+    isk1Controller.text = tprefs!.getString('Below5year') ?? '';
+    isk2Controller.text = tprefs!.getString('5-18year') ?? '';
+    isk3Controller.text = tprefs!.getString('19-30year') ?? '';
+    isk4Controller.text = tprefs!.getString('Above30years') ?? '';
+    isk5Controller.text = tprefs!.getString('NoAgeBar') ?? '';
     knumberOfStudentsController.text =
-        _prefs!.getString('knumberOfStudents') ?? '';
+        tprefs!.getString('knumberOfStudents') ?? '';
     kclassDescriptionController.text =
-        _prefs!.getString('kclassDescription') ?? '';
-    kselectedCertificate = kCertificate.values.firstWhere(
-          (value) => value.toString() == _prefs!.getString('kselectedCertificate'),
-      orElse: () => kCertificate.no,
-    );
-    kselectedExam = kExam.values.firstWhere(
-          (value) => value.toString() == _prefs!.getString('kselectedExam'),
-      orElse: () => kExam.no,
-    );
+        tprefs!.getString('kclassDescription') ?? '';
+    kselectedCertificateController.text =
+        (tprefs!.getString('kselectedCertificate') == 'kCertificate.yes'
+            ? kCertificate.yes
+            : kCertificate.no) as String;
+    kselectedExamController.text =
+        (tprefs!.getString('kselectedExam') == 'kExam.yes'
+            ? kExam.yes
+            : kExam.no) as String;
   }
 }

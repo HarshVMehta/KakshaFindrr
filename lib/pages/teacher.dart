@@ -20,15 +20,17 @@ class TeacherPage extends StatefulWidget {
 
 enum Gender { male, female }
 
+enum Classes { Coaching, Karate, Painting, Dance }
+
 enum private { yes, no }
 
-String selectedclass = "None";
+/*String selectedclass = "None";*/
 TextEditingController _textController = TextEditingController();
 TextEditingController tnameController = TextEditingController();
-TextEditingController tclassnameController = TextEditingController();
 TextEditingController tlnameController = TextEditingController();
 TextEditingController tphoneController = TextEditingController();
 Gender? tselectedGender = Gender.male;
+Classes? tselectedclass;
 DateTime? tselectedDate;
 int tnumberOfBranches = 0;
 final TextEditingController thomeAddressController = TextEditingController();
@@ -48,8 +50,16 @@ TextEditingController eveningStartController = TextEditingController();
 TextEditingController eveningEndController = TextEditingController();
 TextEditingController nightStartController = TextEditingController();
 TextEditingController nightEndController = TextEditingController();
+TextEditingController tclassnameController = TextEditingController();
+TextEditingController temailController = TextEditingController();
 bool autoFillOffice = false;
 private? selectedprivate = private.yes;
+
+String? emailError;
+bool isEmailValid(String email) {
+  final RegExp emailRegex = RegExp(r'^[\w-]+(\.[\w-]+)*@[\w-]+(\.[\w-]+)+$');
+  return emailRegex.hasMatch(email);
+}
 
 class _TeacherPageState extends State<TeacherPage> {
   FilePickerResult? result;
@@ -423,6 +433,36 @@ class _TeacherPageState extends State<TeacherPage> {
                                       fontWeight: FontWeight.w400,
                                       fontSize: fontSize),
                                 ),
+                              ),
+                            ),
+                          ),
+                          ListTile(
+                            leading: const Icon(Icons.email,
+                                color: Color(0xFF6F35A5), size: 40),
+                            title: Container(
+                              child: TextFormField(
+                                keyboardType: TextInputType
+                                    .emailAddress, // Set the keyboard type to email address
+                                controller:
+                                    temailController, // Use the appropriate controller for email
+                                decoration: InputDecoration(
+                                  hintText: "E-mail",
+                                  hintStyle: GoogleFonts.baskervville(
+                                    color: Colors.black,
+                                    fontSize: fontSize,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                  errorText: emailError,
+                                  // Set the error text style to red color
+                                ),
+                                validator: (value) {
+                                  if (value!.isEmpty) {
+                                    return 'Please enter an email address';
+                                  } else if (!isEmailValid(value)) {
+                                    return 'Please enter a valid email address';
+                                  }
+                                  return null; // Return null if the input is valid
+                                },
                               ),
                             ),
                           ),
@@ -1307,7 +1347,7 @@ class _TeacherPageState extends State<TeacherPage> {
                               ),
                             ),
                           ),
-                          Row(children: <Widget>[
+                          /*Row(children: <Widget>[
                             Text(
                               ' Types of classes:    ',
                               style: GoogleFonts.baskervville(
@@ -1317,9 +1357,9 @@ class _TeacherPageState extends State<TeacherPage> {
                             ),
                             DropdownButton<String>(
                               value: selectedclass,
-                              onChanged: (value) {
+                              onChanged: (newValue) {
                                 setState(() {
-                                  selectedclass = value!;
+                                  selectedclass = newValue!;
                                 });
                               },
                               items: <String>[
@@ -1339,23 +1379,98 @@ class _TeacherPageState extends State<TeacherPage> {
                                 );
                               }).toList(),
                             ),
-                          ]),
+                          ]),*/
+                          Text(
+                            '  Classes :',
+                            style: GoogleFonts.baskervville(
+                                fontSize: fontSize,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF6F35A5)),
+                          ),
+                          Radio<Classes>(
+                            activeColor: Color(0xFF6F35A5),
+                            value: Classes.Coaching,
+                            groupValue: tselectedclass,
+                            onChanged: (Classes? value) {
+                              setState(() {
+                                tselectedclass = value;
+                              });
+                            },
+                          ),
+                          Text(
+                            'Coaching',
+                            style: GoogleFonts.baskervville(
+                                color: Color(0xFF6F35A5),
+                                fontSize: fontSize,
+                                fontWeight: FontWeight.w600),
+                          ),
+                          Radio<Classes>(
+                            activeColor: Color(0xFF6F35A5),
+                            value: Classes.Karate,
+                            groupValue: tselectedclass,
+                            onChanged: (Classes? value) {
+                              setState(() {
+                                tselectedclass = value;
+                              });
+                            },
+                          ),
+                          Text(
+                            'Karate',
+                            style: GoogleFonts.baskervville(
+                                color: Color(0xFF6F35A5),
+                                fontSize: fontSize,
+                                fontWeight: FontWeight.w600),
+                          ),
+                          Radio<Classes>(
+                            activeColor: Color(0xFF6F35A5),
+                            value: Classes.Painting,
+                            groupValue: tselectedclass,
+                            onChanged: (Classes? value) {
+                              setState(() {
+                                tselectedclass = value;
+                              });
+                            },
+                          ),
+                          Text(
+                            'Painting',
+                            style: GoogleFonts.baskervville(
+                                color: Color(0xFF6F35A5),
+                                fontSize: fontSize,
+                                fontWeight: FontWeight.w600),
+                          ),
+                          Radio<Classes>(
+                            activeColor: Color(0xFF6F35A5),
+                            value: Classes.Dance,
+                            groupValue: tselectedclass,
+                            onChanged: (Classes? value) {
+                              setState(() {
+                                tselectedclass = value;
+                              });
+                            },
+                          ),
+                          Text(
+                            'Dance',
+                            style: GoogleFonts.baskervville(
+                                color: Color(0xFF6F35A5),
+                                fontSize: fontSize,
+                                fontWeight: FontWeight.w600),
+                          ),
                           Visibility(
-                            visible: selectedclass == 'Dance',
+                            visible: tselectedclass == Classes.Dance,
                             child: Dance(),
                           ),
                           Visibility(
-                            visible: selectedclass == 'Coaching',
+                            visible: tselectedclass == Classes.Coaching,
                             child:
                                 CoachingForm(), // Display the fields when 'Coaching' is selected
                           ),
                           Visibility(
-                            visible: selectedclass == 'Karate',
+                            visible: tselectedclass == Classes.Karate,
                             child:
                                 Karate(), // Display the fields when 'Coaching' is selected
                           ),
                           Visibility(
-                            visible: selectedclass == 'Painting',
+                            visible: tselectedclass == Classes.Painting,
                             child:
                                 Painting(), // Display the fields when 'Coaching' is selected
                           ),
@@ -1393,13 +1508,13 @@ class _TeacherPageState extends State<TeacherPage> {
                                 : Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: <Widget>[
-                                      Icon(Icons
-                                          .file_open_rounded), // Icon before text
+                                      Icon(Icons.file_open_rounded),
+                                      // Icon before text
                                       SizedBox(width: 4),
                                       pickedfile != null
                                           ? Image.file(pickedfile as File)
-                                          : Text(
-                                              'No image selected'), // Adjust the spacing between icon and text
+                                          : Text('No image selected'),
+                                      // Adjust the spacing between icon and text
                                       TextButton(
                                           onPressed: () {
                                             pickFile();
@@ -1422,6 +1537,8 @@ class _TeacherPageState extends State<TeacherPage> {
                             child: ElevatedButton(
                               onPressed: () {
                                 if (_formKey.currentState!.validate()) {
+                                  SharedPreferencesManager
+                                      .tsaveControllerValues();
                                   Navigator.pushNamed(
                                       context, MyRoutes.usernametRoute);
                                 }
@@ -1473,13 +1590,15 @@ class SharedPreferencesManager {
     tprefs!.setString('tname', tnameController.text);
     tprefs!.setString('tlname', tlnameController.text);
     tprefs!.setString('teachergender', tselectedGender.toString());
+    tprefs!.setString('teacherclass', tselectedclass.toString());
     tprefs!.setString('tbirthdate', tselectedDate.toString());
     tprefs!.setString('tphone', tphoneController.text);
+    tprefs!.setString('temail', temailController.text);
     tprefs!.setString('tclassname', tclassnameController.text);
     tprefs!.setString('thomeaddress', thomeAddressController.text);
     tprefs!.setString('tcity', tcityController.text);
     tprefs!.setString('tpincode', tpincodeController.text);
-    tprefs!.setString('selectedclass', selectedclass);
+    tprefs!.setString('selectedclass', tselectedclass.toString());
     tprefs!.setString('classaddress', tclassAddressController.text);
     tprefs!.setString('classcity', tcity1Controller.text);
     tprefs!.setString('classpincode', tpincode1Controller.text);
@@ -1508,13 +1627,17 @@ class SharedPreferencesManager {
     tselectedGender = tprefs!.getString('tselectedGender') == 'Gender.male'
         ? Gender.male
         : Gender.female;
+    tselectedclass = tprefs!.getString('selectedclass') == 'Classes.Coaching'
+        ? Classes.Coaching
+        : Classes.Dance;
     tselectedDate = DateTime.tryParse(tprefs!.getString('tbirthdate') ?? '');
     tphoneController.text = tprefs!.getString('tphone') ?? '';
+    temailController.text = tprefs!.getString('temail') ?? '';
     tclassnameController.text = tprefs!.getString('tclassname') ?? '';
     thomeAddressController.text = tprefs!.getString('thomeaddress') ?? '';
     tcityController.text = tprefs!.getString('tcity') ?? '';
     tpincodeController.text = tprefs!.getString('tpincode') ?? '';
-    selectedclass = tprefs!.getString('selectedclass') ?? '';
+    /*tselectedclass = tprefs!.getString('selectedclass') ?? '';*/
     tclassAddressController.text = tprefs!.getString('classaddress') ?? '';
     tcity1Controller.text = tprefs!.getString('classcity') ?? '';
     tpincode1Controller.text = tprefs!.getString('classpincode') ?? '';
@@ -1523,15 +1646,16 @@ class SharedPreferencesManager {
     tclass2AddressController.text = tprefs!.getString('classaddress2') ?? '';
     tcity2Controller.text = tprefs!.getString('classcity2') ?? '';
     tpincode2Controller.text = tprefs!.getString('classpincode2') ?? '';
-    morningStartController.text = tprefs!.getString('morningStart') ?? '';
-    morningEndController.text = tprefs!.getString('morningEnd') ?? '';
-    afternoonStartController.text = tprefs!.getString('afternoonStart') ?? '';
-    afternoonEndController.text = tprefs!.getString('afternoonEnd') ?? '';
-    eveningStartController.text = tprefs!.getString('eveningStart') ?? '';
-    eveningEndController.text = tprefs!.getString('eveningEnd') ?? '';
-    nightStartController.text = tprefs!.getString('nightStart') ?? '';
-    nightEndController.text = tprefs!.getString('nightEnd') ?? '';
-    selectedprivate =
-        (tprefs!.getString('selectedprivate') ?? 'No') as private?;
+    morningStartController.text = tprefs!.getString('morningtime') ?? '';
+    morningEndController.text = tprefs!.getString('morningtime') ?? '';
+    afternoonStartController.text = tprefs!.getString('afternoontime') ?? '';
+    afternoonEndController.text = tprefs!.getString('afternoontime') ?? '';
+    eveningStartController.text = tprefs!.getString('eveningtime') ?? '';
+    eveningEndController.text = tprefs!.getString('eveningtime') ?? '';
+    nightStartController.text = tprefs!.getString('nighttime') ?? '';
+    nightEndController.text = tprefs!.getString('nighttime') ?? '';
+    selectedprivate = tprefs!.getString('selectedprivate') == 'private.yes'
+        ? private.yes
+        : private.no;
   }
 }

@@ -35,6 +35,7 @@ dExam? dselectedExam = dExam.yes;
 class _DanceState extends State<Dance> {
   @override
   Widget build(BuildContext context) {
+    SharedPreferencesManager.tsaveControllerValues();
     double fontSize = MediaQuery.of(context).size.width * 0.04;
 
     return Column(
@@ -424,6 +425,7 @@ class _DanceState extends State<Dance> {
         ),
       ],
     );
+    SharedPreferencesManager.tsaveControllerValues();
   }
 }
 
@@ -442,63 +444,37 @@ class SharedPreferencesManager {
     }
 
     tprefs!.setString('dancetype', danceTypeController.text);
-    tprefs!.setBool('below5year', isd1Selected);
-    tprefs!.setBool('5-18year', isd2Selected);
-    tprefs!.setBool('19-30year', isd3Selected);
-    tprefs!.setBool('Above30year', isd4Selected);
-    tprefs!.setBool('NoAgeBar', isd5Selected);
+    tprefs!.setString('below5year', isd1Controller.toString());
+    tprefs!.setString('5-18year', isd2Controller.toString());
+    tprefs!.setString('19-30year', isd3Controller.toString());
+    tprefs!.setString('Above30year', isd4Controller.toString());
+    tprefs!.setString('NoAgeBar', isd5Controller.toString());
     tprefs?.setString('dancestudentperbatch', dnumberOfStudentsController.text);
     tprefs?.setString('dclassDescription', dclassDescriptionController.text);
-    tprefs?.setString('dancecerti', dselectedCertificate.toString());
-    tprefs?.setString('dexam', dselectedExam.toString());
+    tprefs?.setString('dancecerti', dselectedCertificateController.toString());
+    tprefs?.setString('dexam', dselectedExamController.toString());
   }
 
-  static Future<void> getControllerValues() async {
+  static Future<void> tgetControllerValues() async {
     if (tprefs == null) {
       await init();
     }
 
     danceTypeController.text = tprefs!.getString('dancetype') ?? '';
-    isd1Selected = tprefs!.getBool('below5year') ?? false;
-    isd2Selected = tprefs!.getBool('5-18year') ?? false;
-    isd3Selected = tprefs!.getBool('19-30year') ?? false;
-    isd4Selected = tprefs!.getBool('Above30year') ?? false;
-    isd5Selected = tprefs!.getBool('NoAgeBar') ?? false;
+    isd1Controller.text = tprefs!.getString('below5year') ?? '';
+    isd2Controller.text = tprefs!.getString('5-18year') ?? '';
+    isd3Controller.text = tprefs!.getString('19-30year') ?? '';
+    isd4Controller.text = tprefs!.getString('Above30year') ?? '';
+    isd5Controller.text = tprefs!.getString('NoAgeBar') ?? '';
     dnumberOfStudentsController.text =
         tprefs!.getString('dancestudentperbatch') ?? '';
     dclassDescriptionController.text =
         tprefs!.getString('dclassDescription') ?? '';
-    dselectedCertificate = dCertificate.values.firstWhere(
-      (value) => value.toString() == tprefs?.getString('dselectedCertificate'),
-      orElse: () => dCertificate.no,
-    );
-    dselectedExam = dExam.values.firstWhere(
-      (value) => value.toString() == tprefs?.getString('dselectedExam'),
-      orElse: () => dExam.no,
-    );
-  }
 
-  // static Future<void> loadControllerValues() async {
-  //   if (tprefs == null) {
-  //     await init();
-  //   }
-  //   danceTypeController.text = _prefs?.getString('danceType') ?? '';
-  //   isd1Selected = _prefs?.getBool('isd1Selected') ?? false;
-  //   isd2Selected = _prefs?.getBool('isd2Selected') ?? false;
-  //   isd3Selected = _prefs?.getBool('isd3Selected') ?? false;
-  //   isd4Selected = _prefs?.getBool('isd4Selected') ?? false;
-  //   isd5Selected = _prefs?.getBool('isd5Selected') ?? false;
-  //   dnumberOfStudentsController.text =
-  //       _prefs?.getString('dnumberOfStudents') ?? '';
-  //   dclassDescriptionController.text =
-  //       _prefs?.getString('dclassDescription') ?? '';
-  //   dselectedCertificate = dCertificate.values.firstWhere(
-  //         (value) => value.toString() == _prefs?.getString('dselectedCertificate'),
-  //     orElse: () => dCertificate.no,
-  //   );
-  //   dselectedExam = dExam.values.firstWhere(
-  //         (value) => value.toString() == _prefs?.getString('dselectedExam'),
-  //     orElse: () => dExam.no,
-  //   );
-  //}
+    dselectedCertificate = tprefs!.getString('dancecerti') == 'dCertificate.yes'
+        ? dCertificate.yes
+        : dCertificate.no;
+    dselectedExam =
+        tprefs!.getString('dexam') == 'dExam.yes' ? dExam.yes : dExam.no;
+  }
 }
