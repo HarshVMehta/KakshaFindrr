@@ -428,52 +428,77 @@ class _DanceState extends State<Dance> {
 }
 
 class SharedPreferencesManager {
-  static SharedPreferences? _prefs;
+  static SharedPreferences? tprefs;
 
   // Initialize SharedPreferences
   static Future<void> init() async {
-    _prefs = await SharedPreferences.getInstance();
+    tprefs = await SharedPreferences.getInstance();
   }
 
   // Store values in SharedPreferences
-  static Future<void> saveControllerValues() async {
-    if (_prefs == null) {
+  static Future<void> tsaveControllerValues() async {
+    if (tprefs == null) {
       await init();
     }
 
-    _prefs?.setString('danceType', danceTypeController.text);
-    _prefs?.setBool('isd1Selected', isd1Selected);
-    _prefs?.setBool('isd2Selected', isd2Selected);
-    _prefs?.setBool('isd3Selected', isd3Selected);
-    _prefs?.setBool('isd4Selected', isd4Selected);
-    _prefs?.setBool('isd5Selected', isd5Selected);
-    _prefs?.setString('numberOfStudents', dnumberOfStudentsController.text);
-    _prefs?.setString('classDescription', dclassDescriptionController.text);
-    _prefs?.setString('selectedCertificate', dselectedCertificate.toString());
-    _prefs?.setString('selectedExam', dselectedExam.toString());
+    tprefs!.setString('dancetype', danceTypeController.text);
+    tprefs!.setBool('below5year', isd1Selected);
+    tprefs!.setBool('5-18year', isd2Selected);
+    tprefs!.setBool('19-30year', isd3Selected);
+    tprefs!.setBool('Above30year', isd4Selected);
+    tprefs!.setBool('NoAgeBar', isd5Selected);
+    tprefs?.setString('dancestudentperbatch', dnumberOfStudentsController.text);
+    tprefs?.setString('dclassDescription', dclassDescriptionController.text);
+    tprefs?.setString('dancecerti', dselectedCertificate.toString());
+    tprefs?.setString('dexam', dselectedExam.toString());
   }
 
-  static Future<void> loadControllerValues() async {
-    if (_prefs == null) {
+  static Future<void> getControllerValues() async {
+    if (tprefs == null) {
       await init();
     }
-    danceTypeController.text = _prefs?.getString('danceType') ?? '';
-    isd1Selected = _prefs?.getBool('isd1Selected') ?? false;
-    isd2Selected = _prefs?.getBool('isd2Selected') ?? false;
-    isd3Selected = _prefs?.getBool('isd3Selected') ?? false;
-    isd4Selected = _prefs?.getBool('isd4Selected') ?? false;
-    isd5Selected = _prefs?.getBool('isd5Selected') ?? false;
+
+    danceTypeController.text = tprefs!.getString('dancetype') ?? '';
+    isd1Selected = tprefs!.getBool('below5year') ?? false;
+    isd2Selected = tprefs!.getBool('5-18year') ?? false;
+    isd3Selected = tprefs!.getBool('19-30year') ?? false;
+    isd4Selected = tprefs!.getBool('Above30year') ?? false;
+    isd5Selected = tprefs!.getBool('NoAgeBar') ?? false;
     dnumberOfStudentsController.text =
-        _prefs?.getString('numberOfStudents') ?? '';
+        tprefs!.getString('dancestudentperbatch') ?? '';
     dclassDescriptionController.text =
-        _prefs?.getString('classDescription') ?? '';
+        tprefs!.getString('dclassDescription') ?? '';
     dselectedCertificate = dCertificate.values.firstWhere(
-      (value) => value.toString() == _prefs?.getString('selectedCertificate'),
-      orElse: () => dCertificate.yes,
+      (value) => value.toString() == tprefs?.getString('dselectedCertificate'),
+      orElse: () => dCertificate.no,
     );
     dselectedExam = dExam.values.firstWhere(
-      (value) => value.toString() == _prefs?.getString('selectedExam'),
-      orElse: () => dExam.yes,
+      (value) => value.toString() == tprefs?.getString('dselectedExam'),
+      orElse: () => dExam.no,
     );
   }
+
+  // static Future<void> loadControllerValues() async {
+  //   if (tprefs == null) {
+  //     await init();
+  //   }
+  //   danceTypeController.text = _prefs?.getString('danceType') ?? '';
+  //   isd1Selected = _prefs?.getBool('isd1Selected') ?? false;
+  //   isd2Selected = _prefs?.getBool('isd2Selected') ?? false;
+  //   isd3Selected = _prefs?.getBool('isd3Selected') ?? false;
+  //   isd4Selected = _prefs?.getBool('isd4Selected') ?? false;
+  //   isd5Selected = _prefs?.getBool('isd5Selected') ?? false;
+  //   dnumberOfStudentsController.text =
+  //       _prefs?.getString('dnumberOfStudents') ?? '';
+  //   dclassDescriptionController.text =
+  //       _prefs?.getString('dclassDescription') ?? '';
+  //   dselectedCertificate = dCertificate.values.firstWhere(
+  //         (value) => value.toString() == _prefs?.getString('dselectedCertificate'),
+  //     orElse: () => dCertificate.no,
+  //   );
+  //   dselectedExam = dExam.values.firstWhere(
+  //         (value) => value.toString() == _prefs?.getString('dselectedExam'),
+  //     orElse: () => dExam.no,
+  //   );
+  //}
 }

@@ -25,6 +25,7 @@ enum private { yes, no }
 String selectedclass = "None";
 TextEditingController _textController = TextEditingController();
 TextEditingController tnameController = TextEditingController();
+TextEditingController tclassnameController = TextEditingController();
 TextEditingController tlnameController = TextEditingController();
 TextEditingController tphoneController = TextEditingController();
 Gender? tselectedGender = Gender.male;
@@ -94,6 +95,7 @@ class _TeacherPageState extends State<TeacherPage> {
 
   void initState() {
     super.initState();
+    SharedPreferencesManager.tsaveControllerValues();
     thomeAddressController.addListener(() {
       if (autoFillOffice) {
         tclassAddressController.text = thomeAddressController.text;
@@ -172,7 +174,7 @@ class _TeacherPageState extends State<TeacherPage> {
             ),
             child: MediaQuery(
               data:
-              MediaQuery.of(context).copyWith(alwaysUse24HourFormat: false),
+                  MediaQuery.of(context).copyWith(alwaysUse24HourFormat: false),
               child: child!,
             ),
           );
@@ -209,7 +211,6 @@ class _TeacherPageState extends State<TeacherPage> {
 
     super.dispose();
   }
-
 
   /* @override
   void dispose() {
@@ -430,6 +431,7 @@ class _TeacherPageState extends State<TeacherPage> {
                                 color: Color(0xFF6F35A5), size: 40),
                             title: Container(
                               child: TextFormField(
+                                controller: tclassnameController,
                                 keyboardType: TextInputType.text,
                                 maxLines: 3,
                                 validator: (value) {
@@ -549,7 +551,7 @@ class _TeacherPageState extends State<TeacherPage> {
                             Theme(
                               data: ThemeData(
                                 unselectedWidgetColor:
-                                Color(0xFF6F35A5), // Change the color here
+                                    Color(0xFF6F35A5), // Change the color here
                               ),
                               child: Checkbox(
                                 activeColor: Color(0xFF6F35A5),
@@ -710,78 +712,78 @@ class _TeacherPageState extends State<TeacherPage> {
                                       child: Column(
                                           children: List.generate(
                                               tnumberOfBranches, (index) {
-                                            return Padding(
-                                              padding: EdgeInsets.symmetric(
-                                                  vertical: 0.h),
-                                              child: Column(children: [
-                                                TextFormField(
-                                                  controller:
+                                        return Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              vertical: 0.h),
+                                          child: Column(children: [
+                                            TextFormField(
+                                              controller:
                                                   tclass2AddressController,
-                                                  validator: (value) {
-                                                    if (value!.isEmpty) {
-                                                      return 'Address is required';
-                                                    }
-                                                  },
-                                                  decoration: InputDecoration(
-                                                    labelText:
+                                              validator: (value) {
+                                                if (value!.isEmpty) {
+                                                  return 'Address is required';
+                                                }
+                                              },
+                                              decoration: InputDecoration(
+                                                labelText:
                                                     'Address for Branch${index + 1}',
-                                                    labelStyle:
+                                                labelStyle:
                                                     GoogleFonts.baskervville(),
-                                                  ),
-                                                  maxLines: 2,
-                                                ),
-                                                Padding(
-                                                  padding: EdgeInsets.symmetric(
-                                                    vertical: 1.h,
-                                                    horizontal: 0.h,
-                                                  ),
-                                                ),
-                                                TextFormField(
-                                                  controller: tcity2Controller,
-                                                  validator: (value) {
-                                                    if (value!.isEmpty) {
-                                                      return 'City is required';
-                                                    }
-                                                  },
-                                                  decoration: InputDecoration(
-                                                    labelText:
+                                              ),
+                                              maxLines: 2,
+                                            ),
+                                            Padding(
+                                              padding: EdgeInsets.symmetric(
+                                                vertical: 1.h,
+                                                horizontal: 0.h,
+                                              ),
+                                            ),
+                                            TextFormField(
+                                              controller: tcity2Controller,
+                                              validator: (value) {
+                                                if (value!.isEmpty) {
+                                                  return 'City is required';
+                                                }
+                                              },
+                                              decoration: InputDecoration(
+                                                labelText:
                                                     'City for Branch ${index + 1}',
-                                                    labelStyle:
+                                                labelStyle:
                                                     GoogleFonts.baskervville(),
-                                                  ),
-                                                  maxLines: 1,
-                                                ),
-                                                Padding(
-                                                  padding: EdgeInsets.symmetric(
-                                                    vertical: 0.5.h,
-                                                    horizontal: 0.h,
-                                                  ),
-                                                ),
-                                                TextFormField(
-                                                  controller: tpincode2Controller,
-                                                  validator: (value) {
-                                                    if (value!.isEmpty) {
-                                                      return 'Pincode is required';
-                                                    }
-                                                  },
-                                                  decoration: InputDecoration(
-                                                    labelText:
+                                              ),
+                                              maxLines: 1,
+                                            ),
+                                            Padding(
+                                              padding: EdgeInsets.symmetric(
+                                                vertical: 0.5.h,
+                                                horizontal: 0.h,
+                                              ),
+                                            ),
+                                            TextFormField(
+                                              controller: tpincode2Controller,
+                                              validator: (value) {
+                                                if (value!.isEmpty) {
+                                                  return 'Pincode is required';
+                                                }
+                                              },
+                                              decoration: InputDecoration(
+                                                labelText:
                                                     'Pincode for Branch ${index + 1}',
-                                                    labelStyle:
+                                                labelStyle:
                                                     GoogleFonts.baskervville(),
-                                                  ),
-                                                  // controller: _textEditingController,
-                                                  maxLines: 1,
-                                                ),
-                                                Padding(
-                                                  padding: EdgeInsets.symmetric(
-                                                    vertical: 0.5.h,
-                                                    horizontal: 0.h,
-                                                  ),
-                                                ),
-                                              ]),
-                                            );
-                                          })),
+                                              ),
+                                              // controller: _textEditingController,
+                                              maxLines: 1,
+                                            ),
+                                            Padding(
+                                              padding: EdgeInsets.symmetric(
+                                                vertical: 0.5.h,
+                                                horizontal: 0.h,
+                                              ),
+                                            ),
+                                          ]),
+                                        );
+                                      })),
                                     ),
                                   )
                                 ]),
@@ -906,7 +908,7 @@ class _TeacherPageState extends State<TeacherPage> {
                               ),
                             ),
                             value:
-                            nightStartTime != null && nightEndTime != null,
+                                nightStartTime != null && nightEndTime != null,
                             onChanged: (value) {
                               setState(() {
                                 if (value!) {
@@ -1315,9 +1317,9 @@ class _TeacherPageState extends State<TeacherPage> {
                             ),
                             DropdownButton<String>(
                               value: selectedclass,
-                              onChanged: (newValue) {
+                              onChanged: (value) {
                                 setState(() {
-                                  selectedclass = newValue!;
+                                  selectedclass = value!;
                                 });
                               },
                               items: <String>[
@@ -1345,17 +1347,17 @@ class _TeacherPageState extends State<TeacherPage> {
                           Visibility(
                             visible: selectedclass == 'Coaching',
                             child:
-                            CoachingForm(), // Display the fields when 'Coaching' is selected
+                                CoachingForm(), // Display the fields when 'Coaching' is selected
                           ),
                           Visibility(
                             visible: selectedclass == 'Karate',
                             child:
-                            Karate(), // Display the fields when 'Coaching' is selected
+                                Karate(), // Display the fields when 'Coaching' is selected
                           ),
                           Visibility(
                             visible: selectedclass == 'Painting',
                             child:
-                            Painting(), // Display the fields when 'Coaching' is selected
+                                Painting(), // Display the fields when 'Coaching' is selected
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(
@@ -1389,26 +1391,26 @@ class _TeacherPageState extends State<TeacherPage> {
                             child: isLoading
                                 ? CircularProgressIndicator()
                                 : Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: <Widget>[
-                                Icon(Icons
-                                    .file_open_rounded), // Icon before text
-                                SizedBox(width: 4),
-                                pickedfile != null
-                                    ? Image.file(pickedfile as File)
-                                    : Text(
-                                    'No image selected'), // Adjust the spacing between icon and text
-                                TextButton(
-                                    onPressed: () {
-                                      pickFile();
-                                    },
-                                    child: Text('Pick file',
-                                        style: GoogleFonts.baskervville(
-                                            fontWeight: FontWeight.w900,
-                                            fontSize: fontSize,
-                                            color: Color(0xFF6F35A5)))),
-                              ],
-                            ),
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: <Widget>[
+                                      Icon(Icons
+                                          .file_open_rounded), // Icon before text
+                                      SizedBox(width: 4),
+                                      pickedfile != null
+                                          ? Image.file(pickedfile as File)
+                                          : Text(
+                                              'No image selected'), // Adjust the spacing between icon and text
+                                      TextButton(
+                                          onPressed: () {
+                                            pickFile();
+                                          },
+                                          child: Text('Pick file',
+                                              style: GoogleFonts.baskervville(
+                                                  fontWeight: FontWeight.w900,
+                                                  fontSize: fontSize,
+                                                  color: Color(0xFF6F35A5)))),
+                                    ],
+                                  ),
                           ),
                           if (pickedfile != null)
                             SizedBox(
@@ -1421,7 +1423,7 @@ class _TeacherPageState extends State<TeacherPage> {
                               onPressed: () {
                                 if (_formKey.currentState!.validate()) {
                                   Navigator.pushNamed(
-                                      context, MyRoutes.otpgeneratorRoute2);
+                                      context, MyRoutes.usernametRoute);
                                 }
                               },
                               style: ElevatedButton.styleFrom(
@@ -1455,81 +1457,81 @@ class _TeacherPageState extends State<TeacherPage> {
 }
 
 class SharedPreferencesManager {
-  static SharedPreferences? _prefs;
+  static SharedPreferences? tprefs;
 
   // Initialize shared preferences
   static Future<void> init() async {
-    _prefs = await SharedPreferences.getInstance();
+    tprefs = await SharedPreferences.getInstance();
   }
 
   // Save controller variables to shared preferences
-  static Future<void> saveControllerValues() async {
-    if (_prefs == null) {
+  static Future<void> tsaveControllerValues() async {
+    if (tprefs == null) {
       await init();
     }
-    _prefs!.setString('selectedclass', selectedclass);
-    _prefs!.setString('tname', tnameController.text);
-    _prefs!.setString('tlname', tlnameController.text);
-    _prefs!.setString('tphone', tphoneController.text);
-    _prefs!.setString('tselectedGender', tselectedGender.toString());
-    _prefs!.setString('tselectedDate', tselectedDate?.toIso8601String() ?? "");
-    _prefs!.setInt('tnumberOfBranches', tnumberOfBranches);
-    _prefs!.setString('thomeAddress', thomeAddressController.text);
-    _prefs!.setString('tclassAddress', tclassAddressController.text);
-    _prefs!.setString('tcity', tcityController.text);
-    _prefs!.setString('tpincode', tpincodeController.text);
-    _prefs!.setString('tcity1', tcity1Controller.text);
-    _prefs!.setString('tpincode1', tpincode1Controller.text);
-    _prefs!.setString('tclass2Address', tclass2AddressController.text);
-    _prefs!.setString('tcity2', tcity2Controller.text);
-    _prefs!.setString('tpincode2', tpincode2Controller.text);
-    _prefs!.setString('morningStart', morningStartController.text);
-    _prefs!.setString('morningEnd', morningEndController.text);
-    _prefs!.setString('afternoonStart', afternoonStartController.text);
-    _prefs!.setString('afternoonEnd', afternoonEndController.text);
-    _prefs!.setString('eveningStart', eveningStartController.text);
-    _prefs!.setString('eveningEnd', eveningEndController.text);
-    _prefs!.setString('nightStart', nightStartController.text);
-    _prefs!.setString('nightEnd', nightEndController.text);
-    _prefs!.setString('selectedprivate', selectedprivate.toString());
+
+    tprefs!.setString('tname', tnameController.text);
+    tprefs!.setString('tlname', tlnameController.text);
+    tprefs!.setString('teachergender', tselectedGender.toString());
+    tprefs!.setString('tbirthdate', tselectedDate.toString());
+    tprefs!.setString('tphone', tphoneController.text);
+    tprefs!.setString('tclassname', tclassnameController.text);
+    tprefs!.setString('thomeaddress', thomeAddressController.text);
+    tprefs!.setString('tcity', tcityController.text);
+    tprefs!.setString('tpincode', tpincodeController.text);
+    tprefs!.setString('selectedclass', selectedclass);
+    tprefs!.setString('classaddress', tclassAddressController.text);
+    tprefs!.setString('classcity', tcity1Controller.text);
+    tprefs!.setString('classpincode', tpincode1Controller.text);
+    tprefs!.setInt('tnumberOfBranches', tnumberOfBranches);
+    tprefs!.setString('classaddress2', tclass2AddressController.text);
+    tprefs!.setString('classcity2', tcity2Controller.text);
+    tprefs!.setString('classpincode2', tpincode2Controller.text);
+    tprefs!.setString(
+        'morningtime', morningStartController.text + morningEndController.text);
+    tprefs!.setString('afternoontime',
+        afternoonStartController.text + afternoonEndController.text);
+    tprefs!.setString(
+        'eveningtime', eveningStartController.text + eveningEndController.text);
+    tprefs!.setString(
+        'nighttime', nightStartController.text + nightEndController.text);
+    tprefs!.setString('selectedprivate', selectedprivate.toString());
   }
 
-  static Future<void> loadControllerValues() async {
-    if (_prefs == null) {
+  static Future<void> tgetControllerValues() async {
+    if (tprefs == null) {
       await init();
     }
-    selectedclass = _prefs!.getString('selectedclass') ?? "";
-    tnameController.text = _prefs!.getString('tname') ?? '';
-    tlnameController.text = _prefs!.getString('tlname') ?? '';
-    tphoneController.text = _prefs!.getString('tphone') ?? '';
 
-    tselectedGender = _prefs!.getString('tselectedGender') == 'Gender.male'
+    tnameController.text = tprefs!.getString('tname') ?? '';
+    tlnameController.text = tprefs!.getString('tlname') ?? '';
+    tselectedGender = tprefs!.getString('tselectedGender') == 'Gender.male'
         ? Gender.male
         : Gender.female;
-
-    String? selectedDateString = _prefs!.getString('tselectedDate');
-    tselectedDate = selectedDateString != null
-        ? DateTime.tryParse(selectedDateString)
-        : null;
-
-    tnumberOfBranches = _prefs!.getInt('tnumberOfBranches') ?? 0;
-    thomeAddressController.text = _prefs!.getString('thomeAddress') ?? "";
-    tclassAddressController.text = _prefs!.getString('tclassAddress') ?? "";
-    tcityController.text = _prefs!.getString('tcity') ?? "";
-    tpincodeController.text = _prefs!.getString('tpincode') ?? "";
-    tcity1Controller.text = _prefs!.getString('tcity1') ?? "";
-    tpincode1Controller.text = _prefs!.getString('tpincode1') ?? "";
-    tclass2AddressController.text = _prefs!.getString('tclass2Address') ?? "";
-    tcity2Controller.text = _prefs!.getString('tcity2') ?? "";
-    tpincode2Controller.text = _prefs!.getString('tpincode2') ?? "";
-
-    morningStartController.text = _prefs!.getString('morningStart') ?? "";
-    morningEndController.text = _prefs!.getString('morningEnd') ?? "";
-    afternoonStartController.text = _prefs!.getString('afternoonStart') ?? "";
-    afternoonEndController.text = _prefs!.getString('afternoonEnd') ?? "";
-    eveningStartController.text = _prefs!.getString('eveningStart') ?? "";
-    eveningEndController.text = _prefs!.getString('eveningEnd') ?? "";
-    nightStartController.text = _prefs!.getString('nightStart') ?? "";
-    nightEndController.text = _prefs!.getString('nightEnd') ?? "";
+    tselectedDate = DateTime.tryParse(tprefs!.getString('tbirthdate') ?? '');
+    tphoneController.text = tprefs!.getString('tphone') ?? '';
+    tclassnameController.text = tprefs!.getString('tclassname') ?? '';
+    thomeAddressController.text = tprefs!.getString('thomeaddress') ?? '';
+    tcityController.text = tprefs!.getString('tcity') ?? '';
+    tpincodeController.text = tprefs!.getString('tpincode') ?? '';
+    selectedclass = tprefs!.getString('selectedclass') ?? '';
+    tclassAddressController.text = tprefs!.getString('classaddress') ?? '';
+    tcity1Controller.text = tprefs!.getString('classcity') ?? '';
+    tpincode1Controller.text = tprefs!.getString('classpincode') ?? '';
+    tnumberOfBranches =
+        tprefs!.getInt('tnumberOfBranches') ?? 0; // Provide a default value
+    tclass2AddressController.text = tprefs!.getString('classaddress2') ?? '';
+    tcity2Controller.text = tprefs!.getString('classcity2') ?? '';
+    tpincode2Controller.text = tprefs!.getString('classpincode2') ?? '';
+    morningStartController.text = tprefs!.getString('morningStart') ?? '';
+    morningEndController.text = tprefs!.getString('morningEnd') ?? '';
+    afternoonStartController.text = tprefs!.getString('afternoonStart') ?? '';
+    afternoonEndController.text = tprefs!.getString('afternoonEnd') ?? '';
+    eveningStartController.text = tprefs!.getString('eveningStart') ?? '';
+    eveningEndController.text = tprefs!.getString('eveningEnd') ?? '';
+    nightStartController.text = tprefs!.getString('nightStart') ?? '';
+    nightEndController.text = tprefs!.getString('nightEnd') ?? '';
+    selectedprivate =
+        (tprefs!.getString('selectedprivate') ?? 'No') as private?;
   }
 }

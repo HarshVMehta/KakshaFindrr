@@ -450,10 +450,10 @@ class SharedPreferencesManager {
     _prefs!.setBool('isk3Selected', isk3Selected);
     _prefs!.setBool('isk4Selected', isk4Selected);
     _prefs!.setBool('isk5Selected', isk5Selected);
-    _prefs!.setString('numberOfStudents', knumberOfStudentsController.text);
-    _prefs!.setString('classDescription', kclassDescriptionController.text);
-    _prefs!.setString('selectedCertificate', kselectedCertificate.toString());
-    _prefs!.setString('selectedExam', kselectedExam.toString());
+    _prefs!.setString('knumberOfStudents', knumberOfStudentsController.text);
+    _prefs!.setString('kclassDescription', kclassDescriptionController.text);
+    _prefs!.setString('kselectedCertificate', kselectedCertificate.toString());
+    _prefs!.setString('kselectedExam', kselectedExam.toString());
   }
 
   static Future<void> loadControllerValues() async {
@@ -467,16 +467,16 @@ class SharedPreferencesManager {
     isk4Selected = _prefs!.getBool('isk4Selected') ?? false;
     isk5Selected = _prefs!.getBool('isk5Selected') ?? false;
     knumberOfStudentsController.text =
-        _prefs!.getString('numberOfStudents') ?? '';
+        _prefs!.getString('knumberOfStudents') ?? '';
     kclassDescriptionController.text =
-        _prefs!.getString('classDescription') ?? '';
+        _prefs!.getString('kclassDescription') ?? '';
     kselectedCertificate = kCertificate.values.firstWhere(
-      (value) => value.toString() == _prefs!.getString('selectedCertificate'),
-      orElse: () => kCertificate.yes,
+          (value) => value.toString() == _prefs!.getString('kselectedCertificate'),
+      orElse: () => kCertificate.no,
     );
     kselectedExam = kExam.values.firstWhere(
-      (value) => value.toString() == _prefs!.getString('selectedExam'),
-      orElse: () => kExam.yes,
+          (value) => value.toString() == _prefs!.getString('kselectedExam'),
+      orElse: () => kExam.no,
     );
   }
 }

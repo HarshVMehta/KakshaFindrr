@@ -10,12 +10,12 @@ class CoachingForm extends StatefulWidget {
   _CoachingFormState createState() => _CoachingFormState();
 }
 
-TextEditingController mediumController = TextEditingController();
-TextEditingController boardController = TextEditingController();
-TextEditingController standardController = TextEditingController();
-TextEditingController subjectsController = TextEditingController();
-TextEditingController descriptionController = TextEditingController();
-TextEditingController studentsPerBatchController = TextEditingController();
+TextEditingController cmediumController = TextEditingController();
+TextEditingController cboardController = TextEditingController();
+TextEditingController cstandardController = TextEditingController();
+TextEditingController csubjectsController = TextEditingController();
+TextEditingController cdescriptionController = TextEditingController();
+TextEditingController cstudentsPerBatchController = TextEditingController();
 
 TextEditingController isc1Controller = TextEditingController();
 TextEditingController isc2Controller = TextEditingController();
@@ -25,10 +25,11 @@ TextEditingController isc5Controller = TextEditingController();
 TextEditingController isc6Controller = TextEditingController();
 TextEditingController isc7Controller = TextEditingController();
 TextEditingController isc8Controller = TextEditingController();
-TextEditingController selectedCertificateController = TextEditingController();
-TextEditingController selectedBatchController = TextEditingController();
-TextEditingController selectedAverageResultController = TextEditingController();
-TextEditingController selectedExamController = TextEditingController();
+TextEditingController cselectedCertificateController = TextEditingController();
+TextEditingController cselectedBatchController = TextEditingController();
+TextEditingController cselectedAverageResultController =
+    TextEditingController();
+TextEditingController cselectedExamController = TextEditingController();
 
 bool isc1Selected = false;
 bool isc2Selected = false;
@@ -85,7 +86,7 @@ class _CoachingFormState extends State<CoachingForm> {
         new ListTile(
           //leading: const Icon(Icons.email,color: Colors.black,size: 40),
           title: new TextFormField(
-            controller: mediumController,
+            controller: cmediumController,
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -118,7 +119,7 @@ class _CoachingFormState extends State<CoachingForm> {
         new ListTile(
           //leading: const Icon(Icons.email,color: Colors.black,size: 40),
           title: new TextFormField(
-            controller: boardController,
+            controller: cboardController,
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -342,7 +343,7 @@ class _CoachingFormState extends State<CoachingForm> {
         new ListTile(
           //leading: const Icon(Icons.email,color: Colors.black,size: 40),
           title: new TextFormField(
-            controller: subjectsController,
+            controller: csubjectsController,
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -376,7 +377,7 @@ class _CoachingFormState extends State<CoachingForm> {
         new ListTile(
           //leading: const Icon(Icons.email,color: Colors.black,size: 40),
           title: new TextFormField(
-            controller: descriptionController,
+            controller: cdescriptionController,
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -422,7 +423,7 @@ class _CoachingFormState extends State<CoachingForm> {
               onChanged: (cCertificate? value) {
                 setState(() {
                   cselectedCertificate = value;
-                  selectedCertificateController.text =
+                  cselectedCertificateController.text =
                       cselectedCertificate.toString(); // Added line
                 });
               },
@@ -448,7 +449,7 @@ class _CoachingFormState extends State<CoachingForm> {
               onChanged: (cCertificate? value) {
                 setState(() {
                   cselectedCertificate = value;
-                  selectedCertificateController.text =
+                  cselectedCertificateController.text =
                       cselectedCertificate.toString(); // Added line
                 });
               },
@@ -494,7 +495,7 @@ class _CoachingFormState extends State<CoachingForm> {
               onChanged: (cBatch? value) {
                 setState(() {
                   cselectedBatch = value;
-                  selectedBatchController.text =
+                  cselectedBatchController.text =
                       cselectedBatch.toString(); // Added line
                 });
               },
@@ -522,7 +523,7 @@ class _CoachingFormState extends State<CoachingForm> {
               onChanged: (cBatch? value) {
                 setState(() {
                   cselectedBatch = value;
-                  selectedBatchController.text =
+                  cselectedBatchController.text =
                       cselectedBatch.toString(); // Added line
                 });
               },
@@ -559,7 +560,7 @@ class _CoachingFormState extends State<CoachingForm> {
         new ListTile(
           //leading: const Icon(Icons.email,color: Colors.black,size: 40),
           title: new TextFormField(
-            controller: studentsPerBatchController,
+            controller: cstudentsPerBatchController,
             validator: (value) {
               if (value!.isEmpty) {
                 return 'Required';
@@ -594,8 +595,8 @@ class _CoachingFormState extends State<CoachingForm> {
             value: selectedAverage,
             onChanged: (newValue) {
               setState(() {
-                selectedAverage= newValue!;
-                selectedAverageResultController.text= newValue;
+                selectedAverage = newValue!;
+                cselectedAverageResultController.text = newValue;
               });
             },
             items: <String>[
@@ -626,67 +627,65 @@ class _CoachingFormState extends State<CoachingForm> {
 }
 
 class SharedPreferencesManager {
-  static SharedPreferences? _prefs;
+  static SharedPreferences? tprefs;
 
   // Initialize SharedPreferences
   static Future<void> init() async {
-    _prefs = await SharedPreferences.getInstance();
+    tprefs = await SharedPreferences.getInstance();
   }
 
   // Store values in SharedPreferences
-  static Future<void> saveControllerValues() async {
-    if (_prefs == null) {
+  static Future<void> tsaveControllerValues() async {
+    if (tprefs == null) {
+      await init();
+    }
+    tprefs?.setString('medium', cmediumController.text);
+    tprefs?.setString('board', cboardController.text);
+    tprefs?.setBool('preschool', isc1Selected);
+    tprefs?.setBool('1-4', isc2Selected);
+    tprefs?.setBool('5-8', isc3Selected);
+    tprefs?.setBool('9-10', isc4Selected);
+    tprefs?.setBool('11-12(sci)', isc5Selected);
+    tprefs?.setBool('11-12(comm)', isc6Selected);
+    tprefs?.setBool('11-12(arts)', isc7Selected);
+    tprefs?.setBool('others', isc8Selected);
+    tprefs?.setString('subjectstaught', csubjectsController.text);
+    tprefs?.setString('coachingdescription', cdescriptionController.text);
+    tprefs?.setString('coachingcerti', cselectedCertificateController.text);
+    tprefs?.setString('coachinggirlbatch', cselectedBatchController.text);
+    tprefs?.setString(
+        'coachingstudentperbatch', cstudentsPerBatchController.text);
+    tprefs?.setString(
+        'coachingavgresult', cselectedAverageResultController.text);
+  }
+
+  static Future<void> tgetControllerValues() async {
+    if (tprefs == null) {
       await init();
     }
 
-    _prefs?.setString('medium', mediumController.text);
-    _prefs?.setString('board', boardController.text);
-    _prefs?.setString('standard', standardController.text);
-    _prefs?.setBool('isc1Selected', isc1Selected);
-    _prefs?.setBool('isc2Selected', isc2Selected);
-    _prefs?.setBool('isc3Selected', isc3Selected);
-    _prefs?.setBool('isc4Selected', isc4Selected);
-    _prefs?.setBool('isc5Selected', isc5Selected);
-    _prefs?.setBool('isc6Selected', isc6Selected);
-    _prefs?.setBool('isc7Selected', isc7Selected);
-    _prefs?.setBool('isc8Selected', isc8Selected);
-    _prefs?.setString('subjects', subjectsController.text);
-    _prefs?.setString('cdescription', descriptionController.text);
-    _prefs?.setString('cstudentsPerBatch', studentsPerBatchController.text);
-    _prefs?.setString('cselectedCertificate', cselectedCertificate.toString());
-    _prefs?.setString('cselectedBatch', cselectedBatch.toString());
-    _prefs?.setString(
-        'cselectedAverageResult', selectedAverageResultController.text);
+    cmediumController.text = tprefs?.getString('medium') ?? '';
+    cboardController.text = tprefs?.getString('board') ?? '';
+    isc1Selected = tprefs?.getBool('preschool') ?? false;
+    isc2Selected = tprefs?.getBool('1-4') ?? false;
+    isc3Selected = tprefs?.getBool('5-8') ?? false;
+    isc4Selected = tprefs?.getBool('9-10') ?? false;
+    isc5Selected = tprefs?.getBool('11-12(sci)') ?? false;
+    isc6Selected = tprefs?.getBool('11-12(comm)') ?? false;
+    isc7Selected = tprefs?.getBool('11-12(arts)') ?? false;
+    isc8Selected = tprefs?.getBool('others') ?? false;
+    csubjectsController.text = tprefs?.getString('subjectstaught') ?? '';
+    cdescriptionController.text =
+        tprefs?.getString('coachingdescription') ?? '';
+    cselectedCertificateController.text =
+        tprefs?.getString('coachingcerti') ?? '';
+    cselectedBatchController.text =
+        tprefs?.getString('coachinggirlbatch') ?? '';
+    cstudentsPerBatchController.text =
+        tprefs?.getString('coachingstudentperbatch') ?? '';
+    cselectedAverageResultController.text =
+        tprefs?.getString('coachingavgresult') ?? '';
   }
 
-  static Future<void> loadControllerValues() async {
-    if (_prefs == null) {
-      await init();
-    }
-    mediumController.text = _prefs?.getString('medium') ?? '';
-    boardController.text = _prefs?.getString('board') ?? '';
-    standardController.text = _prefs?.getString('standard') ?? '';
-    isc1Selected = _prefs?.getBool('isc1Selected') ?? false;
-    isc2Selected = _prefs?.getBool('isc2Selected') ?? false;
-    isc3Selected = _prefs?.getBool('isc3Selected') ?? false;
-    isc4Selected = _prefs?.getBool('isc4Selected') ?? false;
-    isc5Selected = _prefs?.getBool('isc5Selected') ?? false;
-    isc6Selected = _prefs?.getBool('isc6Selected') ?? false;
-    isc7Selected = _prefs?.getBool('isc7Selected') ?? false;
-    isc8Selected = _prefs?.getBool('isc8Selected') ?? false;
-    subjectsController.text = _prefs?.getString('subjects') ?? '';
-    descriptionController.text = _prefs?.getString('cdescription') ?? '';
-    studentsPerBatchController.text =
-        _prefs?.getString('cstudentsPerBatch') ?? '';
-    cselectedCertificate = cCertificate.values.firstWhere(
-          (value) => value.toString() == _prefs?.getString('cselectedCertificate'),
-      orElse: () => cCertificate.no,
-    );
-    cselectedBatch = cBatch.values.firstWhere(
-          (value) => value.toString() == _prefs?.getString('cselectedBatch'),
-      orElse: () => cBatch.no,
-    );
-    selectedAverageResultController.text =
-        _prefs?.getString('cselectedAverageResult') ?? '';
-  }
+
 }

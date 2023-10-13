@@ -67,11 +67,11 @@ class _StudentPageState extends State<StudentPage> {
   Future<void> _checkEmailUniqueness(BuildContext context) async {
     // Create a reference to your Firestore collection
     CollectionReference students =
-        FirebaseFirestore.instance.collection('students_data');
+    FirebaseFirestore.instance.collection('students_data');
 
     // Check if the email already exists in Firestore
     QuerySnapshot emailCheck =
-        await students.where('email', isEqualTo: emailController.text).get();
+    await students.where('email', isEqualTo: emailController.text).get();
 
     if (emailCheck.docs.isNotEmpty) {
       // Email already exists, set the error message
@@ -335,7 +335,7 @@ class _StudentPageState extends State<StudentPage> {
                         keyboardType: TextInputType
                             .emailAddress, // Set the keyboard type to email address
                         controller:
-                            emailController, // Use the appropriate controller for email
+                        emailController, // Use the appropriate controller for email
                         decoration: InputDecoration(
                           hintText: "E-mail",
                           hintStyle: GoogleFonts.baskervville(
@@ -428,7 +428,7 @@ class _StudentPageState extends State<StudentPage> {
                           showStates: true,
                           showCities: true,
                           selectedItemStyle:
-                              GoogleFonts.baskervville(fontSize: fontSize),
+                          GoogleFonts.baskervville(fontSize: fontSize),
                         ),
                         if (cscPickerError != null)
                           Text(
@@ -499,7 +499,7 @@ class _StudentPageState extends State<StudentPage> {
                           }
                           // Create a reference to your Firestore collection
                           CollectionReference students =
-                              FirebaseFirestore.instance.collection('students');
+                          FirebaseFirestore.instance.collection('students');
                           await _checkEmailUniqueness(context);
                         }
                       },
@@ -552,7 +552,6 @@ class SharedPreferencesManager {
 
     // Save controller values
     _prefs!.setString('name', nameController.text);
-
     _prefs!.setString('lname', lnameController.text);
     _prefs!.setString('phone', phoneController.text);
     _prefs!.setString('email', emailController.text);

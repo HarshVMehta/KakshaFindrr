@@ -447,16 +447,16 @@ class SharedPreferencesManager {
       await init();
     }
     _prefs!.setString('paintingType', paintingTypeController.text);
-    _prefs!.setString('numberOfStudents', pnumberOfStudentsController.text);
-    _prefs!.setString('classDescription', pclassDescriptionController.text);
+    _prefs!.setString('pnumberOfStudents', pnumberOfStudentsController.text);
+    _prefs!.setString('pclassDescription', pclassDescriptionController.text);
     _prefs!.setBool('isp1Selected', isp1Selected);
     _prefs!.setBool('isp2Selected', isp2Selected);
     _prefs!.setBool('isp3Selected', isp3Selected);
     _prefs!.setBool('isp4Selected', isp4Selected);
     _prefs!.setBool('isp5Selected', isp5Selected);
     _prefs!
-        .setString('selectedCertificate', pselectedCertificateController.text);
-    _prefs!.setString('selectedExam', pselectedExamController.text);
+        .setString('pselectedCertificate', pselectedCertificateController.text);
+    _prefs!.setString('pselectedExam', pselectedExamController.text);
   }
 
   // Retrieve values from SharedPreferences
@@ -466,16 +466,16 @@ class SharedPreferencesManager {
     }
     paintingTypeController.text = _prefs!.getString('paintingType') ?? '';
     pnumberOfStudentsController.text =
-        _prefs!.getString('numberOfStudents') ?? '';
+        _prefs!.getString('pnumberOfStudents') ?? '';
     pclassDescriptionController.text =
-        _prefs!.getString('classDescription') ?? '';
+        _prefs!.getString('pclassDescription') ?? '';
     isp1Selected = _prefs!.getBool('isp1Selected') ?? false;
     isp2Selected = _prefs!.getBool('isp2Selected') ?? false;
     isp3Selected = _prefs!.getBool('isp3Selected') ?? false;
     isp4Selected = _prefs!.getBool('isp4Selected') ?? false;
     isp5Selected = _prefs!.getBool('isp5Selected') ?? false;
     pselectedCertificateController.text =
-        _prefs!.getString('selectedCertificate') ?? '';
-    pselectedExamController.text = _prefs!.getString('selectedExam') ?? '';
+        _prefs!.getString('pselectedCertificate') ?? '';
+    pselectedExamController.text = _prefs!.getString('pselectedExam') ?? '';
   }
 }
