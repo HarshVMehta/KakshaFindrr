@@ -222,17 +222,6 @@ class _TeacherPageState extends State<TeacherPage> {
     super.dispose();
   }
 
-  /* @override
-  void dispose() {
-    thomeAddressController.dispose();
-    tclassAddressController.dispose();
-    tcity1Controller.dispose();
-    tcityController.dispose();
-    tpincodeController.dispose();
-    tpincode1Controller.dispose();
-    super.dispose();
-  }*/
-
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -1347,39 +1336,6 @@ class _TeacherPageState extends State<TeacherPage> {
                               ),
                             ),
                           ),
-                          /*Row(children: <Widget>[
-                            Text(
-                              ' Types of classes:    ',
-                              style: GoogleFonts.baskervville(
-                                  color: Color(0xFF6F35A5),
-                                  fontSize: fontSize,
-                                  fontWeight: FontWeight.w600),
-                            ),
-                            DropdownButton<String>(
-                              value: selectedclass,
-                              onChanged: (newValue) {
-                                setState(() {
-                                  selectedclass = newValue!;
-                                });
-                              },
-                              items: <String>[
-                                'None',
-                                'Coaching',
-                                'Dance',
-                                'Karate',
-                                'Painting',
-                              ].map<DropdownMenuItem<String>>((String value) {
-                                return DropdownMenuItem<String>(
-                                  value: value,
-                                  child: Text(value,
-                                      style: GoogleFonts.baskervville(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: fontSize,
-                                          color: Color(0xFF6F35A5))),
-                                );
-                              }).toList(),
-                            ),
-                          ]),*/
                           Text(
                             '  Classes :',
                             style: GoogleFonts.baskervville(
@@ -1539,7 +1495,7 @@ class _TeacherPageState extends State<TeacherPage> {
                                 if (_formKey.currentState!.validate()) {
                                   SharedPreferencesManager
                                       .tsaveControllerValues();
-                                  Navigator.pushNamed(
+                                  Navigator.pushReplacementNamed(
                                       context, MyRoutes.usernametRoute);
                                 }
                               },
@@ -1637,7 +1593,6 @@ class SharedPreferencesManager {
     thomeAddressController.text = tprefs!.getString('thomeaddress') ?? '';
     tcityController.text = tprefs!.getString('tcity') ?? '';
     tpincodeController.text = tprefs!.getString('tpincode') ?? '';
-    /*tselectedclass = tprefs!.getString('selectedclass') ?? '';*/
     tclassAddressController.text = tprefs!.getString('classaddress') ?? '';
     tcity1Controller.text = tprefs!.getString('classcity') ?? '';
     tpincode1Controller.text = tprefs!.getString('classpincode') ?? '';

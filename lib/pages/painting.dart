@@ -20,8 +20,6 @@ TextEditingController isp2Controller = TextEditingController();
 TextEditingController isp3Controller = TextEditingController();
 TextEditingController isp4Controller = TextEditingController();
 TextEditingController isp5Controller = TextEditingController();
-TextEditingController pselectedCertificateController = TextEditingController();
-TextEditingController pselectedExamController = TextEditingController();
 
 bool isp1Selected = false;
 bool isp2Selected = false;
@@ -35,6 +33,7 @@ pExam? pselectedExam = pExam.yes;
 class _PaintingState extends State<Painting> {
   @override
   Widget build(BuildContext context) {
+    SharedPreferencesManager.tsaveControllerValues();
     double fontSize = MediaQuery.of(context).size.width * 0.04;
 
     return Column(
@@ -303,8 +302,6 @@ class _PaintingState extends State<Painting> {
               onChanged: (pCertificate? value) {
                 setState(() {
                   pselectedCertificate = value;
-                  pselectedCertificateController.text =
-                      pselectedCertificate.toString(); // Added line
                 });
               },
             ),
@@ -329,8 +326,6 @@ class _PaintingState extends State<Painting> {
               onChanged: (pCertificate? value) {
                 setState(() {
                   pselectedCertificate = value;
-                  pselectedCertificateController.text =
-                      pselectedCertificate.toString(); // Added line
                 });
               },
             ),
@@ -377,8 +372,6 @@ class _PaintingState extends State<Painting> {
               onChanged: (pExam? value) {
                 setState(() {
                   pselectedExam = value;
-                  pselectedExamController.text =
-                      pselectedExam.toString(); // Added line
                 });
               },
             ),
@@ -405,8 +398,6 @@ class _PaintingState extends State<Painting> {
               onChanged: (pExam? value) {
                 setState(() {
                   pselectedExam = value;
-                  pselectedExamController.text =
-                      pselectedExam.toString(); // Added line
                 });
               },
             ),
@@ -430,6 +421,7 @@ class _PaintingState extends State<Painting> {
         ),
       ],
     );
+    SharedPreferencesManager.tsaveControllerValues();
   }
 }
 
@@ -449,14 +441,13 @@ class SharedPreferencesManager {
     tprefs!.setString('paintingType', paintingTypeController.text);
     tprefs!.setString('pnumberOfStudents', pnumberOfStudentsController.text);
     tprefs!.setString('pclassDescription', pclassDescriptionController.text);
-    tprefs!.setString('isp1Selected', isp1Controller.text);
-    tprefs!.setString('isp2Selected', isp2Controller.text);
-    tprefs!.setString('isp3Selected', isp3Controller.text);
-    tprefs!.setString('isp4Selected', isp4Controller.text);
-    tprefs!.setString('isp5Selected', isp5Controller.text);
-    tprefs!
-        .setString('pselectedCertificate', pselectedCertificateController.text);
-    tprefs!.setString('pselectedExam', pselectedExamController.text);
+    tprefs!.setString('pbelow5year', isp1Controller.text);
+    tprefs!.setString('p5-18year', isp2Controller.text);
+    tprefs!.setString('p19-30year', isp3Controller.text);
+    tprefs!.setString('pabove30year', isp4Controller.text);
+    tprefs!.setString('pnoagebar', isp5Controller.text);
+    tprefs!.setString('pselectedCertificate', pselectedCertificate.toString());
+    tprefs!.setString('pselectedExam', pselectedExam.toString());
   }
 
   // Retrieve values from SharedPreferences
@@ -469,18 +460,17 @@ class SharedPreferencesManager {
         tprefs!.getString('pnumberOfStudents') ?? '';
     pclassDescriptionController.text =
         tprefs!.getString('pclassDescription') ?? '';
-    isp1Controller.text = tprefs!.getString('isp1Selected') ?? '';
-    isp2Controller.text = tprefs!.getString('isp2Selected') ?? '';
-    isp3Controller.text = tprefs!.getString('isp3Selected') ?? '';
-    isp4Controller.text = tprefs!.getString('isp4Selected') ?? '';
-    isp5Controller.text = tprefs!.getString('isp5Selected') ?? '';
-    pselectedCertificateController.text =
-        (tprefs!.getString('pselectedCertificate') == 'pCertificate.yes'
+    isp1Controller.text = tprefs!.getString('pbelow5year') ?? '';
+    isp2Controller.text = tprefs!.getString('p5-18year') ?? '';
+    isp3Controller.text = tprefs!.getString('p19-30year') ?? '';
+    isp4Controller.text = tprefs!.getString('pabove30year') ?? '';
+    isp5Controller.text = tprefs!.getString('pnoagebar') ?? '';
+    pselectedCertificate =
+        tprefs!.getString('pselectedCertificate') == 'pCertificate.yes'
             ? pCertificate.yes
-            : pCertificate.no) as String;
-    pselectedCertificateController.text =
-        (tprefs!.getString('pselectedExam') == 'pExam.yes'
-            ? pExam.yes
-            : pExam.no) as String;
+            : pCertificate.no;
+    pselectedExam = tprefs!.getString('pselectedExam') == 'pExam.yes'
+        ? pExam.yes
+        : pExam.no;
   }
 }

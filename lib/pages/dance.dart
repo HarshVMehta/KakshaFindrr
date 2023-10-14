@@ -20,8 +20,6 @@ TextEditingController isd2Controller = TextEditingController();
 TextEditingController isd3Controller = TextEditingController();
 TextEditingController isd4Controller = TextEditingController();
 TextEditingController isd5Controller = TextEditingController();
-TextEditingController dselectedCertificateController = TextEditingController();
-TextEditingController dselectedExamController = TextEditingController();
 
 bool isd1Selected = false;
 bool isd2Selected = false;
@@ -302,8 +300,6 @@ class _DanceState extends State<Dance> {
               onChanged: (dCertificate? value) {
                 setState(() {
                   dselectedCertificate = value;
-                  dselectedCertificateController.text =
-                      dselectedCertificate.toString();
                 });
               },
             ),
@@ -328,8 +324,6 @@ class _DanceState extends State<Dance> {
               onChanged: (dCertificate? value) {
                 setState(() {
                   dselectedCertificate = value;
-                  dselectedCertificateController.text =
-                      dselectedCertificate.toString();
                 });
               },
             ),
@@ -374,7 +368,6 @@ class _DanceState extends State<Dance> {
               onChanged: (dExam? value) {
                 setState(() {
                   dselectedExam = value;
-                  dselectedExamController.text = dselectedExam.toString();
                 });
               },
             ),
@@ -401,7 +394,6 @@ class _DanceState extends State<Dance> {
               onChanged: (dExam? value) {
                 setState(() {
                   dselectedExam = value;
-                  dselectedExamController.text = dselectedExam.toString();
                 });
               },
             ),
@@ -444,15 +436,15 @@ class SharedPreferencesManager {
     }
 
     tprefs!.setString('dancetype', danceTypeController.text);
-    tprefs!.setString('below5year', isd1Controller.toString());
-    tprefs!.setString('5-18year', isd2Controller.toString());
-    tprefs!.setString('19-30year', isd3Controller.toString());
-    tprefs!.setString('Above30year', isd4Controller.toString());
-    tprefs!.setString('NoAgeBar', isd5Controller.toString());
+    tprefs!.setString('dbelow5year', isd1Controller.toString());
+    tprefs!.setString('d5-18year', isd2Controller.toString());
+    tprefs!.setString('d19-30year', isd3Controller.toString());
+    tprefs!.setString('dAbove30year', isd4Controller.toString());
+    tprefs!.setString('dNoAgeBar', isd5Controller.toString());
     tprefs?.setString('dancestudentperbatch', dnumberOfStudentsController.text);
     tprefs?.setString('dclassDescription', dclassDescriptionController.text);
-    tprefs?.setString('dancecerti', dselectedCertificateController.toString());
-    tprefs?.setString('dexam', dselectedExamController.toString());
+    tprefs?.setString('dancecerti', dselectedCertificate.toString());
+    tprefs?.setString('dexam', dselectedExam.toString());
   }
 
   static Future<void> tgetControllerValues() async {
@@ -461,11 +453,11 @@ class SharedPreferencesManager {
     }
 
     danceTypeController.text = tprefs!.getString('dancetype') ?? '';
-    isd1Controller.text = tprefs!.getString('below5year') ?? '';
-    isd2Controller.text = tprefs!.getString('5-18year') ?? '';
-    isd3Controller.text = tprefs!.getString('19-30year') ?? '';
-    isd4Controller.text = tprefs!.getString('Above30year') ?? '';
-    isd5Controller.text = tprefs!.getString('NoAgeBar') ?? '';
+    isd1Controller.text = tprefs!.getString('dbelow5year') ?? '';
+    isd2Controller.text = tprefs!.getString('d5-18year') ?? '';
+    isd3Controller.text = tprefs!.getString('d19-30year') ?? '';
+    isd4Controller.text = tprefs!.getString('dAbove30year') ?? '';
+    isd5Controller.text = tprefs!.getString('dNoAgeBar') ?? '';
     dnumberOfStudentsController.text =
         tprefs!.getString('dancestudentperbatch') ?? '';
     dclassDescriptionController.text =

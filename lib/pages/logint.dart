@@ -14,8 +14,9 @@ class LoginPage extends StatefulWidget {
   _LoginPageState createState() => _LoginPageState();
 }
 
+TextEditingController tusernameController = TextEditingController();
+
 class _LoginPageState extends State<LoginPage> {
-  TextEditingController usernameController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
   bool _obscureText = false;
@@ -40,7 +41,7 @@ class _LoginPageState extends State<LoginPage> {
 
   Future<void> _signIn() async {
     try {
-      String signInUsername = "T" + usernameController.text;
+      String signInUsername = "T" + tusernameController.text;
       String signInPassword = passwordController.text;
 
       String? email = await fetchUserEmailByUsername(signInUsername);
@@ -76,15 +77,15 @@ class _LoginPageState extends State<LoginPage> {
   Future<String?> fetchUserEmailByUsername(String username) async {
     try {
       CollectionReference usersCollection =
-          FirebaseFirestore.instance.collection('students_data');
+          FirebaseFirestore.instance.collection('teachers_data');
 
       QuerySnapshot querySnapshot = await usersCollection
-          .where('StudentUsername', isEqualTo: username)
+          .where('TeacherUsername', isEqualTo: username)
           .get();
 
       for (QueryDocumentSnapshot doc in querySnapshot.docs) {
-        if (doc['StudentUsername'] == username) {
-          return doc['email']; // Return the email when a match is found
+        if (doc['TeacherUsername'] == username) {
+          return doc['temail']; // Return the email when a match is found
         } else {
           return null;
         }
@@ -134,7 +135,7 @@ class _LoginPageState extends State<LoginPage> {
                 Container(
                   width: 330,
                   child: TextFormField(
-                      controller: usernameController,
+                      controller: tusernameController,
                       decoration: InputDecoration(
                           labelText: "Username",
                           labelStyle: GoogleFonts.baskervville(

@@ -25,11 +25,8 @@ TextEditingController isc5Controller = TextEditingController();
 TextEditingController isc6Controller = TextEditingController();
 TextEditingController isc7Controller = TextEditingController();
 TextEditingController isc8Controller = TextEditingController();
-TextEditingController cselectedCertificateController = TextEditingController();
-TextEditingController cselectedBatchController = TextEditingController();
 TextEditingController cselectedAverageResultController =
     TextEditingController();
-TextEditingController cselectedExamController = TextEditingController();
 
 bool isc1Selected = false;
 bool isc2Selected = false;
@@ -50,19 +47,9 @@ enum cCertificate { yes, no }
 enum cBatch { yes, no }
 
 class _CoachingFormState extends State<CoachingForm> {
-  // bool isAtLeastOneCheckboxSelected() {
-  //   return isc1Selected ||
-  //       isc2Selected ||
-  //       isc3Selected ||
-  //       isc4Selected ||
-  //       isc5Selected ||
-  //       isc6Selected ||
-  //       isc7Selected ||
-  //       isc8Selected;
-  // }
-
   @override
   Widget build(BuildContext context) {
+    SharedPreferencesManager.tsaveControllerValues();
     double fontSize = MediaQuery.of(context).size.width * 0.04;
     return Column(
       children: <Widget>[
@@ -423,8 +410,7 @@ class _CoachingFormState extends State<CoachingForm> {
               onChanged: (cCertificate? value) {
                 setState(() {
                   cselectedCertificate = value;
-                  cselectedCertificateController.text =
-                      cselectedCertificate.toString(); // Added line
+                  // Added line
                 });
               },
             ),
@@ -449,8 +435,7 @@ class _CoachingFormState extends State<CoachingForm> {
               onChanged: (cCertificate? value) {
                 setState(() {
                   cselectedCertificate = value;
-                  cselectedCertificateController.text =
-                      cselectedCertificate.toString(); // Added line
+                  // Added line
                 });
               },
             ),
@@ -495,8 +480,7 @@ class _CoachingFormState extends State<CoachingForm> {
               onChanged: (cBatch? value) {
                 setState(() {
                   cselectedBatch = value;
-                  cselectedBatchController.text =
-                      cselectedBatch.toString(); // Added line
+                  // Added line
                 });
               },
             ),
@@ -523,8 +507,7 @@ class _CoachingFormState extends State<CoachingForm> {
               onChanged: (cBatch? value) {
                 setState(() {
                   cselectedBatch = value;
-                  cselectedBatchController.text =
-                      cselectedBatch.toString(); // Added line
+                  // Added line
                 });
               },
             ),
@@ -623,6 +606,7 @@ class _CoachingFormState extends State<CoachingForm> {
         ),
       ],
     );
+    SharedPreferencesManager.tsaveControllerValues();
   }
 }
 
@@ -651,8 +635,8 @@ class SharedPreferencesManager {
     tprefs?.setString('others', isc8Controller.text);
     tprefs?.setString('subjectstaught', csubjectsController.text);
     tprefs?.setString('coachingdescription', cdescriptionController.text);
-    tprefs?.setString('coachingcerti', cselectedCertificateController.text);
-    tprefs?.setString('coachinggirlbatch', cselectedBatchController.text);
+    tprefs?.setString('coachingcerti', cselectedCertificate.toString());
+    tprefs?.setString('coachinggirlbatch', cselectedBatch.toString());
     tprefs?.setString(
         'coachingstudentperbatch', cstudentsPerBatchController.text);
     tprefs?.setString(
@@ -677,10 +661,13 @@ class SharedPreferencesManager {
     csubjectsController.text = tprefs?.getString('subjectstaught') ?? '';
     cdescriptionController.text =
         tprefs?.getString('coachingdescription') ?? '';
-    cselectedCertificateController.text =
-        tprefs?.getString('coachingcerti') ?? '';
-    cselectedBatchController.text =
-        tprefs?.getString('coachinggirlbatch') ?? '';
+    cselectedCertificate =
+        tprefs?.getString('coachingcerti') == 'cCertificate.yes'
+            ? cCertificate.yes
+            : cCertificate.no;
+    cselectedBatch = tprefs?.getString('coachinggirlbatch') == 'cBatch.yes'
+        ? cBatch.yes
+        : cBatch.no;
     cstudentsPerBatchController.text =
         tprefs?.getString('coachingstudentperbatch') ?? '';
     cselectedAverageResultController.text =

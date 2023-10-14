@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -15,11 +16,13 @@ class usernamet extends StatefulWidget {
   _usernametState createState() => _usernametState();
 }
 
+TextEditingController tusernameController = TextEditingController();
+TextEditingController tpasswordController = TextEditingController();
+
 class _usernametState extends State<usernamet> {
   final back = "assets/login.webp";
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  TextEditingController tusernameController = TextEditingController();
-  TextEditingController tpasswordController = TextEditingController();
+
   late String username;
 
   @override
@@ -58,88 +61,97 @@ class _usernametState extends State<usernamet> {
     setState(() {
       isUsernameAlreadyTaken = usernameExists;
     });
+    if (_formKey.currentState!.validate()) {
+      if (!usernameExists) {
+        UserCredential userCredential =
+            await FirebaseAuth.instance.createUserWithEmailAndPassword(
+          email: temailController.text,
+          password: tpasswordController.text,
+        );
+        // Username is unique, create it in Firestore
+        DocumentReference documentReference = FirebaseFirestore.instance
+            .collection("teachers_data")
+            .doc(username);
 
-    if (!usernameExists) {
-      // Username is unique, create it in Firestore
-      DocumentReference documentReference =
-          FirebaseFirestore.instance.collection("teachers_data").doc(username);
+        Map<String, dynamic> teachers = {
+          "TeacherUsername": username,
+          "Password": tpasswordController.text,
+          "Teacher_Name": tnameController.text + tlnameController.text,
+          "temail": temailController.text,
+          "T-BOD": tselectedDate.toString(),
+          "t-Gender": tselectedGender.toString(),
+          "Home-Addr": thomeAddressController.text,
+          "Home-city": tcityController.text,
+          "Home-pincode": tpincodeController.text,
+          "Class-name": tclassnameController.text,
+          "Class-type": tselectedclass.toString(),
+          "Class-Address": tclassAddressController.text,
+          "Class-city": tcity1Controller.text,
+          "Class-pincode": tpincode1Controller.text,
+          "Class2Address": tclass2AddressController.text,
+          "Class2city": tcity2Controller.text,
+          "Class2pincode": tpincode2Controller.text,
+          "Morning-Batch": morningStartController.text,
+          "Noon-Batch": afternoonStartController.text,
+          "Evening-Batch": eveningStartController.text,
+          "Night-Batch": nightStartController.text,
+          //dance
+          "danceType": danceTypeController.text,
+          "DBelow5year": isd1Selected,
+          "D5-18year": isd2Selected,
+          "D19-30year": isd3Selected,
+          "DAbove30year": isd4Selected,
+          "DNoAgeBar": isd5Selected,
+          'DnumberOfStudents': dnumberOfStudentsController.text,
+          'dclassDescription': dclassDescriptionController.text,
+          'dselectedCertificate': dselectedCertificate.toString(),
+          'dselectedExam': dselectedExam.toString(),
+          //coaching
+          "Cmedium": cmediumController.text,
+          "Cboard": cboardController.text,
+          "CPreschool": isc1Selected,
+          "C1-4": isc2Selected,
+          "C5-8": isc3Selected,
+          "C9-10": isc4Selected,
+          "C11-12(sci)": isc5Selected,
+          "C11-12(comm)": isc6Selected,
+          "C11-12(arts)": isc7Selected,
+          "Cothers": isc8Selected,
+          "CSubject": csubjectsController.text,
+          "CDescription": cdescriptionController.text,
+          "Cselectedcertificate": cselectedCertificate.toString(),
+          "Cselectedbatch": cselectedBatch.toString(),
+          "Cstudentperbatch": cstudentsPerBatchController.text,
+          "Cselectedavgresult": cselectedAverageResultController.text,
+          //karate
+          "karatetype": karateTypeController.text,
+          "kbelow5year": isk1Selected,
+          "k5-18year": isk2Selected,
+          "k19-30year": isk3Selected,
+          "above30year": isk4Selected,
+          "knoagebar": isk5Selected,
+          "knumberofstudent": knumberOfStudentsController.text,
+          "kclassdescription": kclassDescriptionController.text,
+          "kselectedcertificate": kselectedCertificate.toString(),
+          "kselectedExam": kselectedExam.toString(),
+          //painting
+          "paintingtype": paintingTypeController.text,
+          "pnumberofstudents": pnumberOfStudentsController.text,
+          "pclassdescription": pclassDescriptionController.text,
+          "pbelow5year": isp1Selected,
+          "p5-18year": isp2Selected,
+          "p19-30year": isp3Selected,
+          "pabove30year": isp4Selected,
+          "pnoagebar": isp5Selected,
+          "pselectedcertificate": pselectedCertificate.toString(),
+          "pselectedexam": pselectedExam.toString(),
+        };
 
-      Map<String, dynamic> teachers = {
-        "TeacherUsername": username,
-        "Teacher_Name": tnameController.text + tlnameController.text,
-        "T-BOD": tselectedDate.toString(),
-        "t-Gender": tselectedGender.toString(),
-        "Home-Addr": thomeAddressController.text,
-        "Home-city": tcityController.text,
-        "Home-pincode": tpincodeController.text,
-        "Class-name": tclassnameController.text,
-        "Class-type": tselectedclass.toString(),
-        "Class-Address": tclassAddressController.text,
-        "Class-city": tcity1Controller.text,
-        "Class-pincode": tpincode1Controller.text,
-        "Class2Address": tclass2AddressController.text,
-        "Class2city": tcity2Controller.text,
-        "Class2pincode": tpincode2Controller.text,
-        "Morning-Batch": morningStartController.text,
-        "Noon-Batch": afternoonStartController.text,
-        "Evening-Batch": eveningStartController.text,
-        "Night-Batch": nightStartController.text,
-        //dance
-        "danceType": danceTypeController.text,
-        "DBelow5year": isd1Selected,
-        "D5-18year": isd2Selected,
-        "D19-30year": isd3Selected,
-        "DAbove30year": isd4Selected,
-        "DNoAgeBar": isd5Selected,
-        'DnumberOfStudents': dnumberOfStudentsController.text,
-        'dclassDescription': dclassDescriptionController.text,
-        'dselectedCertificate': dselectedCertificateController.toString(),
-        'dselectedExam': dselectedExamController.toString(),
-        //coaching
-        "Cmedium": cmediumController.text,
-        "Cboard": cboardController.text,
-        "CPreschool": isc1Selected,
-        "C1-4": isc2Selected,
-        "C5-8": isc3Selected,
-        "C9-10": isc4Selected,
-        "C11-12(sci)": isc5Selected,
-        "C11-12(comm)": isc6Selected,
-        "C11-12(arts)": isc7Selected,
-        "Cothers": isc8Selected,
-        "CSubject": csubjectsController.text,
-        "CDescription": cdescriptionController.text,
-        "Cselectedcertificate": cselectedCertificateController.toString(),
-        "Cselectedbatch": cselectedBatchController.toString(),
-        "Cstudentperbatch": cstudentsPerBatchController.text,
-        "Cselectedavgresult": cselectedAverageResultController.text,
-        //karate
-        "karatetype": karateTypeController.text,
-        "kbelow5year": isk1Selected,
-        "k5-18year": isk2Selected,
-        "k19-30year": isk3Selected,
-        "above30year": isk4Selected,
-        "knoagebar": isk5Selected,
-        "knumberofstudent": knumberOfStudentsController.text,
-        "kclassdescription": kclassDescriptionController.text,
-        "kselectedcertificate": kselectedCertificateController.text,
-        "kselectedExam": kselectedExamController.text,
-        //painting
-        "paintingtype": paintingTypeController.text,
-        "pnumberofstudents": pnumberOfStudentsController.text,
-        "pclassdescription": pclassDescriptionController.text,
-        "pbelow5year": isp1Selected,
-        "p5-18year": isp2Selected,
-        "p19-30year": isp3Selected,
-        "pabove30year": isp4Selected,
-        "pnoagebar": isp5Selected,
-        "pselectedcertificate": pselectedCertificateController.text,
-        "pselectedexam": pselectedExamController.text,
-      };
+        await documentReference.set(teachers);
+        print("$username created");
 
-      await documentReference.set(teachers);
-      print("$username created");
-
-      Navigator.pushNamed(context, MyRoutes.homeRoute);
+        Navigator.pushReplacementNamed(context, MyRoutes.homeRoute);
+      }
     }
   }
 
@@ -271,7 +283,7 @@ class _usernametState extends State<usernamet> {
                         validator: (value) {
                           if (value == null || value.isEmpty) {
                             return 'Please enter a password';
-                          } else if (!isPasswordValid(value)) {
+                          } else if (isPasswordValid(value)) {
                             return 'Password must be at least 8 characters long \n and contain at least one letter and one number';
                           }
                           return null; // Return null if the input is valid
@@ -313,12 +325,38 @@ class _usernametState extends State<usernamet> {
 }
 
 bool isPasswordValid(String password) {
-  // Define a regular expression pattern for password validation
-  // Password must contain at least one letter, one number, and be at least 8 characters long.
-  final RegExp passwordRegex = RegExp(r'^(?=.[A-Za-z])(?=.\d).{8,}$');
+  // Minimum length of 8 characters
+  if (password.length < 8) {
+    return false;
+  }
 
-  // Use the RegExp's 'hasMatch' method to check if the password is valid
-  return passwordRegex.hasMatch(password);
+  // At least one uppercase letter
+  if (!password.contains(RegExp(r'[A-Z]'))) {
+    return false;
+  }
+
+  // At least one lowercase letter
+  if (!password.contains(RegExp(r'[a-z]'))) {
+    return false;
+  }
+
+  // At least one digit
+  if (!password.contains(RegExp(r'[0-9]'))) {
+    return false;
+  }
+
+  // At least one special character (e.g., !@#$%^&*)
+  if (!password.contains(RegExp(r'[!@#\$%^&*]'))) {
+    return false;
+  }
+
+  // No spaces
+  if (password.contains(RegExp(r'\s'))) {
+    return false;
+  }
+
+  // If all checks pass, the password is valid
+  return true;
 }
 
 class SharedPreferencesManager {
@@ -398,10 +436,13 @@ class SharedPreferencesManager {
     csubjectsController.text = tprefs?.getString('subjectstaught') ?? '';
     cdescriptionController.text =
         tprefs?.getString('coachingdescription') ?? '';
-    cselectedCertificateController.text =
-        tprefs?.getString('coachingcerti') ?? '';
-    cselectedBatchController.text =
-        tprefs?.getString('coachinggirlbatch') ?? '';
+    cselectedCertificate =
+        tprefs?.getString('coachingcerti') == 'cCertificate.yes'
+            ? cCertificate.yes
+            : cCertificate.no;
+    cselectedBatch = tprefs?.getString('coachinggirlbatch') == 'cBatch.yes'
+        ? cBatch.yes
+        : cBatch.no;
     cstudentsPerBatchController.text =
         tprefs?.getString('coachingstudentperbatch') ?? '';
     cselectedAverageResultController.text =

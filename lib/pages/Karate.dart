@@ -20,8 +20,6 @@ TextEditingController isk2Controller = TextEditingController();
 TextEditingController isk3Controller = TextEditingController();
 TextEditingController isk4Controller = TextEditingController();
 TextEditingController isk5Controller = TextEditingController();
-TextEditingController kselectedCertificateController = TextEditingController();
-TextEditingController kselectedExamController = TextEditingController();
 
 bool isk1Selected = false;
 bool isk2Selected = false;
@@ -35,6 +33,7 @@ kExam? kselectedExam = kExam.yes;
 class _KarateState extends State<Karate> {
   @override
   Widget build(BuildContext context) {
+    SharedPreferencesManager.tsaveControllerValues();
     double fontSize = MediaQuery.of(context).size.width * 0.04;
 
     return Column(
@@ -303,8 +302,6 @@ class _KarateState extends State<Karate> {
               onChanged: (kCertificate? value) {
                 setState(() {
                   kselectedCertificate = value;
-                  kselectedCertificateController.text =
-                      kselectedCertificate.toString();
                 });
               },
             ),
@@ -329,8 +326,6 @@ class _KarateState extends State<Karate> {
               onChanged: (kCertificate? value) {
                 setState(() {
                   kselectedCertificate = value;
-                  kselectedCertificateController.text =
-                      kselectedCertificate.toString();
                 });
               },
             ),
@@ -377,7 +372,6 @@ class _KarateState extends State<Karate> {
               onChanged: (kExam? value) {
                 setState(() {
                   kselectedExam = value;
-                  kselectedExamController.text = kselectedExam.toString();
                 });
               },
             ),
@@ -404,7 +398,6 @@ class _KarateState extends State<Karate> {
               onChanged: (kExam? value) {
                 setState(() {
                   kselectedExam = value;
-                  kselectedExamController.text = kselectedExam.toString();
                 });
               },
             ),
@@ -428,6 +421,7 @@ class _KarateState extends State<Karate> {
         ),
       ],
     );
+    SharedPreferencesManager.tsaveControllerValues();
   }
 }
 
@@ -445,16 +439,15 @@ class SharedPreferencesManager {
       await init();
     }
     tprefs!.setString('karateType', karateTypeController.text);
-    tprefs!.setString('Below5year', isk1Controller.text);
-    tprefs!.setString('5-18year', isk2Controller.text);
-    tprefs!.setString('19-30year', isk3Controller.text);
-    tprefs!.setString('Above30years', isk4Controller.text);
-    tprefs!.setString('NoAgeBar', isk5Controller.text);
+    tprefs!.setString('kBelow5year', isk1Controller.text);
+    tprefs!.setString('k5-18year', isk2Controller.text);
+    tprefs!.setString('k19-30year', isk3Controller.text);
+    tprefs!.setString('kAbove30years', isk4Controller.text);
+    tprefs!.setString('kNoAgeBar', isk5Controller.text);
     tprefs!.setString('knumberOfStudents', knumberOfStudentsController.text);
     tprefs!.setString('kclassDescription', kclassDescriptionController.text);
-    tprefs!.setString(
-        'kselectedCertificate', kselectedCertificateController.toString());
-    tprefs!.setString('kselectedExam', kselectedExamController.toString());
+    tprefs!.setString('karatecerti', kselectedCertificate.toString());
+    tprefs!.setString('kExam', kselectedExam.toString());
   }
 
   static Future<void> tgetControllerValues() async {
@@ -462,22 +455,20 @@ class SharedPreferencesManager {
       await init();
     }
     karateTypeController.text = tprefs!.getString('karateType') ?? '';
-    isk1Controller.text = tprefs!.getString('Below5year') ?? '';
-    isk2Controller.text = tprefs!.getString('5-18year') ?? '';
-    isk3Controller.text = tprefs!.getString('19-30year') ?? '';
-    isk4Controller.text = tprefs!.getString('Above30years') ?? '';
-    isk5Controller.text = tprefs!.getString('NoAgeBar') ?? '';
+    isk1Controller.text = tprefs!.getString('kBelow5year') ?? '';
+    isk2Controller.text = tprefs!.getString('k5-18year') ?? '';
+    isk3Controller.text = tprefs!.getString('k19-30year') ?? '';
+    isk4Controller.text = tprefs!.getString('kAbove30years') ?? '';
+    isk5Controller.text = tprefs!.getString('kNoAgeBar') ?? '';
     knumberOfStudentsController.text =
         tprefs!.getString('knumberOfStudents') ?? '';
     kclassDescriptionController.text =
         tprefs!.getString('kclassDescription') ?? '';
-    kselectedCertificateController.text =
-        (tprefs!.getString('kselectedCertificate') == 'kCertificate.yes'
+    kselectedCertificate =
+        tprefs!.getString('karatecerti') == 'kCertificate.yes'
             ? kCertificate.yes
-            : kCertificate.no) as String;
-    kselectedExamController.text =
-        (tprefs!.getString('kselectedExam') == 'kExam.yes'
-            ? kExam.yes
-            : kExam.no) as String;
+            : kCertificate.no;
+    kselectedExam =
+        tprefs!.getString('kExam') == 'kExam.yes' ? kExam.yes : kExam.no;
   }
 }
