@@ -1,34 +1,46 @@
 import 'package:animated_splash_screen/animated_splash_screen.dart';
+import 'package:classfindr/details/Coachingpage.dart';
+import 'package:classfindr/details/Dancepage.dart';
+import 'package:classfindr/details/Karatepage.dart';
+import 'package:classfindr/details/Paintingpage.dart';
 import 'package:classfindr/firebase_options.dart';
 import 'package:classfindr/pages/Karate.dart';
+import 'package:classfindr/pages/adminhome.dart';
 import 'package:classfindr/pages/coaching.dart';
 import 'package:classfindr/pages/dance.dart';
+import 'package:classfindr/pages/logina.dart';
+import 'package:classfindr/pages/logins.dart';
+import 'package:classfindr/pages/logint.dart';
 import 'package:classfindr/pages/membership.dart';
 import 'package:classfindr/pages/otpgenerator.dart';
 import 'package:classfindr/pages/otpgenerator2.dart';
 import 'package:classfindr/pages/painting.dart';
+import 'package:classfindr/pages/profile.dart';
 import 'package:classfindr/pages/register.dart';
 import 'package:classfindr/pages/student.dart';
 import 'package:classfindr/pages/teacher.dart';
 import 'package:classfindr/pages/username.dart';
+import 'package:classfindr/pages/adminhome.dart';
 import 'package:classfindr/pages/usernamet.dart';
 import 'package:classfindr/pages/welcome.dart';
+import 'package:classfindr/utils/LoginAs.dart';
 import 'package:classfindr/utils/forgotpwdmail.dart';
 import 'package:classfindr/utils/forgotpwdno.dart';
 import 'package:classfindr/utils/routes.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:sizer/sizer.dart';
 import 'constants.dart';
-import 'pages/login.dart';
 import 'pages/home.dart';
 import 'package:page_transition/page_transition.dart';
-
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(MyApp());
+  Get.testMode = true;
 }
 
 class MyApp extends StatelessWidget {
@@ -75,21 +87,30 @@ class MyApp extends StatelessWidget {
         ),
         routes: {
           MyRoutes.homeRoute: (context) => Homepage(),
-          MyRoutes.loginRoute: (context) => LoginPage(),
+          MyRoutes.loginaRoute: (context) => ALoginPage(),
+          MyRoutes.loginasRoute: (context) => LoginAsPage(),
+          MyRoutes.loginsRoute: (context) => LoginPage1(),
+          MyRoutes.logintRoute: (context) => LoginPage(),
           MyRoutes.registerRoute: (context) => RegisterPage(),
           MyRoutes.teacherRoute: (context) => TeacherPage(),
           MyRoutes.studentRoute: (context) => StudentPage(),
-          MyRoutes.danceRoute : (context) => Dance(),
-          MyRoutes.coachingRoute:(context) => CoachingForm(),
-          MyRoutes.karateRoute : (context) => Karate(),
-          MyRoutes.paintingRoute : (context) => Painting(),
-          MyRoutes.membershipRoute : (context) => membership(),
-          MyRoutes.otpgeneratorRoute2 : (context) => Home(),
-          MyRoutes.usernameRoute : (context) => UsernamePage(),
-          MyRoutes.mailRoute : (context) => forgotmail(),
-          MyRoutes.usernametRoute : (context) => usernamet(),
-          MyRoutes.otpgeneratorRoute : (context) => Home1(),
-          MyRoutes.noRoute : (context) => forgotno(),
+          MyRoutes.danceRoute: (context) => Dance(),
+          MyRoutes.coachingRoute: (context) => CoachingForm(),
+          MyRoutes.karateRoute: (context) => Karate(),
+          MyRoutes.paintingRoute: (context) => Painting(),
+          MyRoutes.membershipRoute: (context) => membership(),
+          MyRoutes.otpgeneratorRoute2: (context) => Home(),
+          MyRoutes.usernameRoute: (context) => UsernamePage(),
+          MyRoutes.mailRoute: (context) => forgotmail(),
+          MyRoutes.usernametRoute: (context) => usernamet(),
+          MyRoutes.otpgeneratorRoute: (context) => Home1(),
+          MyRoutes.noRoute: (context) => ForgotNo(),
+          MyRoutes.profileRoute: (context) => ProfilePage(),
+          MyRoutes.coachingpg: (context) => Coachingpage(),
+          MyRoutes.danceRoute: (context) => Dancepage(),
+          MyRoutes.karateRoute: (context) => Karatepage(),
+          MyRoutes.paintingpg: (context) => Paintingpage(),
+          MyRoutes.adminroute: (context) => AdminPage(),
         },
       );
     });
