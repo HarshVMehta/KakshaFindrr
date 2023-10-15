@@ -1,16 +1,17 @@
-
-import 'package:classfindr/pages/profile.dart';
-import 'package:classfindr/pages/student.dart';
+import 'dart:io';
+import 'package:classfindr/pages/logins.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:line_awesome_flutter/line_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sizer/sizer.dart';
-
+import 'package:google_fonts/google_fonts.dart';
 import '../utils/routes.dart';
-import 'logins.dart';
+import 'package:classfindr/pages/username.dart';
+import 'package:classfindr/pages/logins.dart';
+import 'package:classfindr/pages/student.dart';
 
 class SPersonalDetails extends StatefulWidget {
   @override
@@ -26,7 +27,7 @@ class _SPersonalDetailsState extends State<SPersonalDetails> {
     fetchUserProfileData();
   }
   late User _user;
-
+  bool isDark=false;
   Future<void> fetchUserProfileData() async {
     User? currentUser = FirebaseAuth.instance.currentUser;
     if (currentUser != null) {
@@ -43,13 +44,15 @@ class _SPersonalDetailsState extends State<SPersonalDetails> {
         var userSnapshot = querySnapshot.docs.first;
         nameController.text = userSnapshot['name'] ?? 'N/A';
         lnameController.text = userSnapshot['lname'] ?? 'N/A';
-        // _dateOfBirth = userSnapshot['date_of_birth'] ?? 'N/A';
+
         emailController.text = userSnapshot['email'] ??
             'N/A'; // Replace 'email' with the actual field name in Firestore
         phoneController.text = userSnapshot['phone'] ??
             'N/A'; // Replace 'phone_number' with the actual field name in Firestore
         addressController.text = userSnapshot['address'] ??
             'N/A'; // Replace 'address' with the actual field name in Firestore
+
+
         // _profileImageUrl = userSnapshot['profileImageUrl'] ?? '';*/
 
         setState(() {
@@ -68,186 +71,172 @@ class _SPersonalDetailsState extends State<SPersonalDetails> {
       final ThemeData themeData = ThemeData(
           useMaterial3: true,
           brightness: isDark ? Brightness.dark : Brightness.light);
-      double fontSize = MediaQuery.of(context).size.width * 0.04; return MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: themeData,
-        home: Scaffold(
-          appBar: AppBar(
-            backgroundColor: Color(0xFF9966CC),
-            leading: IconButton(
-              onPressed: () {},
-              icon: const Icon(LineAwesomeIcons.angle_left,color: Colors.white),
-            ),
-            title: Text(
-              "Profile",
-              style: GoogleFonts.baskervville(
-                textStyle: TextStyle(
-                  color: Colors.white,
-                  fontSize: fontSize * 1.4,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-            actions: [
-              IconButton(
-                isSelected: isDark,
+      double fontSize = MediaQuery
+          .of(context)
+          .size
+          .width * 0.04;
+      return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: themeData,
+          home: Scaffold(
+            appBar: AppBar(
+              backgroundColor: Color(0xFF9966CC),
+              leading: IconButton(
                 onPressed: () {
-                  setState(() {
-                    isDark = !isDark;
-                  });
+                  Navigator.pushNamed(context, MyRoutes.profileRoute);
                 },
                 icon: const Icon(
-                    Icons.wb_sunny_outlined,color: Colors.white),
-                selectedIcon: const Icon(
-                    Icons.brightness_2_outlined,color: Colors.white),
+                    LineAwesomeIcons.angle_left, color: Colors.white),
               ),
-            ],
-          ),
-          body: Container(
-            child: Form(
-              child: Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 0.5.h,
-                            horizontal: 0.h,
-                          ),
-                        ),
-                        Center(
-                          child:Text(
-                            "Student-${lusernameController.text}",
-                            style: GoogleFonts.baskervville(
-                                textStyle: TextStyle(
-                                    color: isDark ? Color(0xFFe0aaff) : Color(0xFF6F35A5),
-                                    fontSize: 25,
-                                    fontWeight: FontWeight.bold)
-                            ),
-                          ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 0.5.h,
-                            horizontal: 0.h,
-                          ),
-                        ),
-                        Text(
-                          "Phone: ${phoneController.text}",
-                          style: TextStyle(fontSize: 20),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 0.5.h,
-                            horizontal: 0.h,
-                          ),
-                        ),
-                        Text(
-                          "Email: ${emailController.text}",
-                          style: TextStyle(fontSize: 20),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 0.5.h,
-                            horizontal: 0.h,
-                          ),
-                        ),
-                        Text(
-                          "Address: ${addressController.text}",
-                          style: TextStyle(fontSize: 20),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 0.5.h,
-                            horizontal: 0.h,
-                          ),
-                        ),
-                        Text(
-                          "Gender: ${selectedGender == Gender.male ? 'Male' : 'Female'}",
-                          style: TextStyle(fontSize: 20),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 0.5.h,
-                            horizontal: 0.h,
-                          ),
-                        ),
-                        Text(
-                          "Birth Date: ${selectedDate.toString()}",
-                          style: TextStyle(fontSize: 20),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 0.5.h,
-                            horizontal: 0.h,
-                          ),
-                        ),
-                        Text(
-                          "City: ${selectedCity ?? 'N/A'}",
-                          style: TextStyle(fontSize: 20),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: 0.5.h,
-                            horizontal: 0.h,
-                          ),
-                        ),
-                        Text(
-                          "Pincode: ${enteredPincode ?? 'N/A'}",
-                          style: TextStyle(fontSize: 20),
-                        ),
-                      ],
-                    ),
+              title: Text(
+                "Personal Details",
+                style: GoogleFonts.baskervville(
+                  textStyle: TextStyle(
+                    color: Colors.white,
+                    fontSize: fontSize * 1.4,
+                    fontWeight: FontWeight.bold,
                   ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      vertical: 3.h,
-                      horizontal: 0.h,
-                    ),
-                  ),
-                  BottomNavigationBar(
-                    currentIndex: _currentIndex,
-                    onTap: (index) {
-                      setState(() {
-                        _currentIndex = index;
-                      });
-                      if (index == 0) {
-                        Navigator.pushReplacementNamed(
-                            context, MyRoutes.homeRoute);
-                      } else if (index == 1) {
-                        Navigator.pushNamed(context, MyRoutes.membershipRoute);
-                      } else if (index == 2) {
-                        Navigator.pushNamed(context, MyRoutes.profileRoute);
-                      }
-                    },
-                    items: [
-                      BottomNavigationBarItem(
-                        icon: Icon(Icons.home),
-                        label: 'Home',
-                      ),
-                      BottomNavigationBarItem(
-                        icon: Icon(Icons.card_giftcard),
-                        label: 'Membership',
-                      ),
-                      BottomNavigationBarItem(
-                        icon: Icon(Icons.person),
-                        label: 'Profile',
-                      ),
-                    ],
-                  ),
-                ],
+                ),
               ),
+              actions: [
+                IconButton(
+                  isSelected: isDark,
+                  onPressed: () {
+                    setState(() {
+                      isDark = !isDark;
+                    });
+                  },
+                  icon: const Icon(
+                      Icons.wb_sunny_outlined, color: Colors.white),
+                  selectedIcon: const Icon(
+                      Icons.brightness_2_outlined, color: Colors.white),
+                ),
+              ],
             ),
-          ),
-        ),
 
+            body: Stack(
+              children: [
+                Opacity(
+                opacity: 0.7,              // Background Image
+              child :Image.asset(
+              'assets/bg.jpg', // Replace with the path to your image asset
+              fit: BoxFit.cover,
+              width: double.infinity,
+              height: double.infinity,
+            ),
+                ),
+            ListView(
+              padding: EdgeInsets.all(16.0),
+              children: [
+                Center(
+
+                    child: Text(
+                      "${nameController.text + " " + lnameController.text}",
+                      style: TextStyle(
+                        fontSize: 25,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: 1.5.h,
+                    horizontal: 0.h,
+                  ),
+                ),
+
+                Card(
+                  color: isDark ?  Colors.black.withOpacity(0.4):Color(0xFFF1E6FF),
+                  child: ListTile(
+                    title: Text("Phone: ${phoneController.text}"),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: 0.7.h,
+                    horizontal: 0.h,
+                  ),
+                ),
+
+                Card(
+                  color: isDark ?  Color(0xFFe0aaff).withOpacity(0.5):Color(0xFFF1E6FF),
+                  child: ListTile(
+                    title: Text("Email: ${emailController.text}"),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: 0.7.h,
+                    horizontal: 0.h,
+                  ),
+                ),
+                Card(
+                  color: isDark ?  Color(0xFFe0aaff).withOpacity(0.5):Color(0xFFF1E6FF),
+                  child: ListTile(
+                    title: Text("Address: ${addressController.text}"),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: 0.7.h,
+                    horizontal: 0.h,
+                  ),
+                ),
+                Card(
+                  color: isDark ?  Color(0xFFe0aaff).withOpacity(0.5):Color(0xFFF1E6FF),
+                  child: ListTile(
+                    title: Text(
+                      "Gender: ${selectedGender == Gender.male
+                          ? 'Male'
+                          : 'Female'}",
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: 0.7.h,
+                    horizontal: 0.h,
+                  ),
+                ),
+                Card(
+                  color: isDark ?  Color(0xFFe0aaff).withOpacity(0.5):Color(0xFFF1E6FF),
+                  child: ListTile(
+                    title: Text("Birth Date: ${selectedDate.toString()}"),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: 0.7.h,
+                    horizontal: 0.h,
+                  ),
+                ),
+                Card(
+                  color: isDark ?  Color(0xFFe0aaff).withOpacity(0.5):Color(0xFFF1E6FF),
+                  child: ListTile(
+                    title: Text("City: ${selectedCity ?? 'N/A'}"),
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: 0.7.h,
+                    horizontal: 0.h,
+                  ),
+                ),
+                Card(
+                  color: isDark ?  Color(0xFFe0aaff).withOpacity(0.5):Color(0xFFF1E6FF),
+                  child: ListTile(
+                    title: Text("Pincode: ${enteredPincode ?? 'N/A'}"),
+                  ),
+                ),
+              ],
+            ),
+          ])
+      )
       );
     });
   }
-}
+  }
 
 class SharedPreferencesManager {
   static SharedPreferences? _prefs;
