@@ -10,15 +10,15 @@ class Homepage extends StatefulWidget {
 }
 
 class _HomepageState extends State<Homepage> {
+  bool isDark = false;
   final List<String> _allClasses = [
     "Coaching Class",
     "Dance Class",
     "Painting Class",
     "Karate Class",
   ];
-
+  final coaching = "assets/coaching.png";
   List<String> _filteredClasses = [];
-  TextEditingController _searchController = TextEditingController();
   int _currentIndex = 0;
 
   @override
@@ -44,199 +44,546 @@ class _HomepageState extends State<Homepage> {
       _filteredClasses = results;
     });
   }
+  void _navigateToClassDetailPage(String selectedClass) {
+    if (selectedClass.toLowerCase() == "coaching class") {
+      Navigator.pushNamed(context, MyRoutes.coachingpg);
+    } else if (selectedClass.toLowerCase() == "dance class") {
+      Navigator.pushNamed(context, MyRoutes.coachingpg);
+    } else if (selectedClass.toLowerCase() == "painting class") {
+      Navigator.pushNamed(context, MyRoutes.coachingpg);
+    } else if (selectedClass.toLowerCase() == "karate class") {
+      Navigator.pushNamed(context, MyRoutes.coachingpg);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
-      return Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.black,
-          title: Text(
-            "Home",
-            style: GoogleFonts.notoSerif(
-              textStyle: TextStyle(
-                color: Colors.white,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ),
-        body: ListView(
-          children: [
-            Padding(
-              padding: EdgeInsets.symmetric(
-                vertical: 2.h,
-                horizontal: 0.h,
-              ),
-            ),
-
-            CarouselSlider(
-              items: [
-
-                //1st Image of Slider
-                Container(
-                  margin: EdgeInsets.all(6.0),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8.0),
-                    image: DecorationImage(
-                      image: NetworkImage(
-                          "https://images.indianexpress.com/2016/06/private-coaching-kota1200.jpg"),
-                      fit: BoxFit.cover,
+      final ThemeData themeData = ThemeData(
+          useMaterial3: true,
+          brightness: isDark ? Brightness.dark : Brightness.light);
+      double fontSize = MediaQuery
+          .of(context)
+          .size
+          .width * 0.05;
+      return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: themeData,
+          home: Scaffold(
+              appBar: AppBar(
+                backgroundColor: Color(0xFF7b2cbf),
+                title: Text(
+                  "Home",
+                  style: GoogleFonts.notoSerif(
+                    textStyle: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
-
-                //2nd Image of Slider
-                Container(
-                  margin: EdgeInsets.all(6.0),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8.0),
-                    image: DecorationImage(
-                      image: NetworkImage(
-                          "https://media.timeout.com/images/103592433/image.jpg"),
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-
-                //3rd Image of Slider
-                Container(
-                  margin: EdgeInsets.all(6.0),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8.0),
-                    image: DecorationImage(
-                      image: NetworkImage(
-                          "https://i.pinimg.com/originals/c5/f9/6e/c5f96ee25e8a72d28f1ccb122229fc1b.jpg"),
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-
-                //4th Image of Slider
-                Container(
-                  margin: EdgeInsets.all(6.0),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8.0),
-                    image: DecorationImage(
-                      image: NetworkImage(
-                          "https://i.ytimg.com/vi/800P5u2OwBU/maxresdefault.jpg"),
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-              ],
-
-              //Slider Container properties
-              options: CarouselOptions(
-                height: 300.0,
-                enlargeCenterPage: true,
-                autoPlay: true,
-                aspectRatio: 15 / 9,
-                autoPlayCurve: Curves.fastOutSlowIn,
-                enableInfiniteScroll: true,
-                autoPlayAnimationDuration: Duration(milliseconds: 800),
-                viewportFraction: 0.8,
               ),
-            ),
-
-            Padding(
-              padding: EdgeInsets.symmetric(
-                vertical: 2.h,
-                horizontal: 2.h,
-              ),
-            ),
-            Column(
-              children: [
-                Container(
-                  width: 330,
-                  child: TextFormField(
-                    controller: _searchController,
-                    onChanged: _runFilter, // Call the filter function on text change
-                    decoration: InputDecoration(
-                      hintText: "eg: Painting Class",
-                      labelStyle: GoogleFonts.baskervville(
-                        color: Colors.black54,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 20,
+              body: Container(
+                  child: SingleChildScrollView(
+                    child: Form(
+                      child: Column(
+                        children: [
+                      Padding(
+                      padding: EdgeInsets.symmetric(
+                      vertical: 1.h,
+                        horizontal: 0.h,
                       ),
-                      prefixIcon: Icon(
-                        Icons.search,
-                        color: Color(0xFF6910a8),
+                    ),
+                    Container(
+                      child: SearchAnchor(
+                        builder: (BuildContext context,
+                            SearchController controller) {
+                          return SearchBar(
+                            controller: controller,
+                            padding: const MaterialStatePropertyAll<
+                                EdgeInsets>(
+                                EdgeInsets.symmetric(
+                                    horizontal: 16.0)),
+                            onTap: () {
+                              controller.openView();
+                            },
+                            onChanged: (_) {
+                              controller.openView();
+                            },
+                            leading: const Icon(Icons.search),
+                            trailing: <Widget>[
+                              Tooltip(
+                                message: 'Change brightness mode',
+                                child: IconButton(
+                                  isSelected: isDark,
+                                  onPressed: () {
+                                    setState(() {
+                                      isDark = !isDark;
+                                    });
+                                  },
+                                  icon: const Icon(
+                                      Icons.wb_sunny_outlined),
+                                  selectedIcon: const Icon(
+                                      Icons.brightness_2_outlined),
+                                ),
+                              )
+                            ],
+                          );
+                        },
+                        suggestionsBuilder: (BuildContext context,
+                            SearchController controller) {
+                          return _allClasses.map((String className) {
+                            return ListTile(
+                              leading: Icon(Icons.search),
+                              title: Text(className),
+                              onTap: () {
+                                setState(() {
+                                  controller.closeView(className);
+                                });
+                                _navigateToClassDetailPage(className);
+                              },
+                            );
+                          }).toList();
+                        },
                       ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(40),
-                        borderSide: BorderSide(
-                          width: 1,
-                          color: Color(0xFF6910a8),
+                    ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                              vertical: 1.h,
+                              horizontal: 0.h,
+                            ),
+                          ),
+                    Row(
+                      children:[
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 0.h,
+                            horizontal: 0.5.h,
+                          ),
                         ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(40),
-                        borderSide: BorderSide(
-                          width: 2,
-                          color: Color(0xFF6910a8),
+                        Card(
+                          elevation: 10, // Control the shadow depth
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0), // Adjust the radius value to control the curve
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(9.0), // Match the shape with the Card's shape
+                                child: Container(
+                                  width: 100,
+                                  height: 120,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: Color(0xFF6F35A5), // Border color
+                                      width: 2.0, // Border width
+                                    ),),
+                                  child: Image.asset(
+                                    'assets/coaching.png', // Replace with your image asset path
+                                    fit: BoxFit.cover, // This property ensures the image covers the square
+                                  ),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8.0), // Add padding to the text
+                                child: Text(
+                                  'Coaching', // Replace with your desired text
+                                  style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 0.h,
+                            horizontal: 0.5.h,
+                          ),
+                        ),
+                        Card(
+                          elevation: 10, // Control the shadow depth
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0), // Adjust the radius value to control the curve
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(9.0), // Match the shape with the Card's shape
+                                child: Container(
+                                  width: 100,
+                                  height: 120,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: Color(0xFF6F35A5), // Border color
+                                      width: 2.0, // Border width
+                                    ),),
+                                  child: Image.asset(
+                                    'assets/dance1.png', // Replace with your image asset path
+                                    fit: BoxFit.cover, // This property ensures the image covers the square
+                                  ),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8.0), // Add padding to the text
+                                child: Text(
+                                  'Dance', // Replace with your desired text
+                                  style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 2.h,
+                            horizontal: 0.5.h,
+                          ),
+                        ),
+                        Card(
+                          elevation: 10, // Control the shadow depth
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0), // Adjust the radius value to control the curve
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(9.0), // Match the shape with the Card's shape
+                                child: Container(
+                                  width: 100,
+                                  height: 120,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: Color(0xFF6F35A5), // Border color
+                                      width: 2.0, // Border width
+                                    ),),
+                                  child: Image.asset(
+                                    'assets/painting.jpg', // Replace with your image asset path
+                                    fit: BoxFit.cover, // This property ensures the image covers the square
+                                  ),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8.0), // Add padding to the text
+                                child: Text(
+                                  'Painting', // Replace with your desired text
+                                  style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 1.5.h,
+                        horizontal: 0.h,
                       ),
                     ),
+                    Row(
+                      children:[
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 0.h,
+                            horizontal: 0.5.h,
+                          ),
+                        ),
+                        Card(
+                          elevation: 10, // Control the shadow depth
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0), // Adjust the radius value to control the curve
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(9.0), // Match the shape with the Card's shape
+                                child: Container(
+                                  width: 100,
+                                  height: 120,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: Color(0xFF6F35A5), // Border color
+                                      width: 2.0, // Border width
+                                    ),),
+                                  child: Image.asset(
+                                    'assets/karate.png', // Replace with your image asset path
+                                    fit: BoxFit.cover, // This property ensures the image covers the square
+                                  ),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8.0), // Add padding to the text
+                                child: Text(
+                                  'Karate', // Replace with your desired text
+                                  style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 0.h,
+                            horizontal: 0.5.h,
+                          ),
+                        ),
+                        Card(
+                          elevation: 10, // Control the shadow depth
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0), // Adjust the radius value to control the curve
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(9.0), // Match the shape with the Card's shape
+                                child: Container(
+                                  width: 100,
+                                  height: 120,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: Color(0xFF6F35A5), // Border color
+                                      width: 2.0, // Border width
+                                    ),),
+                                  child: Image.asset(
+                                    'assets/singing.png', // Replace with your image asset path
+                                    fit: BoxFit.cover, // This property ensures the image covers the square
+                                  ),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8.0), // Add padding to the text
+                                child: Text(
+                                  'Singing', // Replace with your desired text
+                                  style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 2.h,
+                            horizontal: 0.5.h,
+                          ),
+                        ),
+                        Card(
+                          elevation: 10, // Control the shadow depth
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0), // Adjust the radius value to control the curve
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(9.0), // Match the shape with the Card's shape
+                                child: Container(
+                                  width: 100,
+                                  height: 120,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: Color(0xFF6F35A5), // Border color
+                                      width: 2.0, // Border width
+                                    ),),
+                                  child: Image.asset(
+                                    'assets/sports.png', // Replace with your image asset path
+                                    fit: BoxFit.cover, // This property ensures the image covers the square
+                                  ),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8.0), // Add padding to the text
+                                child: Text(
+                                  'Outdoor Games', // Replace with your desired text
+                                  style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 1.5.h,
+                        horizontal: 0.h,
+                      ),
+                    ),
+                    Row(
+                      children:[
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 0.h,
+                            horizontal: 0.5.h,
+                          ),
+                        ),
+
+                        Card(
+                          elevation: 10, // Control the shadow depth
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0), // Adjust the radius value to control the curve
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(9.0), // Match the shape with the Card's shape
+                                child: Container(
+                                  width: 100,
+                                  height: 120,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: Color(0xFF6F35A5), // Border color
+                                      width: 2.0, // Border width
+                                    ),),
+                                  child: Image.asset(
+                                    'assets/sportsin.png', // Replace with your image asset path
+                                    fit: BoxFit.cover, // This property ensures the image covers the square
+                                  ),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8.0), // Add padding to the text
+                                child: Text(
+                                  'Indoor Games', // Replace with your desired text
+                                  style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Card(
+                          elevation: 10, // Control the shadow depth
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0), // Adjust the radius value to control the curve
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(9.0), // Match the shape with the Card's shape
+                                child: Container(
+                                  width: 100,
+                                  height: 120,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: Color(0xFF6F35A5), // Border color
+                                      width: 2.0, // Border width
+                                    ),),
+                                  child: Image.asset(
+                                    'assets/cooking.png', // Replace with your image asset path
+                                    fit: BoxFit.cover, // This property ensures the image covers the square
+                                  ),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8.0), // Add padding to the text
+                                child: Text(
+                                  'Cooking', // Replace with your desired text
+                                  style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 0.h,
+                            horizontal: 0.5.h,
+                          ),
+                        ),
+                        Card(
+                          elevation: 10, // Control the shadow depth
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10.0), // Adjust the radius value to control the curve
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(9.0), // Match the shape with the Card's shape
+                                child: Container(
+                                  width: 100,
+                                  height: 120,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: Color(0xFF6F35A5), // Border color
+                                      width: 2.0, // Border width
+                                    ),),
+                                  child: Image.asset(
+                                    'assets/artcraft.png', // Replace with your image asset path
+                                    fit: BoxFit.cover, // This property ensures the image covers the square
+                                  ),
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8.0), // Add padding to the text
+                                child: Text(
+                                  'Art & Craft', // Replace with your desired text
+                                  style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    Padding(
+                  padding: EdgeInsets.symmetric(
+                  vertical: 2.h,
+                  horizontal: 0.h,
                   ),
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                _filteredClasses.isNotEmpty
-                    ? ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: _filteredClasses.length,
-                  itemBuilder: (context, index) => ListTile(
-                    title: Text(_filteredClasses[index]),
-                  ),
-                )
-                    : SizedBox(), // Empty SizedBox when no options to show
-              ],
-            ),
-          ],
-        ),
-        bottomNavigationBar: BottomNavigationBar(
-          currentIndex: _currentIndex,
-          onTap: (index) {
+              ),
+                    BottomNavigationBar(
+                      currentIndex: _currentIndex,
+                      onTap: (index) {
 
-            // Handle bottom navigation item taps here
-            setState(() {
-              _currentIndex = index;
-            });
+                        // Handle bottom navigation item taps here
+                        setState(() {
+                          _currentIndex = index;
+                        });
 
-            // Add actions for each item here
-            if (index == 0) {
-              Navigator.pushNamed(context,MyRoutes.homeRoute);
-              // Handle Home item tap
-              // You can navigate to the home screen or change content accordingly
-            } else if (index == 1) {
-              Navigator.pushNamed(context,MyRoutes.membershipRoute);
-              // Handle Favorites item tap
-              // You can navigate to the favorites screen or change content accordingly
-            } else if (index == 2) {
-             // Navigator.pushNamed(context,MyRoutes.profileRoute);
-              // Handle Profile item tap
-              // You can navigate to the profile screen or change content accordingly
-            }
-          },
-          items: [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: 'Home',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.card_giftcard),
-              label: 'Membership',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.person),
-              label: 'Profile',
-            ),
-          ],
-        ),
-
+                        // Add actions for each item here
+                        if (index == 0) {
+                          Navigator.pushNamed(context,MyRoutes.homeRoute);
+                          // Handle Home item tap
+                          // You can navigate to the home screen or change content accordingly
+                        } else if (index == 1) {
+                          Navigator.pushNamed(context,MyRoutes.membershipRoute);
+                          // Handle Favorites item tap
+                          // You can navigate to the favorites screen or change content accordingly
+                        } else if (index == 2) {
+                          Navigator.pushNamed(context,MyRoutes.profileRoute);
+                          // Handle Profile item tap
+                          // You can navigate to the profile screen or change content accordingly
+                        }
+                      },
+                      items: [
+                        BottomNavigationBarItem(
+                          icon: Icon(Icons.home),
+                          label: 'Home',
+                        ),
+                        BottomNavigationBarItem(
+                          icon: Icon(Icons.card_giftcard),
+                          label: 'Membership',
+                        ),
+                        BottomNavigationBarItem(
+                          icon: Icon(Icons.person),
+                          label: 'Profile',
+                        ),
+                      ],
+                    ),
+                  ])
+              )
+          )
+      )
+      )
       );
     });
   }

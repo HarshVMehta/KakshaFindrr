@@ -1,3 +1,4 @@
+import 'package:classfindr/pages/adminhome.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -63,93 +64,11 @@ class _usernametState extends State<usernamet> {
     });
     if (_formKey.currentState!.validate()) {
       if (!usernameExists) {
-        UserCredential userCredential =
-            await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        await FirebaseAuth.instance.createUserWithEmailAndPassword(
           email: temailController.text,
           password: tpasswordController.text,
         );
         // Username is unique, create it in Firestore
-        DocumentReference documentReference = FirebaseFirestore.instance
-            .collection("teachers_data")
-            .doc(username);
-
-        Map<String, dynamic> teachers = {
-          "TeacherUsername": username,
-          "Password": tpasswordController.text,
-          "Teacher_Name": tnameController.text + tlnameController.text,
-          "temail": temailController.text,
-          "T-BOD": tselectedDate.toString(),
-          "t-Gender": tselectedGender.toString(),
-          "Home-Addr": thomeAddressController.text,
-          "Home-city": tcityController.text,
-          "Home-pincode": tpincodeController.text,
-          "Class-name": tclassnameController.text,
-          "Class-type": tselectedclass.toString(),
-          "Class-Address": tclassAddressController.text,
-          "Class-city": tcity1Controller.text,
-          "Class-pincode": tpincode1Controller.text,
-          "Class2Address": tclass2AddressController.text,
-          "Class2city": tcity2Controller.text,
-          "Class2pincode": tpincode2Controller.text,
-          "Morning-Batch": morningStartController.text,
-          "Noon-Batch": afternoonStartController.text,
-          "Evening-Batch": eveningStartController.text,
-          "Night-Batch": nightStartController.text,
-          //dance
-          "danceType": danceTypeController.text,
-          "DBelow5year": isd1Selected,
-          "D5-18year": isd2Selected,
-          "D19-30year": isd3Selected,
-          "DAbove30year": isd4Selected,
-          "DNoAgeBar": isd5Selected,
-          'DnumberOfStudents': dnumberOfStudentsController.text,
-          'dclassDescription': dclassDescriptionController.text,
-          'dselectedCertificate': dselectedCertificate.toString(),
-          'dselectedExam': dselectedExam.toString(),
-          //coaching
-          "Cmedium": cmediumController.text,
-          "Cboard": cboardController.text,
-          "CPreschool": isc1Selected,
-          "C1-4": isc2Selected,
-          "C5-8": isc3Selected,
-          "C9-10": isc4Selected,
-          "C11-12(sci)": isc5Selected,
-          "C11-12(comm)": isc6Selected,
-          "C11-12(arts)": isc7Selected,
-          "Cothers": isc8Selected,
-          "CSubject": csubjectsController.text,
-          "CDescription": cdescriptionController.text,
-          "Cselectedcertificate": cselectedCertificate.toString(),
-          "Cselectedbatch": cselectedBatch.toString(),
-          "Cstudentperbatch": cstudentsPerBatchController.text,
-          "Cselectedavgresult": cselectedAverageResultController.text,
-          //karate
-          "karatetype": karateTypeController.text,
-          "kbelow5year": isk1Selected,
-          "k5-18year": isk2Selected,
-          "k19-30year": isk3Selected,
-          "above30year": isk4Selected,
-          "knoagebar": isk5Selected,
-          "knumberofstudent": knumberOfStudentsController.text,
-          "kclassdescription": kclassDescriptionController.text,
-          "kselectedcertificate": kselectedCertificate.toString(),
-          "kselectedExam": kselectedExam.toString(),
-          //painting
-          "paintingtype": paintingTypeController.text,
-          "pnumberofstudents": pnumberOfStudentsController.text,
-          "pclassdescription": pclassDescriptionController.text,
-          "pbelow5year": isp1Selected,
-          "p5-18year": isp2Selected,
-          "p19-30year": isp3Selected,
-          "pabove30year": isp4Selected,
-          "pnoagebar": isp5Selected,
-          "pselectedcertificate": pselectedCertificate.toString(),
-          "pselectedexam": pselectedExam.toString(),
-        };
-
-        await documentReference.set(teachers);
-        print("$username created");
-
         Navigator.pushReplacementNamed(context, MyRoutes.homeRoute);
       }
     }
@@ -162,6 +81,87 @@ class _usernametState extends State<usernamet> {
         .get();
 
     return snapshot.exists;
+  }
+
+  cookiedata() async {
+    DocumentReference requestCollection = FirebaseFirestore.instance
+        .collection('class_registration_requests')
+        .doc(username);
+
+    Map<String, dynamic> user = {
+      "TeacherUsername": username,
+      "Password": tpasswordController.text,
+      "Teacher_Name": tnameController.text + tlnameController.text,
+      "temail": temailController.text,
+      "T-BOD": tselectedDate.toString(),
+      "t-Gender": tselectedGender.toString(),
+      "Home-Addr": thomeAddressController.text,
+      "Home-city": tcityController.text,
+      "Home-pincode": tpincodeController.text,
+      "Class-name": tclassnameController.text,
+      "Class-type": tselectedclass.toString(),
+      "Class-Address": tclassAddressController.text,
+      "Class-city": tcity1Controller.text,
+      "Class-pincode": tpincode1Controller.text,
+      "Class2Address": tclass2AddressController.text,
+      "Class2city": tcity2Controller.text,
+      "Class2pincode": tpincode2Controller.text,
+      "Morning-Batch": morningStartController.text,
+      "Noon-Batch": afternoonStartController.text,
+      "Evening-Batch": eveningStartController.text,
+      "Night-Batch": nightStartController.text,
+      //dance
+      "danceType": danceTypeController.text,
+      "DBelow5year": isd1Selected,
+      "D5-18year": isd2Selected,
+      "D19-30year": isd3Selected,
+      "DAbove30year": isd4Selected,
+      "DNoAgeBar": isd5Selected,
+      'DnumberOfStudents': dnumberOfStudentsController.text,
+      'dclassDescription': dclassDescriptionController.text,
+      'dselectedCertificate': dselectedCertificate.toString(),
+      'dselectedExam': dselectedExam.toString(),
+      //coaching
+      "Cmedium": cmediumController.text,
+      "Cboard": cboardController.text,
+      "CPreschool": isc1Selected,
+      "C1-4": isc2Selected,
+      "C5-8": isc3Selected,
+      "C9-10": isc4Selected,
+      "C11-12(sci)": isc5Selected,
+      "C11-12(comm)": isc6Selected,
+      "C11-12(arts)": isc7Selected,
+      "Cothers": isc8Selected,
+      "CSubject": csubjectsController.text,
+      "CDescription": cdescriptionController.text,
+      "Cselectedcertificate": cselectedCertificate.toString(),
+      "Cselectedbatch": cselectedBatch.toString(),
+      "Cstudentperbatch": cstudentsPerBatchController.text,
+      "Cselectedavgresult": cselectedAverageResultController.text,
+      //karate
+      "karatetype": karateTypeController.text,
+      "kbelow5year": isk1Selected,
+      "k5-18year": isk2Selected,
+      "k19-30year": isk3Selected,
+      "above30year": isk4Selected,
+      "knoagebar": isk5Selected,
+      "knumberofstudent": knumberOfStudentsController.text,
+      "kclassdescription": kclassDescriptionController.text,
+      "kselectedcertificate": kselectedCertificate.toString(),
+      "kselectedExam": kselectedExam.toString(),
+      //painting
+      "paintingtype": paintingTypeController.text,
+      "pnumberofstudents": pnumberOfStudentsController.text,
+      "pclassdescription": pclassDescriptionController.text,
+      "pbelow5year": isp1Selected,
+      "p5-18year": isp2Selected,
+      "p19-30year": isp3Selected,
+      "pabove30year": isp4Selected,
+      "pnoagebar": isp5Selected,
+      "pselectedcertificate": pselectedCertificate.toString(),
+      "pselectedexam": pselectedExam.toString(),
+    };
+    await requestCollection.set(user);
   }
 
   @override
@@ -294,6 +294,7 @@ class _usernametState extends State<usernamet> {
                     child: ElevatedButton(
                       onPressed: () {
                         createUsername();
+                        cookiedata();
                       },
                       style: TextButton.styleFrom(
                           minimumSize: Size(60, 40),
@@ -367,11 +368,18 @@ class SharedPreferencesManager {
     tprefs = await SharedPreferences.getInstance();
   }
 
+  static Future<void> tsaveControllerValues() async {
+    if (tprefs == null) {
+      await init();
+    }
+    tprefs!.setString('tusername', tusernameController.text);
+  }
+
   static Future<void> tgetControllerValues() async {
     if (tprefs == null) {
       await init();
     }
-
+    tusernameController.text = tprefs!.getString('tusername') ?? '';
     tnameController.text = tprefs!.getString('tname') ?? '';
     tlnameController.text = tprefs!.getString('tlname') ?? '';
     tselectedGender = tprefs!.getString('tselectedGender') == 'Gender.male'
