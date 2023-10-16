@@ -10,6 +10,7 @@ import 'package:sizer/sizer.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../utils/routes.dart';
 import 'package:classfindr/pages/student.dart';
+import'package:classfindr/responsive.dart';
 
 bool isDark = false;
 FilePickerResult? result;
@@ -23,6 +24,7 @@ class ProfilePage extends StatefulWidget {
   @override
   _ProfilePageState createState() => _ProfilePageState();
 }
+final pfp = "assets/pfp.jpg";
 
 class _ProfilePageState extends State<ProfilePage> {
   @override
@@ -92,25 +94,30 @@ class _ProfilePageState extends State<ProfilePage> {
       print(e);
     }
   }
-  int _currentIndex = 0;
   @override
   Widget build(BuildContext context) {
+    final _formKey = GlobalKey<FormState>();
     return Sizer(builder: (context, orientation, deviceType) {
       final ThemeData themeData = ThemeData(
           useMaterial3: true,
           brightness: isDark ? Brightness.dark : Brightness.light);
-      double fontSize = MediaQuery.of(context).size.width * 0.04; return MaterialApp(
+      double fontSize = MediaQuery.of(context).size.width * 0.04;
+      Responsive.isMobile(context);
+      return MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: themeData,
+          key: _formKey,
           home: Scaffold(
           appBar: AppBar(
           backgroundColor: Color(0xFF9966CC),
           leading: IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.pushReplacementNamed(context,MyRoutes.homeRoute);
+            },
             icon: const Icon(LineAwesomeIcons.angle_left,color: Colors.white),
           ),
           title: Text(
-            "Profile",
+            "S-Profile",
             style: GoogleFonts.baskervville(
               textStyle: TextStyle(
                 color: Colors.white,
@@ -134,7 +141,11 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
           ],
         ),
-        body: Container(
+        body:
+      //   Responsive(
+      // mobile:isProfileMobileWidget(),
+      //   ),
+        Container(
             child: Form(
               child: Column(
                 children: [
@@ -156,8 +167,8 @@ class _ProfilePageState extends State<ProfilePage> {
                         ),
                       )
                           : ClipOval(
-                        child: Image.network(
-                          'https://static.vecteezy.com/system/resources/previews/000/350/111/original/vector-male-student-icon.jpg',
+                        child: Image.asset(
+                          pfp,
                           width: 190.0,
                           height: 190.0,
                           fit: BoxFit.cover,
@@ -173,7 +184,7 @@ class _ProfilePageState extends State<ProfilePage> {
                             // Background color of the circle
                             boxShadow: [
                               BoxShadow(
-                                color: Color(0xFFe0aaff),
+                                color: Color(0xFFe0aaff).withOpacity(0.7),
                                 spreadRadius: 2,
                                 blurRadius: 2,
                                 offset: Offset(0, 1),
@@ -211,7 +222,7 @@ class _ProfilePageState extends State<ProfilePage> {
                             style: GoogleFonts.baskervville(
                                 textStyle: TextStyle(
                                     color: isDark ? Color(0xFFe0aaff) : Color(0xFF6F35A5),
-                                    fontSize: 25,
+                                    fontSize: fontSize*1.8,
                                     fontWeight: FontWeight.bold)
                             ),
                           ),
@@ -253,7 +264,7 @@ class _ProfilePageState extends State<ProfilePage> {
               SizedBox(width: 10),
 
               Text(
-                '  PERSONAL DETAILS                   ',
+                '  PERSONAL DETAILS                             ',
                 style: GoogleFonts.baskervville(
                     textStyle: TextStyle(
                         color: isDark ? Colors.white : Colors.black,
@@ -324,7 +335,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               SizedBox(width: 10),
 
                               Text(
-                                '  INVITE YOUR FRIENDS              ',
+                                '  INVITE YOUR FRIENDS                        ',
                                 style: GoogleFonts.baskervville(
                                     textStyle: TextStyle(
                                         color: isDark ? Colors.white : Colors.black,
@@ -359,10 +370,6 @@ class _ProfilePageState extends State<ProfilePage> {
                             ],
                           ),
                         ),
-
-
-
-
                         Padding(
                           padding: EdgeInsets.symmetric(
                             vertical: 1.5.h,
@@ -397,7 +404,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               SizedBox(width: 10),
 
                               Text(
-                                '  REGISTER AS TEACHER            ',
+                                '  REGISTER AS TEACHER                      ',
                                 style: GoogleFonts.baskervville(
                                     textStyle: TextStyle(
                                         color: isDark ? Colors.white : Colors.black,
@@ -464,9 +471,8 @@ class _ProfilePageState extends State<ProfilePage> {
                                 size: 30.0, // Adjust icon size as needed
                               ),
                               SizedBox(width: 10),
-
                               Text(
-                                '  LOG OUT                                      ',
+                                '  LOG OUT                                                ',
                                 style: GoogleFonts.baskervville(
                                     textStyle: TextStyle(
                                         color: isDark ? Colors.white : Colors.black,
@@ -485,7 +491,6 @@ class _ProfilePageState extends State<ProfilePage> {
                                     ),
                                   ],
                                 ),
-
                                 child:IconButton(
                                   onPressed: () {
                                     Navigator.pushNamed(context, MyRoutes.spersonal);
@@ -523,7 +528,8 @@ class _ProfilePageState extends State<ProfilePage> {
       )
       )
       );
-    });
+    }
+    );
   }
 }
 
