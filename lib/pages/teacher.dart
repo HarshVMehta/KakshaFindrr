@@ -222,6 +222,17 @@ class _TeacherPageState extends State<TeacherPage> {
     super.dispose();
   }
 
+  /* @override
+  void dispose() {
+    thomeAddressController.dispose();
+    tclassAddressController.dispose();
+    tcity1Controller.dispose();
+    tcityController.dispose();
+    tpincodeController.dispose();
+    tpincode1Controller.dispose();
+    super.dispose();
+  }*/
+
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -433,7 +444,7 @@ class _TeacherPageState extends State<TeacherPage> {
                                 keyboardType: TextInputType
                                     .emailAddress, // Set the keyboard type to email address
                                 controller:
-                                    temailController, // Use the appropriate controller for email
+                                temailController, // Use the appropriate controller for email
                                 decoration: InputDecoration(
                                   hintText: "E-mail",
                                   hintStyle: GoogleFonts.baskervville(
@@ -460,7 +471,6 @@ class _TeacherPageState extends State<TeacherPage> {
                                 color: Color(0xFF6F35A5), size: 40),
                             title: Container(
                               child: TextFormField(
-                                controller: tclassnameController,
                                 keyboardType: TextInputType.text,
                                 maxLines: 3,
                                 validator: (value) {
@@ -1336,6 +1346,39 @@ class _TeacherPageState extends State<TeacherPage> {
                               ),
                             ),
                           ),
+                          /*Row(children: <Widget>[
+                            Text(
+                              ' Types of classes:    ',
+                              style: GoogleFonts.baskervville(
+                                  color: Color(0xFF6F35A5),
+                                  fontSize: fontSize,
+                                  fontWeight: FontWeight.w600),
+                            ),
+                            DropdownButton<String>(
+                              value: selectedclass,
+                              onChanged: (newValue) {
+                                setState(() {
+                                  selectedclass = newValue!;
+                                });
+                              },
+                              items: <String>[
+                                'None',
+                                'Coaching',
+                                'Dance',
+                                'Karate',
+                                'Painting',
+                              ].map<DropdownMenuItem<String>>((String value) {
+                                return DropdownMenuItem<String>(
+                                  value: value,
+                                  child: Text(value,
+                                      style: GoogleFonts.baskervville(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: fontSize,
+                                          color: Color(0xFF6F35A5))),
+                                );
+                              }).toList(),
+                            ),
+                          ]),*/
                           Text(
                             '  Classes :',
                             style: GoogleFonts.baskervville(
@@ -1493,9 +1536,8 @@ class _TeacherPageState extends State<TeacherPage> {
                             child: ElevatedButton(
                               onPressed: () {
                                 if (_formKey.currentState!.validate()) {
-                                  SharedPreferencesManager
-                                      .tsaveControllerValues();
-                                  Navigator.pushReplacementNamed(
+                                  SharedPreferencesManager.tsaveControllerValues();
+                                  Navigator.pushNamed(
                                       context, MyRoutes.usernametRoute);
                                 }
                               },
@@ -1549,7 +1591,7 @@ class SharedPreferencesManager {
     tprefs!.setString('teacherclass', tselectedclass.toString());
     tprefs!.setString('tbirthdate', tselectedDate.toString());
     tprefs!.setString('tphone', tphoneController.text);
-    tprefs!.setString('temail', temailController.text);
+    tprefs!.setString('temail',temailController.text);
     tprefs!.setString('tclassname', tclassnameController.text);
     tprefs!.setString('thomeaddress', thomeAddressController.text);
     tprefs!.setString('tcity', tcityController.text);
@@ -1593,6 +1635,7 @@ class SharedPreferencesManager {
     thomeAddressController.text = tprefs!.getString('thomeaddress') ?? '';
     tcityController.text = tprefs!.getString('tcity') ?? '';
     tpincodeController.text = tprefs!.getString('tpincode') ?? '';
+    /*tselectedclass = tprefs!.getString('selectedclass') ?? '';*/
     tclassAddressController.text = tprefs!.getString('classaddress') ?? '';
     tcity1Controller.text = tprefs!.getString('classcity') ?? '';
     tpincode1Controller.text = tprefs!.getString('classpincode') ?? '';
@@ -1609,8 +1652,6 @@ class SharedPreferencesManager {
     eveningEndController.text = tprefs!.getString('eveningtime') ?? '';
     nightStartController.text = tprefs!.getString('nighttime') ?? '';
     nightEndController.text = tprefs!.getString('nighttime') ?? '';
-    selectedprivate = tprefs!.getString('selectedprivate') == 'private.yes'
-        ? private.yes
-        : private.no;
+    selectedprivate = tprefs!.getString('selectedprivate') =='private.yes'?private.yes:private.no;
   }
 }

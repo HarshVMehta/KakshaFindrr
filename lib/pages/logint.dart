@@ -1,5 +1,7 @@
+import 'package:classfindr/pages/coaching.dart';
 import 'package:classfindr/pages/register.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sizer/sizer.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../already_have_an_account_acheck.dart';
@@ -49,13 +51,13 @@ class _LoginPageState extends State<LoginPage> {
       print('Fetched email: $email');
       if (email != null) {
         UserCredential userCredential =
-            await FirebaseAuth.instance.signInWithEmailAndPassword(
+        await FirebaseAuth.instance.signInWithEmailAndPassword(
           email: email,
           password: signInPassword,
         );
 
         if (userCredential.user != null) {
-          Navigator.pushReplacementNamed(context, MyRoutes.homeRoute);
+          Navigator.pushReplacementNamed(context, MyRoutes.teacherhome);
         }
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -77,7 +79,7 @@ class _LoginPageState extends State<LoginPage> {
   Future<String?> fetchUserEmailByUsername(String username) async {
     try {
       CollectionReference usersCollection =
-          FirebaseFirestore.instance.collection('teachers_data');
+      FirebaseFirestore.instance.collection('teachers_data');
 
       QuerySnapshot querySnapshot = await usersCollection
           .where('TeacherUsername', isEqualTo: username)
@@ -232,6 +234,7 @@ class _LoginPageState extends State<LoginPage> {
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
                         _signIn();
+                        SharedPreferencesManager.tsaveControllerValues();
                         //Navigator.pushNamed(context, MyRoutes.homeRoute);
                       }
                     },
@@ -303,4 +306,27 @@ bool isPasswordValid(String password) {
 
   // Use the RegExp's 'hasMatch' method to check if the password is valid
   return passwordRegex.hasMatch(password);
+}
+
+class SharedPreferencesManager {
+  static SharedPreferences? tprefs;
+
+  // Initialize shared preferences
+  static Future<void> init() async {
+    tprefs = await SharedPreferences.getInstance();
+  }
+
+  static Future<void> tsaveControllerValues() async {
+    if (tprefs == null) {
+      await init();
+    }
+    tprefs!.setString('tusername', tusernameController.text);
+  }
+
+  static Future<void> loadControllerValues() async {
+    if (tprefs == null) {
+      await init();
+    }
+    tusernameController.text = tprefs!.getString('tusername') ?? '';
+  }
 }

@@ -93,7 +93,7 @@ class _teacherhomeState extends State<teacherhome> {
                           children: [
                             Padding(
                               padding: EdgeInsets.symmetric(
-                                vertical: 0.5.h,
+                                vertical: 0.h,
                                 horizontal: 0.h,
                               ),
                             ),
@@ -252,7 +252,7 @@ class _teacherhomeState extends State<teacherhome> {
                                 ),
                                 Padding(
                                   padding: EdgeInsets.symmetric(
-                                    vertical: 2.h,
+                                    vertical: 0.h,
                                     horizontal: 0.5.h,
                                   ),
                                 ),

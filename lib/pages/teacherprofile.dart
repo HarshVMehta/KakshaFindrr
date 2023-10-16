@@ -1,5 +1,6 @@
 import 'dart:io';
-import 'package:classfindr/pages/logins.dart';
+import 'package:classfindr/pages/logint.dart';
+import 'package:classfindr/pages/teacher.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -10,6 +11,8 @@ import 'package:sizer/sizer.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../utils/routes.dart';
 import 'package:classfindr/pages/student.dart';
+
+
 
 bool isDark = false;
 FilePickerResult? result;
@@ -23,6 +26,7 @@ class teacherprofile extends StatefulWidget {
   @override
   _teacherprofileState createState() => _teacherprofileState();
 }
+final pfp = "assets/pfp.jpg";
 
 class _teacherprofileState extends State<teacherprofile> {
   @override
@@ -37,37 +41,38 @@ class _teacherprofileState extends State<teacherprofile> {
     User? currentUser = FirebaseAuth.instance.currentUser;
     if (currentUser != null) {
       QuerySnapshot querySnapshot = await FirebaseFirestore.instance
-          .collection('students_data')
-          .where('StudentUsername',
-          isEqualTo: 'S' +
-              lusernameController
+          .collection('teachers_data')
+          .where('TeacherUsername',
+          isEqualTo: 'T' +
+              tusernameController
                   .text) // Replace 'username' with the actual field name in Firestore
           .limit(1)
           .get();
       if (querySnapshot.docs.isNotEmpty) {
         // Retrieve user data from the document
         var userSnapshot = querySnapshot.docs.first;
-        nameController.text = userSnapshot['name'] ?? 'N/A';
-        lnameController.text = userSnapshot['lname'] ?? 'N/A';
-        //selectedDate = userSnapshot['date_of_birth'] ?? 'N/A';
-        emailController.text = userSnapshot['email'] ??
-            'N/A'; // Replace 'email' with the actual field name in Firestore
 
-        phoneController.text = userSnapshot['phone'] ??
-            'N/A'; // Replace 'phone_number' with the actual field name in Firestore
-        addressController.text = userSnapshot['address'] ??
-            'N/A'; // Replace 'address' with the actual field name in Firestore
+        tusernameController.text=userSnapshot['tusername'] ?? 'N/A';
+        // tnameController.text = userSnapshot['tname'] ?? 'N/A';
+        // tlnameController.text = userSnapshot['tlname'] ?? 'N/A';
+        // //selectedDate = userSnapshot['date_of_birth'] ?? 'N/A';
+        // temailController.text = userSnapshot['temail'] ??
+        //     'N/A'; // Replace 'email' with the actual field name in Firestore
+        //
+        // tphoneController.text = userSnapshot['tphone'] ??
+           // 'N/A'; // Replace 'phone_number' with the actual field name in Firestore
+        // Replace 'address' with the actual field name in Firestore
         // _profileImageUrl = userSnapshot['profileImageUrl'] ?? '';*/
 
         setState(() {
           _user = currentUser;
         });
       } else {
-        print(lusernameController.text);
+        print(tusernameController.text);
       }
     }
   }
-
+  final back = "assets/pfp";
   void pickFile() async {
     try {
       setState(() {
@@ -110,7 +115,7 @@ class _teacherprofileState extends State<teacherprofile> {
                   icon: const Icon(LineAwesomeIcons.angle_left,color: Colors.white),
                 ),
                 title: Text(
-                  "Profile",
+                  "T-Profile",
                   style: GoogleFonts.baskervville(
                     textStyle: TextStyle(
                       color: Colors.white,
@@ -156,8 +161,8 @@ class _teacherprofileState extends State<teacherprofile> {
                             ),
                           )
                               : ClipOval(
-                            child: Image.network(
-                              'https://static.vecteezy.com/system/resources/previews/000/350/111/original/vector-male-student-icon.jpg',
+                            child: Image.asset(
+                              pfp,
                               width: 190.0,
                               height: 190.0,
                               fit: BoxFit.cover,
@@ -207,7 +212,7 @@ class _teacherprofileState extends State<teacherprofile> {
                             ),
                             Center(
                               child:Text(
-                                "Student-${lusernameController.text}",
+                                "Teacher-${tusernameController.text}",
                                 style: GoogleFonts.baskervville(
                                     textStyle: TextStyle(
                                         color: isDark ? Color(0xFFe0aaff) : Color(0xFF6F35A5),
@@ -253,12 +258,19 @@ class _teacherprofileState extends State<teacherprofile> {
                                   SizedBox(width: 10),
 
                                   Text(
-                                    '  PERSONAL DETAILS                   ',
+                                    '  PERSONAL DETAILS  ',
                                     style: GoogleFonts.baskervville(
                                         textStyle: TextStyle(
                                             color: isDark ? Colors.white : Colors.black,
                                             fontSize: fontSize,
                                             fontWeight: FontWeight.bold)),
+                                  ),
+
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 0.h,
+                                      horizontal: 3.7.h,
+                                    ),
                                   ),
                                   Container(
                                     decoration: BoxDecoration(
@@ -275,7 +287,7 @@ class _teacherprofileState extends State<teacherprofile> {
 
                                     child:IconButton(
                                       onPressed: () {
-                                        Navigator.pushNamed(context, MyRoutes.spersonal);
+                                        Navigator.pushNamed(context, MyRoutes.tpersonaldetails);
                                       },
                                       icon: Icon(
                                         Icons.chevron_right, // Replace with your desired icon
@@ -293,7 +305,7 @@ class _teacherprofileState extends State<teacherprofile> {
                             Padding(
                               padding: EdgeInsets.symmetric(
                                 vertical: 1.5.h,
-                                horizontal: 0.h,
+                                horizontal:0.h,
                               ),
                             ),
                             Container(
@@ -324,12 +336,19 @@ class _teacherprofileState extends State<teacherprofile> {
                                   SizedBox(width: 10),
 
                                   Text(
-                                    '  INVITE YOUR FRIENDS              ',
+                                    '  INVITE YOUR FRIENDS  ',
                                     style: GoogleFonts.baskervville(
                                         textStyle: TextStyle(
                                             color: isDark ? Colors.white : Colors.black,
                                             fontSize: fontSize,
                                             fontWeight: FontWeight.bold)),
+                                  ),
+
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 0.h,
+                                      horizontal: 2.5.h,
+                                    ),
                                   ),
                                   Container(
                                     decoration: BoxDecoration(
@@ -343,6 +362,7 @@ class _teacherprofileState extends State<teacherprofile> {
                                         ),
                                       ],
                                     ),
+
 
                                     child:IconButton(
                                       onPressed: () {
@@ -360,29 +380,6 @@ class _teacherprofileState extends State<teacherprofile> {
                               ),
                             ),
 
-
-
-
-                            Padding(
-                              padding: EdgeInsets.symmetric(
-                                vertical: 1.5.h,
-                                horizontal: 0.h,
-                              ),
-                            ),
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(18.0),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: isDark ?  Color(0xFFe0aaff).withOpacity(0.2):Color(0xFFe0aaff).withOpacity(0.3), // Shadow color and opacity
-                                    spreadRadius: 2, // Spread radius
-                                    blurRadius: 3, // Blur radius
-                                    offset: Offset(0, 2), // Offset of the shadow
-                                  ),
-                                ],
-                              ),
-
-                            ),
                             Padding(
                               padding: EdgeInsets.symmetric(
                                 vertical: 1.5.h,
@@ -417,12 +414,19 @@ class _teacherprofileState extends State<teacherprofile> {
                                   SizedBox(width: 10),
 
                                   Text(
-                                    '  LOG OUT                                      ',
+                                    '  LOG OUT    ',
                                     style: GoogleFonts.baskervville(
                                         textStyle: TextStyle(
                                             color: isDark ? Colors.white : Colors.black,
                                             fontSize: fontSize,
                                             fontWeight: FontWeight.bold)),
+                                  ),
+
+                                  Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 0.h,
+                                      horizontal: 8.4.h,
+                                    ),
                                   ),
                                   Container(
                                     decoration: BoxDecoration(
@@ -436,7 +440,6 @@ class _teacherprofileState extends State<teacherprofile> {
                                         ),
                                       ],
                                     ),
-
                                     child:IconButton(
                                       onPressed: () {
                                         Navigator.pushNamed(context, MyRoutes.spersonal);
@@ -479,29 +482,19 @@ class _teacherprofileState extends State<teacherprofile> {
 }
 
 class SharedPreferencesManager {
-  static SharedPreferences? _prefs;
+  static SharedPreferences? tprefs;
 
   // Initialize shared preferences
   static Future<void> init() async {
-    _prefs = await SharedPreferences.getInstance();
+    tprefs = await SharedPreferences.getInstance();
   }
   static Future<void> loadControllerValues() async {
-    if (_prefs == null) {
+    if (tprefs == null) {
       await init();
     }
     // Load controller values
     // Define and initialize the following variables as needed:
-    nameController.text = _prefs!.getString('name') ?? '';
-    lusernameController.text = _prefs!.getString('lusername') ?? '';
-    addressController.text = _prefs!.getString('address') ?? '';
-    lnameController.text = _prefs!.getString('lname') ?? '';
-    phoneController.text = _prefs!.getString('phone') ?? '';
-    emailController.text = _prefs!.getString('email') ?? '';
-    selectedGender = _prefs!.getString('selectedGender') == 'Gender.male'
-        ? Gender.male
-        : Gender.female;
-    selectedDate = DateTime.tryParse(_prefs!.getString('selectedDate') ?? '');
-    selectedCity = _prefs!.getString('selectedCity');
-    enteredPincode = _prefs!.getString('enteredPincode');
+    tusernameController.text = tprefs!.getString('tusername') ?? '';
+
   }
 }
