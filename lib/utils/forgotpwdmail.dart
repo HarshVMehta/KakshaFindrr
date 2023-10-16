@@ -1,9 +1,7 @@
-import 'package:classfindr/pages/login.dart';
 import 'package:classfindr/utils/routes.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sizer/sizer.dart';
 
@@ -125,7 +123,7 @@ class _forgotmailState extends State<forgotmail> {
                   try {
                     await FirebaseAuth.instance.sendPasswordResetEmail(email: forgotemail);
                     print("Password reset email sent to $forgotemail");
-                    Navigator.pushReplacementNamed(context, MyRoutes.loginRoute);
+                    Navigator.pushReplacementNamed(context, MyRoutes.loginsRoute);
                     // Get.off(()=> MyRoutes.loginRoute);
                   } catch (e) {
                     print("Error: ${e.toString()}");

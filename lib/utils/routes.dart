@@ -24,4 +24,6 @@ class MyRoutes {
   static String paintingpg = "/paintingpg";
   static String coachingpg = "/coachingpg";
   static String adminroute = "/adminhome";
+  static String spersonal = "/SPersonalDetails";
+  static String teacherprofile = "/teacherprofile";
 }

@@ -537,7 +537,7 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
                     await user.updatePassword(widget.newPassword);
                   }
                   print('Password reset successful');
-                  Navigator.pushNamed(context, MyRoutes.loginRoute);
+                  Navigator.pushNamed(context, MyRoutes.loginsRoute);
                 } catch (e) {
                   print('Error: $e');
                 }
