@@ -1,6 +1,8 @@
+import 'package:classfindr/pages/logint.dart';
 import 'package:classfindr/pages/usernamet.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:classfindr/pages/teacher.dart';
 import 'package:classfindr/pages/Karate.dart';
@@ -23,14 +25,14 @@ class MyApp extends StatelessWidget {
 
 class AdminPage extends StatelessWidget {
   final CollectionReference requestsCollection =
-      FirebaseFirestore.instance.collection('class_registration_requests');
+  FirebaseFirestore.instance.collection('class_registration_requests');
   final CollectionReference approvedCollection =
-      FirebaseFirestore.instance.collection('approved_classes');
+  FirebaseFirestore.instance.collection('approved_classes');
   CollectionReference teachers =
-      FirebaseFirestore.instance.collection("teachers_data");
+  FirebaseFirestore.instance.collection("teachers_data");
   final userData = {
     "TeacherUsername": "T" + tusernameController.text,
-    "Password": tpasswordController.text,
+    "Password": passwordController.text,
     "Teacher_Name": tnameController.text + " " + tlnameController.text,
     "temail": temailController.text,
     "T-BOD": tselectedDate.toString(),
@@ -112,7 +114,16 @@ class AdminPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Admin Panel'),
+        backgroundColor: Color(0xFF7b2cbf),
+        title: Text('Admin Panel',
+          style: GoogleFonts.baskervville(
+        textStyle: TextStyle(
+        color: Colors.white,
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+        ),
       ),
       body: StreamBuilder<QuerySnapshot>(
         stream: requestsCollection.snapshots(),
@@ -210,7 +221,7 @@ class SharedPreferencesManager {
           tselectedclass = Classes.Dance;
           break;
         default:
-          // Handle the case where the stored string doesn't match any enum value.
+        // Handle the case where the stored string doesn't match any enum value.
           break;
       }
     }
@@ -254,9 +265,9 @@ class SharedPreferencesManager {
     cdescriptionController.text =
         tprefs?.getString('coachingdescription') ?? '';
     cselectedCertificate =
-        tprefs?.getString('coachingcerti') == 'cCertificate.yes'
-            ? cCertificate.yes
-            : cCertificate.no;
+    tprefs?.getString('coachingcerti') == 'cCertificate.yes'
+        ? cCertificate.yes
+        : cCertificate.no;
     cselectedBatch = tprefs?.getString('coachinggirlbatch') == 'cBatch.yes'
         ? cBatch.yes
         : cBatch.no;
@@ -277,11 +288,11 @@ class SharedPreferencesManager {
     kclassDescriptionController.text =
         tprefs!.getString('kclassDescription') ?? '';
     kselectedCertificate =
-        tprefs!.getString('karatecerti') == 'kCertificate.yes'
-            ? kCertificate.yes
-            : kCertificate.no;
+    tprefs!.getString('karatecerti') == 'kCertificate.yes'
+        ? kCertificate.yes
+        : kCertificate.no;
     kselectedExam =
-        tprefs!.getString('kExam') == 'kExam.yes' ? kExam.yes : kExam.no;
+    tprefs!.getString('kExam') == 'kExam.yes' ? kExam.yes : kExam.no;
 
 //dance
     danceTypeController.text = tprefs!.getString('dancetype') ?? '';
@@ -299,7 +310,7 @@ class SharedPreferencesManager {
         ? dCertificate.yes
         : dCertificate.no;
     dselectedExam =
-        tprefs!.getString('dexam') == 'dExam.yes' ? dExam.yes : dExam.no;
+    tprefs!.getString('dexam') == 'dExam.yes' ? dExam.yes : dExam.no;
 
 //painting
     paintingTypeController.text = tprefs!.getString('paintingType') ?? '';
@@ -313,9 +324,9 @@ class SharedPreferencesManager {
     isp4Controller.text = tprefs!.getString('pabove30year') ?? '';
     isp5Controller.text = tprefs!.getString('pnoagebar') ?? '';
     pselectedCertificate =
-        tprefs!.getString('pselectedCertificate') == 'pCertificate.yes'
-            ? pCertificate.yes
-            : pCertificate.no;
+    tprefs!.getString('pselectedCertificate') == 'pCertificate.yes'
+        ? pCertificate.yes
+        : pCertificate.no;
     pselectedExam = tprefs!.getString('pselectedExam') == 'pExam.yes'
         ? pExam.yes
         : pExam.no;
