@@ -1,4 +1,4 @@
-import 'package:classfindr/pages/logint.dart';
+
 import 'package:classfindr/pages/usernamet.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -32,7 +32,7 @@ class AdminPage extends StatelessWidget {
   FirebaseFirestore.instance.collection("teachers_data");
   final userData = {
     "TeacherUsername": "T" + tusernameController.text,
-    "Password": passwordController.text,
+    "Password": tpasswordController.text,
     "Teacher_Name": tnameController.text + " " + tlnameController.text,
     "temail": temailController.text,
     "T-BOD": tselectedDate.toString(),
