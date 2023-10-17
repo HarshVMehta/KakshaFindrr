@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:classfindr/pages/usernamet.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:classfindr/pages/Karate.dart';
 import 'package:classfindr/pages/coaching.dart';
@@ -6,6 +7,7 @@ import 'package:classfindr/pages/dance.dart';
 import 'package:classfindr/pages/painting.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:sizer/sizer.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../utils/routes.dart';
@@ -24,7 +26,6 @@ enum Classes { Coaching, Karate, Painting, Dance }
 
 enum private { yes, no }
 
-/*String selectedclass = "None";*/
 TextEditingController _textController = TextEditingController();
 TextEditingController tnameController = TextEditingController();
 TextEditingController tlnameController = TextEditingController();
@@ -62,40 +63,43 @@ bool isEmailValid(String email) {
 }
 
 class _TeacherPageState extends State<TeacherPage> {
-  FilePickerResult? result;
-  String? filename;
-  PlatformFile? pickedfile;
-  bool isLoading = false;
-  File? filetodisplay;
-  bool filePicked = false;
+  File? file;
+  ImagePicker image = ImagePicker();
+  var url;
+  // FilePickerResult? result;
+  // String? filename;
+  // PlatformFile? pickedfile;
+  // bool isLoading = false;
+  // File? filetodisplay;
+  // bool filePicked = false;
 
-  void pickFile() async {
-    try {
-      setState(() {
-        isLoading = true;
-      });
+  // void pickFile() async {
+  //   try {
+  //     setState(() {
+  //       isLoading = true;
+  //     });
 
-      result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: ['png', 'pdf'],
-        allowMultiple: false,
-      );
+  //     result = await FilePicker.platform.pickFiles(
+  //       type: FileType.custom,
+  //       allowedExtensions: ['png', 'pdf'],
+  //       allowMultiple: false,
+  //     );
 
-      if (result != null) {
-        filename = result!.files.first.name;
-        pickedfile = result!.files.first;
-        filetodisplay = File(pickedfile!.path.toString());
+  //     if (result != null) {
+  //       filename = result!.files.first.name;
+  //       pickedfile = result!.files.first;
+  //       filetodisplay = File(pickedfile!.path.toString());
 
-        print('File name $filename');
-      }
+  //       print('File name $filename');
+  //     }
 
-      setState(() {
-        isLoading = false;
-      });
-    } catch (e) {
-      print(e);
-    }
-  }
+  //     setState(() {
+  //       isLoading = false;
+  //     });
+  //   } catch (e) {
+  //     print(e);
+  //   }
+  // }
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
@@ -145,6 +149,30 @@ class _TeacherPageState extends State<TeacherPage> {
       setState(() {
         tselectedDate = picked;
       });
+    }
+  }
+
+  Future<void> getImage() async {
+    var img = await image.pickImage(source: ImageSource.gallery);
+    setState(() {
+      file = File(img!.path);
+    });
+  }
+
+  Future<void> uploadFile() async {
+    try {
+      var imageFileReference = FirebaseStorage.instance
+          .ref()
+          .child("contact_photo")
+          .child("${tnameController.text + " " + tlnameController.text}.jpg");
+      UploadTask task = imageFileReference.putFile(file!);
+      TaskSnapshot snapshot = await task;
+      url = await snapshot.ref.getDownloadURL();
+      setState(() {
+        url = url;
+      });
+    } catch (e) {
+      print(e);
     }
   }
 
@@ -221,17 +249,6 @@ class _TeacherPageState extends State<TeacherPage> {
 
     super.dispose();
   }
-
-  /* @override
-  void dispose() {
-    thomeAddressController.dispose();
-    tclassAddressController.dispose();
-    tcity1Controller.dispose();
-    tcityController.dispose();
-    tpincodeController.dispose();
-    tpincode1Controller.dispose();
-    super.dispose();
-  }*/
 
   @override
   Widget build(BuildContext context) {
@@ -444,7 +461,7 @@ class _TeacherPageState extends State<TeacherPage> {
                                 keyboardType: TextInputType
                                     .emailAddress, // Set the keyboard type to email address
                                 controller:
-                                temailController, // Use the appropriate controller for email
+                                    temailController, // Use the appropriate controller for email
                                 decoration: InputDecoration(
                                   hintText: "E-mail",
                                   hintStyle: GoogleFonts.baskervville(
@@ -471,6 +488,7 @@ class _TeacherPageState extends State<TeacherPage> {
                                 color: Color(0xFF6F35A5), size: 40),
                             title: Container(
                               child: TextFormField(
+                                controller: tclassnameController,
                                 keyboardType: TextInputType.text,
                                 maxLines: 3,
                                 validator: (value) {
@@ -1346,39 +1364,6 @@ class _TeacherPageState extends State<TeacherPage> {
                               ),
                             ),
                           ),
-                          /*Row(children: <Widget>[
-                            Text(
-                              ' Types of classes:    ',
-                              style: GoogleFonts.baskervville(
-                                  color: Color(0xFF6F35A5),
-                                  fontSize: fontSize,
-                                  fontWeight: FontWeight.w600),
-                            ),
-                            DropdownButton<String>(
-                              value: selectedclass,
-                              onChanged: (newValue) {
-                                setState(() {
-                                  selectedclass = newValue!;
-                                });
-                              },
-                              items: <String>[
-                                'None',
-                                'Coaching',
-                                'Dance',
-                                'Karate',
-                                'Painting',
-                              ].map<DropdownMenuItem<String>>((String value) {
-                                return DropdownMenuItem<String>(
-                                  value: value,
-                                  child: Text(value,
-                                      style: GoogleFonts.baskervville(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: fontSize,
-                                          color: Color(0xFF6F35A5))),
-                                );
-                              }).toList(),
-                            ),
-                          ]),*/
                           Text(
                             '  Classes :',
                             style: GoogleFonts.baskervville(
@@ -1466,12 +1451,12 @@ class _TeacherPageState extends State<TeacherPage> {
                           Visibility(
                             visible: tselectedclass == Classes.Karate,
                             child:
-                                Karate(), // Display the fields when 'Coaching' is selected
+                                Karate(), // Display the fields when 'Karate' is selected
                           ),
                           Visibility(
                             visible: tselectedclass == Classes.Painting,
                             child:
-                                Painting(), // Display the fields when 'Coaching' is selected
+                                Painting(), // Display the fields when 'Paining' is selected
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(
@@ -1479,17 +1464,49 @@ class _TeacherPageState extends State<TeacherPage> {
                               horizontal: 0.h,
                             ),
                           ),
-                          /*_imageFile != null
-                                ? Image.file(_imageFile!)
-                                : Text('No image selected'),
-                            ElevatedButton(
-                              onPressed: _pickImage,
-                              child: Text('Pick an Image'),
+                          file != null
+                              ? Image.file(file!)
+                              : Text('No image selected'),
+                          ElevatedButton(
+                            onPressed: () {
+                              SharedPreferencesManager.tsaveControllerValues();
+                              getImage();
+                            },
+                            child: Text('Pick an Image'),
+                            style: ElevatedButton.styleFrom(
+                              minimumSize: Size(130, 50),
+                              backgroundColor: Color(0xFF6F35A5),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10.0),
+                              ),
                             ),
-                            ElevatedButton(
-                              onPressed: _uploadImage,
-                              child: Text('Upload Image to Firebase'),
-                            ),*/
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                              vertical: 0.5.h,
+                              horizontal: 0.h,
+                            ),
+                          ),
+                          ElevatedButton(
+                            onPressed: () {
+                              SharedPreferencesManager.tsaveControllerValues();
+                              uploadFile();
+                            },
+                            child: Text('Upload Image to Firebase'),
+                            style: ElevatedButton.styleFrom(
+                              minimumSize: Size(130, 50),
+                              backgroundColor: Color(0xFF6F35A5),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10.0),
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                              vertical: 0.5.h,
+                              horizontal: 0.h,
+                            ),
+                          ),
                           /*ElevatedButton(
                               onPressed: () {
                                 pickDocument();
@@ -1501,43 +1518,44 @@ class _TeacherPageState extends State<TeacherPage> {
                                   ? CircularProgressIndicator()
                                   :TextButton(onPressed: (){pickFile();},child:Text('Pick file')),
                             ),*/
-                          Center(
-                            child: isLoading
-                                ? CircularProgressIndicator()
-                                : Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: <Widget>[
-                                      Icon(Icons.file_open_rounded),
-                                      // Icon before text
-                                      SizedBox(width: 4),
-                                      pickedfile != null
-                                          ? Image.file(pickedfile as File)
-                                          : Text('No image selected'),
-                                      // Adjust the spacing between icon and text
-                                      TextButton(
-                                          onPressed: () {
-                                            pickFile();
-                                          },
-                                          child: Text('Pick file',
-                                              style: GoogleFonts.baskervville(
-                                                  fontWeight: FontWeight.w900,
-                                                  fontSize: fontSize,
-                                                  color: Color(0xFF6F35A5)))),
-                                    ],
-                                  ),
-                          ),
-                          if (pickedfile != null)
-                            SizedBox(
-                                height: 300,
-                                width: 400,
-                                child: Image.file(filetodisplay!)),
+                          // Center(
+                          //   child: isLoading
+                          //       ? CircularProgressIndicator()
+                          //       : Row(
+                          //           mainAxisAlignment: MainAxisAlignment.center,
+                          //           children: <Widget>[
+                          //             Icon(Icons.file_open_rounded),
+                          //             // Icon before text
+                          //             SizedBox(width: 4),
+                          //             pickedfile != null
+                          //                 ? Image.file(pickedfile as File)
+                          //                 : Text('No image selected'),
+                          //             // Adjust the spacing between icon and text
+                          //             TextButton(
+                          //                 onPressed: () {
+                          //                   pickFile();
+                          //                 },
+                          //                 child: Text('Pick file',
+                          //                     style: GoogleFonts.baskervville(
+                          //                         fontWeight: FontWeight.w900,
+                          //                         fontSize: fontSize,
+                          //                         color: Color(0xFF6F35A5)))),
+                          //           ],
+                          //         ),
+                          // ),
+                          // if (pickedfile != null)
+                          //   SizedBox(
+                          //       height: 300,
+                          //       width: 400,
+                          //       child: Image.file(filetodisplay!)),
                           Align(
                             alignment: Alignment.center,
                             child: ElevatedButton(
                               onPressed: () {
                                 if (_formKey.currentState!.validate()) {
-                                  SharedPreferencesManager.tsaveControllerValues();
-                                  Navigator.pushNamed(
+                                  SharedPreferencesManager
+                                      .tsaveControllerValues();
+                                  Navigator.pushReplacementNamed(
                                       context, MyRoutes.usernametRoute);
                                 }
                               },
@@ -1591,7 +1609,7 @@ class SharedPreferencesManager {
     tprefs!.setString('teacherclass', tselectedclass.toString());
     tprefs!.setString('tbirthdate', tselectedDate.toString());
     tprefs!.setString('tphone', tphoneController.text);
-    tprefs!.setString('temail',temailController.text);
+    tprefs!.setString('temail', temailController.text);
     tprefs!.setString('tclassname', tclassnameController.text);
     tprefs!.setString('thomeaddress', thomeAddressController.text);
     tprefs!.setString('tcity', tcityController.text);
@@ -1635,7 +1653,6 @@ class SharedPreferencesManager {
     thomeAddressController.text = tprefs!.getString('thomeaddress') ?? '';
     tcityController.text = tprefs!.getString('tcity') ?? '';
     tpincodeController.text = tprefs!.getString('tpincode') ?? '';
-    /*tselectedclass = tprefs!.getString('selectedclass') ?? '';*/
     tclassAddressController.text = tprefs!.getString('classaddress') ?? '';
     tcity1Controller.text = tprefs!.getString('classcity') ?? '';
     tpincode1Controller.text = tprefs!.getString('classpincode') ?? '';
@@ -1652,6 +1669,8 @@ class SharedPreferencesManager {
     eveningEndController.text = tprefs!.getString('eveningtime') ?? '';
     nightStartController.text = tprefs!.getString('nighttime') ?? '';
     nightEndController.text = tprefs!.getString('nighttime') ?? '';
-    selectedprivate = tprefs!.getString('selectedprivate') =='private.yes'?private.yes:private.no;
+    selectedprivate = tprefs!.getString('selectedprivate') == 'private.yes'
+        ? private.yes
+        : private.no;
   }
 }

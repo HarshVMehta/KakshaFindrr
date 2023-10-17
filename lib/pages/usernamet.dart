@@ -90,6 +90,7 @@ class _usernametState extends State<usernamet> {
 
     Map<String, dynamic> user = {
       "TeacherUsername": username,
+      "role": "Teacher",
       "Password": tpasswordController.text,
       "Teacher_Name": tnameController.text + tlnameController.text,
       "temail": temailController.text,
