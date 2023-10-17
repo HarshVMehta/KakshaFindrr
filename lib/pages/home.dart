@@ -610,9 +610,10 @@ class _HomepageState extends State<Homepage> {
                                   onTap: (index) {
                                     setState(() {
                                       _currentIndex = index;
+
                                     });
                                     if (index == 0) {
-                                      Navigator.pushNamed(context,MyRoutes.homeRoute);
+                                      Navigator.pushReplacementNamed(context,MyRoutes.homeRoute);
                                     } else if (index == 1) {
                                       Navigator.pushNamed(context,MyRoutes.membershipRoute);
                                     } else if (index == 2) {
@@ -621,15 +622,15 @@ class _HomepageState extends State<Homepage> {
                                   },
                                   items: [
                                     BottomNavigationBarItem(
-                                      icon: Icon(Icons.home),
+                                      icon: Icon(Icons.home,color:_currentIndex == 0 ? Colors.blue : null),
                                       label: 'Home',
                                     ),
                                     BottomNavigationBarItem(
-                                      icon: Icon(Icons.card_giftcard),
+                                      icon: Icon(Icons.card_giftcard,color:_currentIndex == 1 ? Colors.blue : null),
                                       label: 'Membership',
                                     ),
                                     BottomNavigationBarItem(
-                                      icon: Icon(Icons.person),
+                                      icon: Icon(Icons.person,color:_currentIndex == 2 ? Colors.blue : null),
                                       label: 'Profile',
                                     ),
                                   ],

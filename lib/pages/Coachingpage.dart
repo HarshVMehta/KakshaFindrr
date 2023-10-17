@@ -1,6 +1,8 @@
+import 'package:classfindr/utils/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sizer/sizer.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 final pfp = "assets/pfp.jpg";
 
@@ -10,6 +12,10 @@ class Coachingpage extends StatefulWidget {
 }
 
 class _CoachingpageState extends State<Coachingpage> {
+  final CollectionReference coachingCollection = FirebaseFirestore.instance.collection('approved_classes');
+ // final Query coachingQuery = coachingCollection.where('Class-type', isEqualTo: 'Classes.Coaching');
+
+
   @override
   Widget build(BuildContext context) {
     return Sizer(builder: (context, orientation, deviceType) {
@@ -22,7 +28,7 @@ class _CoachingpageState extends State<Coachingpage> {
             style: GoogleFonts.baskervville(
               textStyle: TextStyle(
                 color: Colors.white,
-                fontSize: fontSize*1.2,
+                fontSize: fontSize * 1.2,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -37,70 +43,134 @@ class _CoachingpageState extends State<Coachingpage> {
               borderRadius: BorderRadius.circular(10.0),
               side: BorderSide(color: Colors.deepPurple, width: 1.2),
             ),
-            child: Container(
-              height: 120,
-              width: 330, // Set the desired width
-              padding: EdgeInsets.all(16.0),
-              child: Row(
-                children: [
-                  // Image on the left
-                  ClipOval(
-                    child: Container(
-                      width: 90, // Set the desired width for the image
-                      height: 90, // Set the desired height for the image
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          width: 0.0,
-                          color: Color(0xFF6F35A5),
-                        ),
-                      ),
-                      child: Image.asset(
-                        'assets/coaching.png',
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 10.0), // Add some horizontal spacing
+            child: StreamBuilder<QuerySnapshot>(
+              stream: coachingCollection.where('Class-type', isEqualTo: 'Classes.Coaching').snapshots(),
+              builder: (context, snapshot) {
+                if (!snapshot.hasData) {
+                  return Center(child: CircularProgressIndicator());
+                }
 
-                  // Text and Location icon on the right
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'Coaching Details',
-                              style: GoogleFonts.baskervville(
-                                fontSize: fontSize*1.2,
-                                fontWeight: FontWeight.bold,
+                final coachingDocs = snapshot.data?.docs;
+
+                return ListView.builder(
+                  itemCount: coachingDocs?.length,
+                  itemBuilder: (context, index) {
+                    final coachingData = coachingDocs?[index].data() as Map<String, dynamic>;
+
+                    return GestureDetector(
+                        onTap: () {
+                          // Handle card click here
+                          // You can navigate to a new page
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => CoachingDetailsPage(
+                                coachingData: coachingData,
                               ),
                             ),
-                            IconButton(
-                              icon: Icon(Icons.location_on),
-                              onPressed: () {
-                                // Handle the location icon button tap here
-                              },
+                          );
+
+                        },
+
+                    child:Container(
+                      height: 120,
+                      width: 330,
+                      padding: EdgeInsets.all(16.0),
+                      child: Row(
+                        children: [
+                          // Image on the left
+                          ClipOval(
+                            child: Container(
+                              width: 90,
+                              height: 90,
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  width: 0.0,
+                                  color: Color(0xFF6F35A5),
+                                ),
+                              ),
+                              child: Image.asset(
+                                'assets/coaching.png',
+                                fit: BoxFit.cover,
+                              ),
                             ),
-                          ],
-                        ),
-                        Text(
-                          'Subdetails of the classes go here.',
-                          style: GoogleFonts.baskervville(
-                            fontSize: fontSize,
-                            fontWeight: FontWeight.w600,
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+                          SizedBox(width: 10.0),
+
+                          // Text and Location icon on the right
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      coachingData['Class-name'],
+                                      style: GoogleFonts.baskervville(
+                                        fontSize: fontSize * 1.2,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    IconButton(
+                                      icon: Icon(Icons.location_on),
+                                      onPressed: () {
+                                        // Handle the location icon button tap here
+                                      },
+                                    ),
+                                  ],
+                                ),
+                                Text(
+                                  coachingData['Class-Address'],
+                                  style: GoogleFonts.baskervville(
+                                    fontSize: fontSize,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ));
+                  },
+                );
+              },
             ),
           ),
         ),
       );
     });
+  }
+}
+class CoachingDetailsPage extends StatelessWidget {
+  final Map<String, dynamic> coachingData;
+
+  CoachingDetailsPage({required this.coachingData});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Coaching Details'),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            //Text("Teacher Name: ${coachingData['TeacherUsername']}"),
+            Text("Class Name: ${coachingData['Class-name']}"),
+            Text("Class Address: ${coachingData['Class-Address']}"),
+            Text("Medium: ${coachingData['Cmedium'] ?? "Teacher hasn't entered"}"),
+            Text("Board: ${coachingData['Cboard'] ?? "Teacher hasn't entered"}"),
+            Text("Subject: ${coachingData['Csubject'] ?? "Teacher hasn't entered"}"),
+
+
+            // Add more details as needed
+          ],
+        ),
+      ),
+    );
   }
 }
