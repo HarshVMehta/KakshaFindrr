@@ -26,4 +26,6 @@ class MyRoutes {
   static String adminroute = "/adminhome";
   static String spersonal = "/SPersonalDetails";
   static String teacherprofile = "/teacherprofile";
+  static String teacherhome = "/teacherhome";
+  static String tpersonaldetails = "/TPersonalDetails";
 }
