@@ -24,6 +24,8 @@ enum Gender { male, female }
 
 enum Classes { Coaching, Karate, Painting, Dance }
 
+bool isclassselected = false;
+
 enum private { yes, no }
 
 TextEditingController _textController = TextEditingController();
@@ -727,124 +729,124 @@ class _TeacherPageState extends State<TeacherPage> {
                               horizontal: 0.h,
                             ),
                           ),
-                          ListTile(
-                              leading: const Icon(Icons.home_work,
-                                  color: Color(0xFF6F35A5), size: 40),
-                              title: Container(
-                                child: Column(children: [
-                                  TextFormField(
-                                    keyboardType: TextInputType.number,
-                                    validator: (value) {
-                                      if (value!.isEmpty) {
-                                        return 'Required';
-                                      }
-                                    },
-                                    decoration: InputDecoration(
-                                      labelText: 'Number of branches',
-                                      labelStyle: GoogleFonts.baskervville(
-                                          color: Color(0xFF6F35A5)),
-                                      hintText: "1,2....",
-                                      hintStyle: GoogleFonts.baskervville(
-                                          color: Colors.black,
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: fontSize),
-                                    ),
-                                    onChanged: (value) {
-                                      setState(() {
-                                        tnumberOfBranches =
-                                            int.tryParse(value) ?? 0;
-                                      });
-                                    },
-                                  ),
-                                  Padding(
-                                    padding: EdgeInsets.symmetric(
-                                      vertical: 0.5.h,
-                                      horizontal: 0.h,
-                                    ),
-                                  ),
-                                  Container(
-                                    height: tnumberOfBranches * 100,
-                                    // Adjust the height as needed
-                                    child: SingleChildScrollView(
-                                      child: Column(
-                                          children: List.generate(
-                                              tnumberOfBranches, (index) {
-                                        return Padding(
-                                          padding: EdgeInsets.symmetric(
-                                              vertical: 0.h),
-                                          child: Column(children: [
-                                            TextFormField(
-                                              controller:
-                                                  tclass2AddressController,
-                                              validator: (value) {
-                                                if (value!.isEmpty) {
-                                                  return 'Address is required';
-                                                }
-                                              },
-                                              decoration: InputDecoration(
-                                                labelText:
-                                                    'Address for Branch${index + 1}',
-                                                labelStyle:
-                                                    GoogleFonts.baskervville(),
-                                              ),
-                                              maxLines: 2,
-                                            ),
-                                            Padding(
-                                              padding: EdgeInsets.symmetric(
-                                                vertical: 1.h,
-                                                horizontal: 0.h,
-                                              ),
-                                            ),
-                                            TextFormField(
-                                              controller: tcity2Controller,
-                                              validator: (value) {
-                                                if (value!.isEmpty) {
-                                                  return 'City is required';
-                                                }
-                                              },
-                                              decoration: InputDecoration(
-                                                labelText:
-                                                    'City for Branch ${index + 1}',
-                                                labelStyle:
-                                                    GoogleFonts.baskervville(),
-                                              ),
-                                              maxLines: 1,
-                                            ),
-                                            Padding(
-                                              padding: EdgeInsets.symmetric(
-                                                vertical: 0.5.h,
-                                                horizontal: 0.h,
-                                              ),
-                                            ),
-                                            TextFormField(
-                                              controller: tpincode2Controller,
-                                              validator: (value) {
-                                                if (value!.isEmpty) {
-                                                  return 'Pincode is required';
-                                                }
-                                              },
-                                              decoration: InputDecoration(
-                                                labelText:
-                                                    'Pincode for Branch ${index + 1}',
-                                                labelStyle:
-                                                    GoogleFonts.baskervville(),
-                                              ),
-                                              // controller: _textEditingController,
-                                              maxLines: 1,
-                                            ),
-                                            Padding(
-                                              padding: EdgeInsets.symmetric(
-                                                vertical: 0.5.h,
-                                                horizontal: 0.h,
-                                              ),
-                                            ),
-                                          ]),
-                                        );
-                                      })),
-                                    ),
-                                  )
-                                ]),
-                              )),
+                          // ListTile(
+                          //     leading: const Icon(Icons.home_work,
+                          //         color: Color(0xFF6F35A5), size: 40),
+                          //     title: Container(
+                          //       child: Column(children: [
+                          //         TextFormField(
+                          //           keyboardType: TextInputType.number,
+                          //           validator: (value) {
+                          //             if (value!.isEmpty) {
+                          //               return 'Required';
+                          //             }
+                          //           },
+                          //           decoration: InputDecoration(
+                          //             labelText: 'Number of branches',
+                          //             labelStyle: GoogleFonts.baskervville(
+                          //                 color: Color(0xFF6F35A5)),
+                          //             hintText: "1,2....",
+                          //             hintStyle: GoogleFonts.baskervville(
+                          //                 color: Colors.black,
+                          //                 fontWeight: FontWeight.w400,
+                          //                 fontSize: fontSize),
+                          //           ),
+                          //           onChanged: (value) {
+                          //             setState(() {
+                          //               tnumberOfBranches =
+                          //                   int.tryParse(value) ?? 0;
+                          //             });
+                          //           },
+                          //         ),
+                          //         Padding(
+                          //           padding: EdgeInsets.symmetric(
+                          //             vertical: 0.5.h,
+                          //             horizontal: 0.h,
+                          //           ),
+                          //         ),
+                          //     //     Container(
+                          //       height: tnumberOfBranches * 100,
+                          //       // Adjust the height as needed
+                          //       child: SingleChildScrollView(
+                          //         child: Column(
+                          //             children: List.generate(
+                          //                 tnumberOfBranches, (index) {
+                          //           return Padding(
+                          //             padding: EdgeInsets.symmetric(
+                          //                 vertical: 0.h),
+                          //             child: Column(children: [
+                          //               TextFormField(
+                          //                 controller:
+                          //                     tclass2AddressController,
+                          //                 validator: (value) {
+                          //                   if (value!.isEmpty) {
+                          //                     return 'Address is required';
+                          //                   }
+                          //                 },
+                          //                 decoration: InputDecoration(
+                          //                   labelText:
+                          //                       'Address for Branch${index + 1}',
+                          //                   labelStyle:
+                          //                       GoogleFonts.baskervville(),
+                          //                 ),
+                          //                 maxLines: 2,
+                          //               ),
+                          //               Padding(
+                          //                 padding: EdgeInsets.symmetric(
+                          //                   vertical: 1.h,
+                          //                   horizontal: 0.h,
+                          //                 ),
+                          //               ),
+                          //               TextFormField(
+                          //                 controller: tcity2Controller,
+                          //                 validator: (value) {
+                          //                   if (value!.isEmpty) {
+                          //                     return 'City is required';
+                          //                   }
+                          //                 },
+                          //                 decoration: InputDecoration(
+                          //                   labelText:
+                          //                       'City for Branch ${index + 1}',
+                          //                   labelStyle:
+                          //                       GoogleFonts.baskervville(),
+                          //                 ),
+                          //                 maxLines: 1,
+                          //               ),
+                          //               Padding(
+                          //                 padding: EdgeInsets.symmetric(
+                          //                   vertical: 0.5.h,
+                          //                   horizontal: 0.h,
+                          //                 ),
+                          //               ),
+                          //               TextFormField(
+                          //                 controller: tpincode2Controller,
+                          //                 validator: (value) {
+                          //                   if (value!.isEmpty) {
+                          //                     return 'Pincode is required';
+                          //                   }
+                          //                 },
+                          //                 decoration: InputDecoration(
+                          //                   labelText:
+                          //                       'Pincode for Branch ${index + 1}',
+                          //                   labelStyle:
+                          //                       GoogleFonts.baskervville(),
+                          //                 ),
+                          //                 // controller: _textEditingController,
+                          //                 maxLines: 1,
+                          //               ),
+                          //               Padding(
+                          //                 padding: EdgeInsets.symmetric(
+                          //                   vertical: 0.5.h,
+                          //                   horizontal: 0.h,
+                          //                 ),
+                          //               ),
+                          //             ]),
+                          //           );
+                          //         })),
+                          //       ),
+                          //     )
+                          //   ]),
+                          // )),
                           Row(children: <Widget>[
                             Padding(
                               padding: EdgeInsets.symmetric(
@@ -1364,81 +1366,128 @@ class _TeacherPageState extends State<TeacherPage> {
                               ),
                             ),
                           ),
-                          Text(
-                            '  Classes :',
-                            style: GoogleFonts.baskervville(
-                                fontSize: fontSize,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF6F35A5)),
+                          Row(
+                            children: [
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                  vertical: 0.h,
+                                  horizontal: 1.h,
+                                ),
+                              ),
+                              Text(
+                                'Classes :',
+                                style: GoogleFonts.baskervville(
+                                  fontSize: fontSize,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFF6F35A5),
+                                ),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                  vertical: 0.h,
+                                  horizontal: 1.h,
+                                ),
+                              ),
+                              Row(
+                                children: [
+                                  Radio<Classes>(
+                                    activeColor: Color(0xFF6F35A5),
+                                    value: Classes.Coaching,
+                                    groupValue: tselectedclass,
+                                    onChanged: (Classes? value) {
+                                      setState(() {
+                                        tselectedclass = value;
+                                        isclassselected = true;
+                                      });
+                                    },
+                                  ),
+                                  Text(
+                                    'Coaching',
+                                    style: GoogleFonts.baskervville(
+                                      color: Color(0xFF6F35A5),
+                                      fontSize: fontSize,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  Radio<Classes>(
+                                    activeColor: Color(0xFF6F35A5),
+                                    value: Classes.Karate,
+                                    groupValue: tselectedclass,
+                                    onChanged: (Classes? value) {
+                                      setState(() {
+                                        tselectedclass = value;
+                                        isclassselected = true;
+                                      });
+                                    },
+                                  ),
+                                  Text(
+                                    'Karate',
+                                    style: GoogleFonts.baskervville(
+                                      color: Color(0xFF6F35A5),
+                                      fontSize: fontSize,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
-                          Radio<Classes>(
-                            activeColor: Color(0xFF6F35A5),
-                            value: Classes.Coaching,
-                            groupValue: tselectedclass,
-                            onChanged: (Classes? value) {
-                              setState(() {
-                                tselectedclass = value;
-                              });
-                            },
-                          ),
-                          Text(
-                            'Coaching',
-                            style: GoogleFonts.baskervville(
+                          Row(children: [
+                            Padding(
+                              padding: EdgeInsets.symmetric(
+                                vertical: 0.h,
+                                horizontal: 4.7.h,
+                              ),
+                            ),
+                            Radio<Classes>(
+                              activeColor: Color(0xFF6F35A5),
+                              value: Classes.Painting,
+                              groupValue: tselectedclass,
+                              onChanged: (Classes? value) {
+                                setState(() {
+                                  tselectedclass = value;
+                                  isclassselected = true;
+                                });
+                              },
+                            ),
+                            Text(
+                              'Painting',
+                              style: GoogleFonts.baskervville(
                                 color: Color(0xFF6F35A5),
                                 fontSize: fontSize,
-                                fontWeight: FontWeight.w600),
-                          ),
-                          Radio<Classes>(
-                            activeColor: Color(0xFF6F35A5),
-                            value: Classes.Karate,
-                            groupValue: tselectedclass,
-                            onChanged: (Classes? value) {
-                              setState(() {
-                                tselectedclass = value;
-                              });
-                            },
-                          ),
-                          Text(
-                            'Karate',
-                            style: GoogleFonts.baskervville(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Padding(
+                              padding: EdgeInsets.symmetric(
+                                vertical: 0.h,
+                                horizontal: 0.3.h,
+                              ),
+                            ),
+                            Radio<Classes>(
+                              activeColor: Color(0xFF6F35A5),
+                              value: Classes.Dance,
+                              groupValue: tselectedclass,
+                              onChanged: (Classes? value) {
+                                setState(() {
+                                  tselectedclass = value;
+                                  isclassselected = true;
+                                });
+                              },
+                            ),
+                            Text(
+                              'Dance',
+                              style: GoogleFonts.baskervville(
                                 color: Color(0xFF6F35A5),
                                 fontSize: fontSize,
-                                fontWeight: FontWeight.w600),
-                          ),
-                          Radio<Classes>(
-                            activeColor: Color(0xFF6F35A5),
-                            value: Classes.Painting,
-                            groupValue: tselectedclass,
-                            onChanged: (Classes? value) {
-                              setState(() {
-                                tselectedclass = value;
-                              });
-                            },
-                          ),
-                          Text(
-                            'Painting',
-                            style: GoogleFonts.baskervville(
-                                color: Color(0xFF6F35A5),
-                                fontSize: fontSize,
-                                fontWeight: FontWeight.w600),
-                          ),
-                          Radio<Classes>(
-                            activeColor: Color(0xFF6F35A5),
-                            value: Classes.Dance,
-                            groupValue: tselectedclass,
-                            onChanged: (Classes? value) {
-                              setState(() {
-                                tselectedclass = value;
-                              });
-                            },
-                          ),
-                          Text(
-                            'Dance',
-                            style: GoogleFonts.baskervville(
-                                color: Color(0xFF6F35A5),
-                                fontSize: fontSize,
-                                fontWeight: FontWeight.w600),
-                          ),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ]),
                           Visibility(
                             visible: tselectedclass == Classes.Dance,
                             child: Dance(),
@@ -1451,18 +1500,12 @@ class _TeacherPageState extends State<TeacherPage> {
                           Visibility(
                             visible: tselectedclass == Classes.Karate,
                             child:
-                                Karate(), // Display the fields when 'Karate' is selected
+                                Karate(), // Display the fields when 'Coaching' is selected
                           ),
                           Visibility(
                             visible: tselectedclass == Classes.Painting,
                             child:
-                                Painting(), // Display the fields when 'Paining' is selected
-                          ),
-                          Padding(
-                            padding: EdgeInsets.symmetric(
-                              vertical: 0.5.h,
-                              horizontal: 0.h,
-                            ),
+                                Painting(), // Display the fields when 'Coaching' is selected
                           ),
                           file != null
                               ? Image.file(file!)
@@ -1507,56 +1550,37 @@ class _TeacherPageState extends State<TeacherPage> {
                               horizontal: 0.h,
                             ),
                           ),
-                          /*ElevatedButton(
-                              onPressed: () {
-                                pickDocument();
-                              },
-                              child: Text('Select Document'),
-                            ),*/
-                          /*Center(
-                              child: isLoading
-                                  ? CircularProgressIndicator()
-                                  :TextButton(onPressed: (){pickFile();},child:Text('Pick file')),
-                            ),*/
-                          // Center(
-                          //   child: isLoading
-                          //       ? CircularProgressIndicator()
-                          //       : Row(
-                          //           mainAxisAlignment: MainAxisAlignment.center,
-                          //           children: <Widget>[
-                          //             Icon(Icons.file_open_rounded),
-                          //             // Icon before text
-                          //             SizedBox(width: 4),
-                          //             pickedfile != null
-                          //                 ? Image.file(pickedfile as File)
-                          //                 : Text('No image selected'),
-                          //             // Adjust the spacing between icon and text
-                          //             TextButton(
-                          //                 onPressed: () {
-                          //                   pickFile();
-                          //                 },
-                          //                 child: Text('Pick file',
-                          //                     style: GoogleFonts.baskervville(
-                          //                         fontWeight: FontWeight.w900,
-                          //                         fontSize: fontSize,
-                          //                         color: Color(0xFF6F35A5)))),
-                          //           ],
-                          //         ),
-                          // ),
-                          // if (pickedfile != null)
-                          //   SizedBox(
-                          //       height: 300,
-                          //       width: 400,
-                          //       child: Image.file(filetodisplay!)),
                           Align(
                             alignment: Alignment.center,
                             child: ElevatedButton(
                               onPressed: () {
                                 if (_formKey.currentState!.validate()) {
-                                  SharedPreferencesManager
-                                      .tsaveControllerValues();
-                                  Navigator.pushReplacementNamed(
-                                      context, MyRoutes.usernametRoute);
+                                  if (file != null && isclassselected) {
+                                    SharedPreferencesManager
+                                        .tsaveControllerValues();
+                                    Navigator.pushReplacementNamed(
+                                        context, MyRoutes.usernametRoute);
+                                  } else {
+                                    if (file == null) {
+                                      // Show an error message if the file is not a PDF or not selected.
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                              'Please upload a valid PDF file for the light bill.'),
+                                        ),
+                                      );
+                                    } else {
+                                      // Show a message to inform the user that a class is required.
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                              'Please select a class before proceeding.'),
+                                        ),
+                                      );
+                                    }
+                                  }
                                 }
                               },
                               style: ElevatedButton.styleFrom(
@@ -1618,10 +1642,10 @@ class SharedPreferencesManager {
     tprefs!.setString('classaddress', tclassAddressController.text);
     tprefs!.setString('classcity', tcity1Controller.text);
     tprefs!.setString('classpincode', tpincode1Controller.text);
-    tprefs!.setInt('tnumberOfBranches', tnumberOfBranches);
-    tprefs!.setString('classaddress2', tclass2AddressController.text);
-    tprefs!.setString('classcity2', tcity2Controller.text);
-    tprefs!.setString('classpincode2', tpincode2Controller.text);
+    // tprefs!.setInt('tnumberOfBranches', tnumberOfBranches);
+    // tprefs!.setString('classaddress2', tclass2AddressController.text);
+    // tprefs!.setString('classcity2', tcity2Controller.text);
+    // tprefs!.setString('classpincode2', tpincode2Controller.text);
     tprefs!.setString(
         'morningtime', morningStartController.text + morningEndController.text);
     tprefs!.setString('afternoontime',
@@ -1643,9 +1667,16 @@ class SharedPreferencesManager {
     tselectedGender = tprefs!.getString('tselectedGender') == 'Gender.male'
         ? Gender.male
         : Gender.female;
-    tselectedclass = tprefs!.getString('selectedclass') == 'Classes.Coaching'
-        ? Classes.Coaching
-        : Classes.Dance;
+    tselectedclass = (tprefs!.getString('selectedclass') ?? '') as Classes?;
+    if (tselectedclass == 'Dance') {
+      tselectedclass = Classes.Dance;
+    } else if (tselectedclass == 'Coaching') {
+      tselectedclass = Classes.Coaching;
+    } else if (tselectedclass == 'Painting') {
+      tselectedclass = Classes.Painting;
+    } else if (tselectedclass == 'Karate') {
+      tselectedclass = Classes.Karate;
+    }
     tselectedDate = DateTime.tryParse(tprefs!.getString('tbirthdate') ?? '');
     tphoneController.text = tprefs!.getString('tphone') ?? '';
     temailController.text = tprefs!.getString('temail') ?? '';
@@ -1656,11 +1687,11 @@ class SharedPreferencesManager {
     tclassAddressController.text = tprefs!.getString('classaddress') ?? '';
     tcity1Controller.text = tprefs!.getString('classcity') ?? '';
     tpincode1Controller.text = tprefs!.getString('classpincode') ?? '';
-    tnumberOfBranches =
-        tprefs!.getInt('tnumberOfBranches') ?? 0; // Provide a default value
-    tclass2AddressController.text = tprefs!.getString('classaddress2') ?? '';
-    tcity2Controller.text = tprefs!.getString('classcity2') ?? '';
-    tpincode2Controller.text = tprefs!.getString('classpincode2') ?? '';
+    // tnumberOfBranches =
+    //     tprefs!.getInt('tnumberOfBranches') ?? 0; // Provide a default value
+    // tclass2AddressController.text = tprefs!.getString('classaddress2') ?? '';
+    // tcity2Controller.text = tprefs!.getString('classcity2') ?? '';
+    // tpincode2Controller.text = tprefs!.getString('classpincode2') ?? '';
     morningStartController.text = tprefs!.getString('morningtime') ?? '';
     morningEndController.text = tprefs!.getString('morningtime') ?? '';
     afternoonStartController.text = tprefs!.getString('afternoontime') ?? '';
