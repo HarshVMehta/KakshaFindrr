@@ -103,10 +103,10 @@ class _usernametState extends State<usernamet> {
       "Class-type": tselectedclass.toString(),
       "Class-Address": tclassAddressController.text,
       "Class-city": tcity1Controller.text,
-      "Class-pincode": tpincode1Controller.text,
-      "Class2Address": tclass2AddressController.text,
-      "Class2city": tcity2Controller.text,
-      "Class2pincode": tpincode2Controller.text,
+      // "Class-pincode": tpincode1Controller.text,
+      // "Class2Address": tclass2AddressController.text,
+      // "Class2city": tcity2Controller.text,
+      // "Class2pincode": tpincode2Controller.text,
       "Morning-Batch": morningStartController.text,
       "Noon-Batch": afternoonStartController.text,
       "Evening-Batch": eveningStartController.text,
@@ -418,11 +418,11 @@ class SharedPreferencesManager {
     tclassAddressController.text = tprefs!.getString('classaddress') ?? '';
     tcity1Controller.text = tprefs!.getString('classcity') ?? '';
     tpincode1Controller.text = tprefs!.getString('classpincode') ?? '';
-    tnumberOfBranches =
-        tprefs!.getInt('tnumberOfBranches') ?? 0; // Provide a default value
-    tclass2AddressController.text = tprefs!.getString('classaddress2') ?? '';
-    tcity2Controller.text = tprefs!.getString('classcity2') ?? '';
-    tpincode2Controller.text = tprefs!.getString('classpincode2') ?? '';
+    // tnumberOfBranches =
+    //     tprefs!.getInt('tnumberOfBranches') ?? 0; // Provide a default value
+    // tclass2AddressController.text = tprefs!.getString('classaddress2') ?? '';
+    // tcity2Controller.text = tprefs!.getString('classcity2') ?? '';
+    // tpincode2Controller.text = tprefs!.getString('classpincode2') ?? '';
     morningStartController.text = tprefs!.getString('morningtime') ?? '';
     afternoonStartController.text = tprefs!.getString('afternoontime') ?? '';
     eveningStartController.text = tprefs!.getString('eveningtime') ?? '';
